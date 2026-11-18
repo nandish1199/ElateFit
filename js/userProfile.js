@@ -3,6 +3,16 @@ const PROFILE_STORE_NAME = "profiles";
 const PROFILE_RECORD_ID = "profile";
 const PROFILE_CACHE_KEY = "elateFitProfileName";
 
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 function openProfileDatabase() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(PROFILE_DB_NAME, 1);
@@ -238,7 +248,7 @@ function renderMicronutrientGuidance(profile) {
         <div class="micronutrientHeader">
           <div>
             <h3 id="micronutrientHeading">Daily micronutrient references</h3>
-            <p>20 essential vitamins and minerals for a general adult ${profile.gender || "neutral"} reference profile.</p>
+            <p>20 essential vitamins and minerals for a general adult ${escapeHtml(profile.gender || "neutral")} reference profile.</p>
           </div>
           <div class="micronutrientContext">
             <span>${profile.height} cm</span>
@@ -349,23 +359,23 @@ function renderProfileSummary(profile) {
         <div class="profileSummaryCard">
             <div class="profileSummaryHeader">
                 <div>
-                    <div class="profileSummaryName">${profile.username}</div>
+                    <div class="profileSummaryName">${escapeHtml(profile.username)}</div>
                     <div class="profileSummaryMeta">Saved ${formatDateTime(profile.updatedAt)}</div>
                 </div>
-                <div class="profilePill">${profile.target}</div>
+                <div class="profilePill">${escapeHtml(profile.target)}</div>
             </div>
             <div class="profileStatGrid">
-              <div class="profileStat"><span>Gender</span><strong>${profile.gender || "Not specified"}</strong></div>
+              <div class="profileStat"><span>Gender</span><strong>${escapeHtml(profile.gender || "Not specified")}</strong></div>
                 <div class="profileStat"><span>Age</span><strong>${profile.age} years</strong></div>
                 <div class="profileStat"><span>Height</span><strong>${profile.height} cm</strong></div>
                 <div class="profileStat"><span>Weight</span><strong>${profile.weight} kg</strong></div>
                 <div class="profileStat"><span>Target weight</span><strong>${targetWeightText}</strong></div>
                 <div class="profileStat"><span>BMI</span><strong>${bmiText}</strong></div>
-                <div class="profileStat"><span>Diet</span><strong>${profile.dietType}</strong></div>
-                <div class="profileStat"><span>Body type</span><strong>${profile.bodyType}</strong></div>
-                <div class="profileStat"><span>Lactose</span><strong>${profile.lactoseIntolerant}</strong></div>
-                <div class="profileStat"><span>Activity</span><strong>${profile.activityLevel}</strong></div>
-                <div class="profileStat"><span>Work style</span><strong>${profile.workStyle || "Not specified"}</strong></div>
+                <div class="profileStat"><span>Diet</span><strong>${escapeHtml(profile.dietType)}</strong></div>
+                <div class="profileStat"><span>Body type</span><strong>${escapeHtml(profile.bodyType)}</strong></div>
+                <div class="profileStat"><span>Lactose</span><strong>${escapeHtml(profile.lactoseIntolerant)}</strong></div>
+                <div class="profileStat"><span>Activity</span><strong>${escapeHtml(profile.activityLevel)}</strong></div>
+                <div class="profileStat"><span>Work style</span><strong>${escapeHtml(profile.workStyle || "Not specified")}</strong></div>
                 <div class="profileStat"><span>Calculated calorie target</span><strong>${nutrition.calculatedCalories} kcal</strong></div>
                 <div class="profileStat"><span>Daily calorie target</span><strong>${nutrition.calories} kcal</strong></div>
                 <div class="profileStat"><span>Daily protein</span><strong>${nutrition.protein} g</strong></div>
@@ -374,7 +384,7 @@ function renderProfileSummary(profile) {
                 <div class="profileStat"><span>Soluble fiber</span><strong>${nutrition.solubleFiber} g</strong></div>
                 <div class="profileStat"><span>Insoluble fiber</span><strong>${nutrition.insolubleFiber} g</strong></div>
             </div>
-            <div class="profileNote">${notesText}</div>
+            <div class="profileNote">${escapeHtml(notesText)}</div>
             ${renderMicronutrientGuidance(profile)}
         </div>`;
 }
@@ -842,7 +852,7 @@ function renderTodayGuidance(profile, nutritionSummary, activity) {
     activity.today.stretching,
   ].filter(Boolean).length;
   const profileLabel = profile
-    ? `${profile.bodyType} · ${profile.target} · ${activityLevel}`
+    ? `${escapeHtml(profile.bodyType)} · ${escapeHtml(profile.target)} · ${escapeHtml(activityLevel)}`
     : "Starter plan · save your profile for precision";
 
   return `

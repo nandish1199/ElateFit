@@ -3,6 +3,16 @@ const WORKOUT_DB_VERSION = 1;
 const WORKOUT_STORE = "workouts";
 const CHALLENGE_STORAGE_KEY = "elateFit90DayChallengeStart";
 const CHALLENGE_LENGTH = 90;
+
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 let workoutDb;
 let workoutEntries = [];
 let selectedRange = 7;
@@ -398,7 +408,7 @@ function renderExerciseOptions() {
   suggestions.innerHTML = matches
     .map(
       (option) =>
-        `<button type="button" class="exerciseSuggestion" data-exercise="${option.value}" role="option">${option.label}<small>Tap to select this exercise</small></button>`,
+        `<button type="button" class="exerciseSuggestion" data-exercise="${escapeHtml(option.value)}" role="option">${escapeHtml(option.label)}<small>Tap to select this exercise</small></button>`,
     )
     .join("");
   suggestions.classList.toggle(
@@ -417,9 +427,9 @@ function renderWorkoutList() {
         .map(
           (entry) => `
         <div class="workoutRow">
-            <div class="workoutName"><strong>${entry.exercise}</strong><small>${formatWorkoutDate(entry.createdAt)}</small></div>
+            <div class="workoutName"><strong>${escapeHtml(entry.exercise)}</strong><small>${formatWorkoutDate(entry.createdAt)}</small></div>
             <span>${entry.reps}</span><span>${entry.weight.toFixed(1)} kg</span><span>${entry.volume.toFixed(1)} kg</span>
-            <button type="button" class="deleteWorkout" data-id="${entry.id}" data-exercise="${entry.exercise}" aria-label="Delete ${entry.exercise}"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="deleteWorkout" data-id="${escapeHtml(entry.id)}" data-exercise="${escapeHtml(entry.exercise)}" aria-label="Delete ${escapeHtml(entry.exercise)}"><i class="fa-solid fa-xmark"></i></button>
         </div>`,
         )
         .join("")

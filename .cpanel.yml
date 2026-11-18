@@ -3,3 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home2/elatec40/public_html/
     - /bin/cp -R ./* $DEPLOYPATH
+    - /bin/rm -rf $DEPLOYPATH/.git

@@ -68,22 +68,32 @@ async function gatherUserHealthData() {
 
 // Trigger analysis and receive AI feedback
 async function requestAiHealthInsights() {
-  const payload = await gatherUserHealthData();
+  try {
+    const payload = await gatherUserHealthData();
 
-  if (!payload.profile) {
-    alert("Please complete your profile before generating AI insights.");
-    return;
-  }
+    if (!payload.profile) {
+      alert("Please complete your profile before generating AI insights.");
+      return;
+    }
 
-  const response = await fetch("/api/ai_coach.php", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+    const response = await fetch("/api/ai_coach.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
 
-  const result = await response.json();
-  if (result.status === "success") {
-    console.log("AI Recommendations:", result.ai_advice);
-    // Display result.ai_advice on your webpage
+    if (!response.ok) {
+      throw new Error(`AI service responded with HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+    if (result && result.status === "success") {
+      console.log("AI Recommendations:", result.ai_advice);
+      return result.ai_advice;
+    } else {
+      console.warn("AI service returned unexpected response format.");
+    }
+  } catch (error) {
+    console.error("Unable to request AI health insights:", error);
   }
 }

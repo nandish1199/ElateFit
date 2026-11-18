@@ -1,0 +1,53 @@
+# ==============================================================================
+# ElateFit Security & Server Configuration (.htaccess)
+# ==============================================================================
+
+# Disable directory browsing
+Options -Indexes
+
+# Protect against directory traversal and block access to .git / .github
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.(git|github) - [F,L]
+</IfModule>
+
+# Block access to hidden files and directories (names starting with dot)
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^\.">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Block direct access to configuration and backup files
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|env|yml|yaml)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|env|yml|yaml)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Security HTTP Headers
+<IfModule mod_headers.c>
+    # Prevent browsers from sniffing MIME types away from the declared content-type
+    Header set X-Content-Type-Options "nosniff"
+
+    # Defend against clickjacking while allowing site-internal iframes (e.g. fragnav, fragfooter)
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # Control referrer information passed in HTTP requests
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict unnecessary browser device APIs
+    Header set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+</IfModule>

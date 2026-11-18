@@ -5,6 +5,16 @@ const PROFILE_DB_NAME = "elateFitUserProfileDB";
 const PROFILE_STORE_NAME = "profiles";
 const PROFILE_RECORD_ID = "profile";
 
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 const foodCatalog = {
   // ==========================================
   // 1. GRAINS & MILLETS (Raw & Boiled)
@@ -4367,7 +4377,7 @@ function renderFoodSuggestions(query) {
   suggestions.innerHTML = matches
     .map(
       (food) =>
-        `<button type="button" class="foodSuggestion" data-food="${food.label}" role="option">${food.label}<small>${food.calories} kcal - ${food.protein} g protein - ${food.saturatedFat} g saturated fat per 100 g</small></button>`,
+        `<button type="button" class="foodSuggestion" data-food="${escapeHtml(food.label)}" role="option">${escapeHtml(food.label)}<small>${food.calories} kcal - ${food.protein} g protein - ${food.saturatedFat} g saturated fat per 100 g</small></button>`,
     )
     .join("");
   suggestions.classList.toggle(
@@ -4804,11 +4814,11 @@ function renderEntries() {
         .map(
           (entry) => `
         <div class="entryRow">
-            <div class="entryFood"><strong>${entry.foodLabel}</strong><small>${formatDate(new Date(entry.createdAt))} · ${formatTime(new Date(entry.createdAt))}</small></div>
+            <div class="entryFood"><strong>${escapeHtml(entry.foodLabel)}</strong><small>${formatDate(new Date(entry.createdAt))} · ${formatTime(new Date(entry.createdAt))}</small></div>
             <span>${entry.grams} g</span><span>${entry.calories.toFixed(0)} kcal</span><span>${entry.protein.toFixed(1)} g</span>
             <span>${(entry.saturatedFat || 0).toFixed(1)} g</span><span>${(entry.unsaturatedFat || 0).toFixed(1)} g</span>
             <span>${(entry.solubleFiber || 0).toFixed(1)} g</span><span>${(entry.insolubleFiber || 0).toFixed(1)} g</span>
-            <button type="button" class="deleteEntry" data-id="${entry.id}" data-food="${entry.foodLabel}" aria-label="Delete ${entry.foodLabel}"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="deleteEntry" data-id="${escapeHtml(entry.id)}" data-food="${escapeHtml(entry.foodLabel)}" aria-label="Delete ${escapeHtml(entry.foodLabel)}"><i class="fa-solid fa-xmark"></i></button>
         </div>`,
         )
         .join("")

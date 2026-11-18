@@ -1,0 +1,56 @@
+# Secrets, environment files and API keys
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.cert
+*.crt
+*.p12
+*.pfx
+id_rsa*
+secrets.*
+*.secret
+credentials.json
+service-account*.json
+api_key*
+token*.json
+
+# Logs and runtime databases
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.sql
+*.sqlite
+*.db
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editor and IDE configuration
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.temp
+
+# Node modules (if any JS tools are used)
+node_modules/
+dist/
+build/

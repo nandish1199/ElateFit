@@ -4,6 +4,16 @@ const WEIGHT_STORE = "weightEntries";
 const PHOTO_STORE = "progressPhotos";
 const GOAL_MAP_STORE = "goalMapState";
 const PERIODS = [7, 15, 30];
+
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 let weightDb;
 let weightEntries = [];
 let progressPhotos = [];
@@ -361,7 +371,7 @@ function renderEntries() {
     ? entries
         .map(
           (entry) => `
-        <div class="weightEntry"><div><div class="entryName">${entry.weight.toFixed(1)} kg</div><div class="entryMeta">${formatDate(entry.recordedAt)}${entry.notes ? ` · ${entry.notes}` : ""}</div></div><div class="entryActions"><button type="button" class="deleteWeight" data-id="${entry.id}" aria-label="Delete ${entry.weight} kilogram entry"><i class="fa-solid fa-xmark"></i></button></div></div>`,
+        <div class="weightEntry"><div><div class="entryName">${entry.weight.toFixed(1)} kg</div><div class="entryMeta">${formatDate(entry.recordedAt)}${entry.notes ? ` · ${escapeHtml(entry.notes)}` : ""}</div></div><div class="entryActions"><button type="button" class="deleteWeight" data-id="${escapeHtml(entry.id)}" aria-label="Delete ${entry.weight} kilogram entry"><i class="fa-solid fa-xmark"></i></button></div></div>`,
         )
         .join("")
     : '<div class="emptyState">No weight entries yet. Record your first measurement to start the chart.</div>';
@@ -380,7 +390,7 @@ function renderPhotos() {
     ? photos
         .map(
           (photo) =>
-            `<figure class="photoCard"><button type="button" class="photoPreview" data-id="${photo.id}" aria-label="View progress photo from ${formatDate(photo.capturedAt)}"><img src="${photo.photoUrl}" alt="Progress photo from ${formatDate(photo.capturedAt)}" /></button><figcaption><div class="photoCaptionText"><span>${formatDate(photo.capturedAt)}</span>${photo.note ? `<span class="photoCaptionNote">${photo.note}</span>` : ""}</div><button type="button" class="deletePhoto" data-id="${photo.id}" aria-label="Delete progress photo"><i class="fa-solid fa-trash"></i></button></figcaption></figure>`,
+            `<figure class="photoCard"><button type="button" class="photoPreview" data-id="${escapeHtml(photo.id)}" aria-label="View progress photo from ${formatDate(photo.capturedAt)}"><img src="${escapeHtml(photo.photoUrl)}" alt="Progress photo from ${formatDate(photo.capturedAt)}" /></button><figcaption><div class="photoCaptionText"><span>${formatDate(photo.capturedAt)}</span>${photo.note ? `<span class="photoCaptionNote">${escapeHtml(photo.note)}</span>` : ""}</div><button type="button" class="deletePhoto" data-id="${escapeHtml(photo.id)}" aria-label="Delete progress photo"><i class="fa-solid fa-trash"></i></button></figcaption></figure>`,
         )
         .join("")
     : '<div class="emptyState">No progress photos yet. Add one each month to compare your journey.</div>';

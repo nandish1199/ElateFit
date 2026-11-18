@@ -10,6 +10,16 @@ const PERIODS = [
   { label: "3 months", value: 90 },
 ];
 
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 let db;
 let medicines = [];
 let intakes = [];
@@ -115,7 +125,7 @@ function renderReminderTimeInputs(times = [""]) {
     .map(
       (time, index) => `
     <div class="reminderTimeRow">
-      <input type="time" class="medicineReminderTime" value="${time}" required aria-label="Reminder time ${index + 1}" />
+      <input type="time" class="medicineReminderTime" value="${escapeHtml(time)}" required aria-label="Reminder time ${index + 1}" />
       ${times.length > 1 ? `<button type="button" class="removeReminderButton" aria-label="Remove reminder time ${index + 1}"><i class="fa-solid fa-xmark"></i></button>` : ""}
     </div>`,
     )
@@ -211,7 +221,7 @@ function renderMedicines() {
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
     .map(
       (item) =>
-        `<div class="medicineItem"><div class="medicineItemHeader"><div><div class="medicineItemName">${item.name}</div><div class="medicineItemMeta">${item.dosage} · ${item.formType} · ${item.frequency}</div><div class="medicineItemMeta">${normalizedTimes(item).join(", ")} · ${item.meal} · ${daysLabel(item.days)}</div></div><div class="medicinePill">${item.active ? "Active" : "Paused"}</div></div><div class="medicineItemMeta">${item.notes || "No extra instructions saved."}</div><div class="medicineItemActions"><button type="button" class="editMedicine" data-id="${item.id}"><i class="fa-solid fa-pen"></i> EDIT</button><button type="button" class="toggleMedicine" data-id="${item.id}"><i class="fa-solid fa-power-off"></i> ${item.active ? "PAUSE" : "ACTIVATE"}</button><button type="button" class="deleteMedicine" data-id="${item.id}"><i class="fa-solid fa-trash"></i> DELETE</button></div></div>`,
+        `<div class="medicineItem"><div class="medicineItemHeader"><div><div class="medicineItemName">${escapeHtml(item.name)}</div><div class="medicineItemMeta">${escapeHtml(item.dosage)} · ${escapeHtml(item.formType)} · ${escapeHtml(item.frequency)}</div><div class="medicineItemMeta">${normalizedTimes(item).map(escapeHtml).join(", ")} · ${escapeHtml(item.meal)} · ${escapeHtml(daysLabel(item.days))}</div></div><div class="medicinePill">${item.active ? "Active" : "Paused"}</div></div><div class="medicineItemMeta">${escapeHtml(item.notes || "No extra instructions saved.")}</div><div class="medicineItemActions"><button type="button" class="editMedicine" data-id="${escapeHtml(item.id)}"><i class="fa-solid fa-pen"></i> EDIT</button><button type="button" class="toggleMedicine" data-id="${escapeHtml(item.id)}"><i class="fa-solid fa-power-off"></i> ${item.active ? "PAUSE" : "ACTIVATE"}</button><button type="button" class="deleteMedicine" data-id="${escapeHtml(item.id)}"><i class="fa-solid fa-trash"></i> DELETE</button></div></div>`,
     )
     .join("");
 }
@@ -242,7 +252,7 @@ function renderChecklist() {
     .map(({ medicine, time }) => {
       const currentDoseId = doseId(medicine.id, time);
       const isTaken = taken.has(currentDoseId);
-      return `<label class="medicineChecklistItem ${isTaken ? "is-taken" : ""}"><input type="checkbox" class="markMedicineTaken" data-dose-id="${currentDoseId}" data-id="${medicine.id}" data-time="${time}" ${isTaken ? "checked" : ""} /><div><div class="medicineChecklistHeader"><div><div class="medicineChecklistName">${medicine.name}</div><div class="medicineChecklistMeta">${medicine.dosage} · ${time} · ${medicine.meal}</div></div><div class="medicinePill">${isTaken ? "Taken" : "Pending"}</div></div><div class="medicineChecklistMeta">${medicine.route}${medicine.notes ? ` · ${medicine.notes}` : ""}</div><small>${medicine.frequency} · scheduled for ${WEEKDAYS[new Date().getDay()]}</small></div></label>`;
+      return `<label class="medicineChecklistItem ${isTaken ? "is-taken" : ""}"><input type="checkbox" class="markMedicineTaken" data-dose-id="${escapeHtml(currentDoseId)}" data-id="${escapeHtml(medicine.id)}" data-time="${escapeHtml(time)}" ${isTaken ? "checked" : ""} /><div><div class="medicineChecklistHeader"><div><div class="medicineChecklistName">${escapeHtml(medicine.name)}</div><div class="medicineChecklistMeta">${escapeHtml(medicine.dosage)} · ${escapeHtml(time)} · ${escapeHtml(medicine.meal)}</div></div><div class="medicinePill">${isTaken ? "Taken" : "Pending"}</div></div><div class="medicineChecklistMeta">${escapeHtml(medicine.route)}${medicine.notes ? ` · ${escapeHtml(medicine.notes)}` : ""}</div><small>${escapeHtml(medicine.frequency)} · scheduled for ${WEEKDAYS[new Date().getDay()]}</small></div></label>`;
     })
     .join("");
 }

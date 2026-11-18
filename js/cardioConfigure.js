@@ -4,6 +4,16 @@ const PLAN_STORE = "plans";
 const PLAN_KEY = "current";
 const CARDIO_DAYS_KEY = "elateFitCardioCompletedDays";
 
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 let db;
 let plan = [];
 let editingId = null;
@@ -534,7 +544,7 @@ function renderPlan() {
     ? plan
         .map(
           (item, i) =>
-            `<article class="cardioItem"><div class="orderControls"><button class="iconButton moveUp" data-id="${item.id}" aria-label="Move ${item.name} up" ${i === 0 ? "disabled" : ""}><i class="fa-solid fa-chevron-up"></i></button><button class="iconButton moveDown" data-id="${item.id}" aria-label="Move ${item.name} down" ${i === plan.length - 1 ? "disabled" : ""}><i class="fa-solid fa-chevron-down"></i></button></div><div><h3>${i + 1}. ${item.name}</h3><div class="itemMeta">${item.rounds} rounds · ${item.reps || "?"} reps × ${item.secondsPerRep || "?"}s · ${item.work}s total · ${item.rest}s between rounds</div><label class="transitionRestField">Rest before next cardio<input type="number" class="transitionRestInput" data-id="${item.id}" min="0" step="1" value="${item.transitionRest || 0}" /> seconds</label><div class="itemMeta">${item.notes || "No notes"}</div></div><div class="itemActions"><button class="iconButton editCardio" data-id="${item.id}" aria-label="Edit ${item.name}"><i class="fa-solid fa-pen"></i></button><button class="iconButton deleteCardio" data-id="${item.id}" aria-label="Delete ${item.name}"><i class="fa-solid fa-trash"></i></button></div></article>`,
+            `<article class="cardioItem"><div class="orderControls"><button class="iconButton moveUp" data-id="${escapeHtml(item.id)}" aria-label="Move ${escapeHtml(item.name)} up" ${i === 0 ? "disabled" : ""}><i class="fa-solid fa-chevron-up"></i></button><button class="iconButton moveDown" data-id="${escapeHtml(item.id)}" aria-label="Move ${escapeHtml(item.name)} down" ${i === plan.length - 1 ? "disabled" : ""}><i class="fa-solid fa-chevron-down"></i></button></div><div><h3>${i + 1}. ${escapeHtml(item.name)}</h3><div class="itemMeta">${item.rounds} rounds · ${item.reps || "?"} reps × ${item.secondsPerRep || "?"}s · ${item.work}s total · ${item.rest}s between rounds</div><label class="transitionRestField">Rest before next cardio<input type="number" class="transitionRestInput" data-id="${escapeHtml(item.id)}" min="0" step="1" value="${item.transitionRest || 0}" /> seconds</label><div class="itemMeta">${escapeHtml(item.notes || "No notes")}</div></div><div class="itemActions"><button class="iconButton editCardio" data-id="${escapeHtml(item.id)}" aria-label="Edit ${escapeHtml(item.name)}"><i class="fa-solid fa-pen"></i></button><button class="iconButton deleteCardio" data-id="${escapeHtml(item.id)}" aria-label="Delete ${escapeHtml(item.name)}"><i class="fa-solid fa-trash"></i></button></div></article>`,
         )
         .join("")
     : '<div class="planEmpty">No cardio added. Create your first block to build the session.</div>';
@@ -546,7 +556,7 @@ function renderSaved() {
     ? savedPlans
         .map(
           (p) =>
-            `<div class="savedPlan"><div><strong>${p.name}</strong><small>${p.items.length} cardio blocks</small></div><div><button class="iconButton loadPlan" data-id="${p.id}" aria-label="Load ${p.name}"><i class="fa-solid fa-rotate-left"></i></button><button class="iconButton deleteSaved" data-id="${p.id}" aria-label="Delete ${p.name}"><i class="fa-solid fa-xmark"></i></button></div></div>`,
+            `<div class="savedPlan"><div><strong>${escapeHtml(p.name)}</strong><small>${p.items.length} cardio blocks</small></div><div><button class="iconButton loadPlan" data-id="${escapeHtml(p.id)}" aria-label="Load ${escapeHtml(p.name)}"><i class="fa-solid fa-rotate-left"></i></button><button class="iconButton deleteSaved" data-id="${escapeHtml(p.id)}" aria-label="Delete ${escapeHtml(p.name)}"><i class="fa-solid fa-xmark"></i></button></div></div>`,
         )
         .join("")
     : "<div class='planEmpty'>No saved sessions yet.</div>";

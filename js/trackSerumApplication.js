@@ -11,6 +11,16 @@ const PERIODS = [
   { label: "6 months", value: 180 },
 ];
 
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 let serumDb;
 let serums = [];
 let applications = [];
@@ -220,22 +230,22 @@ function renderSerumList() {
   list.innerHTML = serums
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
     .map((serum) => {
-      const activeDays = serum.days.join(", ");
+      const activeDays = serum.days.map(escapeHtml).join(", ");
       return `
                 <div class="serumItem">
                     <div class="serumItemHeader">
                         <div>
-                            <div class="serumItemName">${serum.name}</div>
-                            <div class="serumItemMeta">${serum.dosage || "No dosage"} · ${serum.time || "No time"} · ${serumDaysLabel(serum.days)}</div>
+                            <div class="serumItemName">${escapeHtml(serum.name)}</div>
+                            <div class="serumItemMeta">${escapeHtml(serum.dosage || "No dosage")} · ${escapeHtml(serum.time || "No time")} · ${escapeHtml(serumDaysLabel(serum.days))}</div>
                             <div class="serumItemMeta">Days: ${activeDays}</div>
                         </div>
                         <div class="serumPill">${serum.active ? "Active" : "Paused"}</div>
                     </div>
-                    <div class="serumItemMeta">${serum.notes || "No extra notes saved."}</div>
+                    <div class="serumItemMeta">${escapeHtml(serum.notes || "No extra notes saved.")}</div>
                     <div class="serumItemActions">
-                        <button type="button" class="editSerum" data-id="${serum.id}"><i class="fa-solid fa-pen"></i> EDIT</button>
-                        <button type="button" class="toggleSerum" data-id="${serum.id}"><i class="fa-solid fa-power-off"></i> ${serum.active ? "PAUSE" : "ACTIVATE"}</button>
-                        <button type="button" class="deleteSerum" data-id="${serum.id}"><i class="fa-solid fa-trash"></i> DELETE</button>
+                        <button type="button" class="editSerum" data-id="${escapeHtml(serum.id)}"><i class="fa-solid fa-pen"></i> EDIT</button>
+                        <button type="button" class="toggleSerum" data-id="${escapeHtml(serum.id)}"><i class="fa-solid fa-power-off"></i> ${serum.active ? "PAUSE" : "ACTIVATE"}</button>
+                        <button type="button" class="deleteSerum" data-id="${escapeHtml(serum.id)}"><i class="fa-solid fa-trash"></i> DELETE</button>
                     </div>
                 </div>`;
     })
@@ -266,16 +276,16 @@ function renderChecklist() {
       const applied = todayApps.has(serum.id);
       return `
             <label class="checklistItem ${applied ? "is-applied" : ""}">
-                <input type="checkbox" class="markApplied" data-id="${serum.id}" ${applied ? "checked" : ""} />
+                <input type="checkbox" class="markApplied" data-id="${escapeHtml(serum.id)}" ${applied ? "checked" : ""} />
                 <div>
                     <div class="checklistHeader">
                         <div>
-                            <div class="checklistName">${serum.name}</div>
-                            <div class="checklistMeta">${serum.dosage || "No dosage"} · ${serum.time || "No time"}</div>
+                            <div class="checklistName">${escapeHtml(serum.name)}</div>
+                            <div class="checklistMeta">${escapeHtml(serum.dosage || "No dosage")} · ${escapeHtml(serum.time || "No time")}</div>
                         </div>
                         <div class="serumPill">${applied ? "Applied" : "Pending"}</div>
                     </div>
-                    <div class="checklistMeta">${serum.notes || "No extra notes saved."}</div>
+                    <div class="checklistMeta">${escapeHtml(serum.notes || "No extra notes saved.")}</div>
                     <small>Scheduled for ${WEEKDAY_INDEX[new Date().getDay()]}</small>
                 </div>
             </label>`;
