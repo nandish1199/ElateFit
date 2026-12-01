@@ -1226,3 +1226,232 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* --- Home Activity Calendar (_HomeActivityCalendar from main.dart) --- */
+.efCalendarSection {
+    margin: 0 auto 64px;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+.efCalendarCard {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E9EEE9;
+    border-radius: 22px;
+    box-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
+}
+
+.efCalendarHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.efCalendarEyebrow {
+    display: block;
+    color: #718078;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.efCalendarSub {
+    margin: 4px 0 0;
+    color: #18231E;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.efCalendarNav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.efCalendarNav strong {
+    min-width: 118px;
+    text-align: center;
+    color: #18231E;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.efCalendarNav button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #E9EEE9;
+    border-radius: 10px;
+    background: #F8FAF7;
+    color: #18231E;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 150ms ease;
+}
+
+.efCalendarNav button:hover {
+    background: #DFF2E6;
+}
+
+.efCalendarWeekdays,
+.efCalendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.efCalendarWeekdays {
+    margin-bottom: 8px;
+    color: #718078;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.efCalDay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 6px 4px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #F4F6F4;
+    color: #18231E;
+    cursor: pointer;
+    font: inherit;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.efCalDay:hover {
+    transform: translateY(-1px);
+}
+
+.efCalDay.is-empty {
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+.efCalDay.is-active {
+    background: #D8F29A;
+}
+
+.efCalDay.is-today {
+    border: 2px solid #18231E;
+}
+
+.efCalDay.is-selected {
+    box-shadow: 0 0 0 2px #1F6B5B;
+}
+
+.efCalDayNum {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #18231E;
+    line-height: 1;
+}
+
+.efCalDayIcons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    margin-top: 4px;
+    min-height: 24px;
+    place-items: center;
+}
+
+.efCalDayIcons i {
+    font-size: 0.68rem;
+    color: #18231E;
+}
+
+.efCalDayMore {
+    font-size: 0.62rem;
+    font-weight: 900;
+    color: #18231E;
+}
+
+.efCalendarLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.efLegendChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #F8FAF7;
+    border: 1px solid #E9EEE9;
+    color: #18231E;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.efLegendChip:nth-child(1) { background: #FFDFCB; border-color: transparent; }
+.efLegendChip:nth-child(2) { background: #D8F29A; border-color: transparent; }
+.efLegendChip:nth-child(3) { background: #DFF2E6; border-color: transparent; }
+.efLegendChip:nth-child(4) { background: #E7E1F6; border-color: transparent; }
+.efLegendChip:nth-child(5) { background: #DFF2E6; border-color: transparent; }
+
+@media (max-width: 600px) {
+    .efCalendarSection {
+        padding: 0 14px;
+        margin: 0 auto 44px;
+    }
+
+    .efCalendarCard {
+        padding: 16px 12px;
+        border-radius: 20px;
+    }
+
+    .efCalendarHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .efCalendarNav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .efCalendarWeekdays,
+    .efCalendarGrid {
+        gap: 4px;
+    }
+
+    .efCalDay {
+        min-height: 48px;
+        padding: 4px 2px;
+        border-radius: 9px;
+    }
+
+    .efCalDayNum {
+        font-size: 0.7rem;
+    }
+
+    .efCalDayIcons {
+        gap: 2px;
+        min-height: 20px;
+    }
+
+    .efCalDayIcons i {
+        font-size: 0.58rem;
+    }
+
+    .efLegendChip {
+        font-size: 0.7rem;
+        padding: 4px 9px;
+    }
+}

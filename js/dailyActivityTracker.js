@@ -227,7 +227,154 @@ async function refreshDailyActivityTracker() {
       `Could not check today's status for ${failedTrackers.join(", ")}.`,
     );
   }
+
+  await refreshActivityCalendar();
 }
+
+const CALENDAR_ACTIVITY_META = {
+  workout: { label: "Workout", icon: "fa-dumbbell" },
+  calorie: { label: "Calories", icon: "fa-bowl-food" },
+  cardio: { label: "Cardio", icon: "fa-person-running" },
+  breathe: { label: "Breathe", icon: "fa-wind" },
+  stretch: { label: "Stretch", icon: "fa-person-walking" },
+};
+const CALENDAR_ACTIVITY_ORDER = ["workout", "calorie", "cardio", "breathe", "stretch"];
+
+let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let calendarActivitiesByDay = new Map();
+let selectedCalendarDayKey = null;
+
+function addCalendarActivity(day, type) {
+  if (!day) return;
+  if (!calendarActivitiesByDay.has(day)) {
+    calendarActivitiesByDay.set(day, new Set());
+  }
+  calendarActivitiesByDay.get(day).add(type);
+}
+
+async function loadCalendarActivities() {
+  const nextMap = new Map();
+  calendarActivitiesByDay = nextMap;
+
+  const [workoutEntries, foodEntries] = await Promise.all([
+    readActivityEntries("elateFitWorkoutDB", "workouts").catch(() => []),
+    readActivityEntries("elateFitNutritionDB", "foodEntries").catch(() => []),
+  ]);
+
+  workoutEntries.forEach((entry) => {
+    if (entry.createdAt) addCalendarActivity(localDayKey(entry.createdAt), "workout");
+  });
+  foodEntries.forEach((entry) => {
+    if (entry.createdAt) addCalendarActivity(localDayKey(entry.createdAt), "calorie");
+  });
+
+  [
+    ["elateFitCardioCompletedDays", "cardio"],
+    ["elateFitBreatheCompletedDays", "breathe"],
+    ["elateFitStretchCompletedDays", "stretch"],
+  ].forEach(([key, type]) => {
+    try {
+      const days = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(days)) {
+        days.forEach((day) => addCalendarActivity(day, type));
+      }
+    } catch (_) {}
+  });
+}
+
+function renderActivityCalendar() {
+  const grid = document.getElementById("efCalendarGrid");
+  const monthLabel = document.getElementById("efCalendarMonthLabel");
+  if (!grid || !monthLabel) return;
+
+  const year = calendarCursor.getFullYear();
+  const month = calendarCursor.getMonth();
+  monthLabel.textContent = new Intl.DateTimeFormat(undefined, {
+    month: "long",
+    year: "numeric",
+  }).format(calendarCursor);
+
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayKey = localDayKey(new Date());
+
+  const cells = [];
+  for (let i = 0; i < firstWeekday; i++) {
+    cells.push('<span class="efCalDay is-empty" aria-hidden="true"></span>');
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    const set = calendarActivitiesByDay.get(key);
+    const ordered = set ? CALENDAR_ACTIVITY_ORDER.filter((t) => set.has(t)) : [];
+    const isToday = key === todayKey;
+    const isSelected = key === selectedCalendarDayKey;
+
+    let iconsHtml = "";
+    if (ordered.length) {
+      const visibleCount = ordered.length > 4 ? 3 : ordered.length;
+      for (let i = 0; i < visibleCount; i++) {
+        const meta = CALENDAR_ACTIVITY_META[ordered[i]];
+        iconsHtml += `<i class="fa-solid ${meta.icon}" title="${meta.label}" aria-hidden="true"></i>`;
+      }
+      if (ordered.length > 4) {
+        iconsHtml += `<span class="efCalDayMore">+${ordered.length - 3}</span>`;
+      }
+    }
+
+    const summaryText = ordered.length
+      ? ordered.map((t) => CALENDAR_ACTIVITY_META[t].label).join(", ")
+      : "No activities logged";
+
+    cells.push(
+      `<button type="button" class="efCalDay${ordered.length ? " is-active" : ""}${isToday ? " is-today" : ""}${isSelected ? " is-selected" : ""}" data-cal-day="${key}" aria-label="${key}: ${summaryText}">
+        <span class="efCalDayNum">${day}</span>
+        <span class="efCalDayIcons">${iconsHtml}</span>
+      </button>`,
+    );
+  }
+
+  grid.innerHTML = cells.join("");
+}
+
+async function refreshActivityCalendar() {
+  if (!document.getElementById("efCalendarGrid")) return;
+  await loadCalendarActivities();
+  renderActivityCalendar();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const prevBtn = document.getElementById("efCalendarPrevBtn");
+  const nextBtn = document.getElementById("efCalendarNextBtn");
+  const grid = document.getElementById("efCalendarGrid");
+  const detailEl = document.getElementById("efCalendarDayDetail");
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
+      renderActivityCalendar();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1);
+      renderActivityCalendar();
+    });
+  }
+  if (grid && detailEl) {
+    grid.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-cal-day]");
+      if (!btn) return;
+      selectedCalendarDayKey = btn.dataset.calDay;
+      const set = calendarActivitiesByDay.get(selectedCalendarDayKey);
+      const ordered = set ? CALENDAR_ACTIVITY_ORDER.filter((t) => set.has(t)) : [];
+      detailEl.textContent = ordered.length
+        ? `${selectedCalendarDayKey}: ${ordered.map((t) => CALENDAR_ACTIVITY_META[t].label).join(" • ")}`
+        : `${selectedCalendarDayKey}: No activities logged.`;
+      renderActivityCalendar();
+    });
+  }
+});
 
 document.addEventListener("DOMContentLoaded", refreshDailyActivityTracker);
 window.addEventListener("pageshow", (event) => {

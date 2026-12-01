@@ -377,7 +377,6 @@
         .micronutrientPanel {
             grid-column: 1 / -1;
             background: #FFFFFF;
-            border-top: 3px solid var(--nutrition-green);
         }
 
         .micronutrientPanel p {
@@ -390,12 +389,12 @@
 
         .micronutrientList {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
-            max-height: 620px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            max-height: 640px;
             overflow-y: auto;
-            padding: 2px 8px 8px 2px;
-            border-top: 1px solid rgba(220, 233, 223, .72);
+            padding: 12px 8px 8px 2px;
+            border-top: 1px solid var(--nutrition-line);
             scrollbar-color: var(--nutrition-green) #E5F0E7;
             scrollbar-width: thin;
         }
@@ -417,19 +416,28 @@
             position: relative;
             overflow: hidden;
             min-width: 0;
-            padding: 12px;
-            border: 1px solid var(--nutrition-line);
-            border-top: 3px solid #86B98F;
-            border-radius: 3px;
-            background: #ffffff;
-            box-shadow: 0 3px 10px rgba(22, 101, 52, .045);
-            transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+            padding: 16px;
+            border: none;
+            border-radius: 18px;
+            background: var(--nutrition-mint);
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .micronutrientCard:nth-child(4n+2) {
+            background: var(--nutrition-peach);
+        }
+
+        .micronutrientCard:nth-child(4n+3) {
+            background: var(--nutrition-lavender);
+        }
+
+        .micronutrientCard:nth-child(4n) {
+            background: var(--nutrition-lime);
         }
 
         .micronutrientCard:hover {
-            border-color: #B7D4BE;
-            box-shadow: 0 7px 16px rgba(22, 101, 52, .09);
-            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(24, 35, 30, .08);
+            transform: translateY(-2px);
         }
 
         .micronutrientHeader {
@@ -437,12 +445,14 @@
             align-items: flex-start;
             justify-content: space-between;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .micronutrientCard span {
             display: block;
-            color: var(--nutrition-muted);
-            font-size: 0.72rem;
+            color: #3F4E46;
+            font-size: 0.78rem;
+            font-weight: 700;
             line-height: 1.3;
         }
 
@@ -450,17 +460,19 @@
             display: block;
             margin-top: 6px;
             color: var(--nutrition-ink);
-            font-size: 1rem;
+            font-size: 0.95rem;
+            font-weight: 800;
             letter-spacing: .01em;
         }
 
         .micronutrientHeader strong {
             margin: 0;
             color: var(--nutrition-ink);
-            font-size: 0.74rem;
+            font-size: 0.76rem;
+            font-weight: 800;
             line-height: 1.3;
             text-align: right;
-            white-space: nowrap;
+            white-space: normal;
         }
 
         .micronutrientProgressTrack {
@@ -468,21 +480,21 @@
             margin-top: 10px;
             overflow: hidden;
             border-radius: 999px;
-            background: #E5F0E7;
+            background: rgba(24, 35, 30, 0.12);
         }
 
         .micronutrientProgressTrack span {
             display: block;
             height: 100%;
             border-radius: inherit;
-            background: var(--nutrition-green);
+            background: var(--nutrition-ink);
             transition: width 220ms ease;
         }
 
         .micronutrientGuidance {
-            margin: 10px 0 0;
-            color: var(--nutrition-muted);
-            font-size: 0.72rem;
+            margin: 12px 0 0;
+            color: #3F4E46;
+            font-size: 0.76rem;
             line-height: 1.45;
         }
 
@@ -874,7 +886,9 @@
             .micronutrientList {
                 grid-template-columns: 1fr;
                 gap: 10px;
-                max-height: 70vh;
+                max-height: none;
+                overflow-y: visible;
+                padding: 10px 0 0;
             }
 
             .foodCalendarTools {

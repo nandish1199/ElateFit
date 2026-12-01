@@ -9,7 +9,7 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="images/static/logo.png" />
   <link rel="stylesheet" href="css/allcommon.css?v=2" />
-  <link rel="stylesheet" href="css/index.css?v=3" />
+  <link rel="stylesheet" href="css/index.css?v=4" />
   <title>Elatefit.com</title>
 
   <meta name="description"
@@ -349,13 +349,40 @@
 
       </div>
     </section>
+
+    <section class="contentSection efCalendarSection" aria-labelledby="activityCalendarHeading">
+      <div class="efCalendarCard">
+        <div class="efCalendarHeader">
+          <div>
+            <span class="efCalendarEyebrow" id="activityCalendarHeading">ACTIVITY CALENDAR</span>
+            <p class="efCalendarSub" id="efCalendarDayDetail">Tap any highlighted day to see logged activities.</p>
+          </div>
+          <div class="efCalendarNav" aria-label="Change calendar month">
+            <button type="button" id="efCalendarPrevBtn" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+            <strong id="efCalendarMonthLabel">--</strong>
+            <button type="button" id="efCalendarNextBtn" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="efCalendarWeekdays" aria-hidden="true">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="efCalendarGrid" id="efCalendarGrid" role="grid" aria-label="Monthly wellness activity calendar"></div>
+        <div class="efCalendarLegend" aria-label="Activity icons legend">
+          <span class="efLegendChip"><i class="fa-solid fa-dumbbell"></i> Workout</span>
+          <span class="efLegendChip"><i class="fa-solid fa-bowl-food"></i> Calories</span>
+          <span class="efLegendChip"><i class="fa-solid fa-person-running"></i> Cardio</span>
+          <span class="efLegendChip"><i class="fa-solid fa-wind"></i> Breathe</span>
+          <span class="efLegendChip"><i class="fa-solid fa-person-walking"></i> Stretch</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <iframe src="fragfooter.html" id="footer" loading="lazy"></iframe>
   <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
     crossorigin="anonymous"></script>
   <script src="js/allcommon.js"></script>
-  <script src="js/dailyActivityTracker.js?v=2"></script>
+  <script src="js/dailyActivityTracker.js?v=3"></script>
   <script type="text/javascript">
     $(document).ready(function () {
       $("#kamasutra").on("click", function (e) {
