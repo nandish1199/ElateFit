@@ -22,18 +22,18 @@
     position: relative;
     overflow: hidden;
     margin-bottom: 22px;
-    padding: 28px clamp(18px, 4vw, 48px);
-    background: #ffffff;
-    border: 1px solid var(--profile-line);
-    border-radius: 24px;
-    box-shadow: var(--profile-shadow);
+    padding: 28px clamp(18px, 4vw, 36px);
+    background: var(--profile-ink);
+    color: #FFFFFF;
+    border-radius: 26px;
+    box-shadow: 0 10px 28px rgba(24, 35, 30, .14);
 }
 
 .profileHero h1 {
     margin: 0 0 8px;
-    color: var(--profile-ink);
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    letter-spacing: .04em;
+    color: #FFFFFF;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    letter-spacing: -0.01em;
     font-weight: 800;
 }
 
@@ -42,10 +42,13 @@
     align-items: center;
     gap: 7px;
     margin-bottom: 12px;
-    color: var(--profile-green);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(216, 242, 154, .16);
+    color: var(--profile-lime);
     font-size: .75rem;
     font-weight: 700;
-    letter-spacing: .14em;
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
@@ -55,7 +58,7 @@
 
 .profileHero p {
     margin: 0;
-    color: var(--profile-muted);
+    color: #CBD5CF;
     line-height: 1.55;
 }
 
@@ -96,13 +99,16 @@
 }
 
 .whatsTodayButton {
-    background: var(--profile-ink);
-    color: var(--profile-lime);
+    background: var(--profile-lime);
+    border-color: var(--profile-lime) !important;
+    color: var(--profile-ink);
 }
 
 .whatsTodayButton:hover,
 .whatsTodayButton:focus-visible {
-    background: #23332C;
+    background: #FFFFFF;
+    border-color: #FFFFFF !important;
+    color: var(--profile-ink);
 }
 
 .howToUseButton {

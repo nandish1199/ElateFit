@@ -8,7 +8,7 @@
         integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" href="../images/static/logo.png" />
-    <link rel="stylesheet" href="../css/allcommon.css" />
+    <link rel="stylesheet" href="../css/allcommon.css?v=2" />
     <title>BMI Calculator, Elatefit</title>
     <meta name="description"
         content="Calculate your Body Mass Index (BMI), ideal weight category, and health metrics with the free ElateFit BMI calculator.">
@@ -17,13 +17,14 @@
     <meta name="author" content="elatefit">
     <style>
         :root {
-            --bmi-ink: #24352a;
-            --bmi-muted: #64756a;
-            --bmi-green: #757575;
-            --bmi-dark: #166534;
+            --bmi-ink: #18231E;
+            --bmi-muted: #718078;
+            --bmi-green: #18231E;
+            --bmi-dark: #1F6B5B;
+            --bmi-lime: #D8F29A;
             --bmi-paper: #FFFFFF;
-            --bmi-line: #DCE9DF;
-            --bmi-shadow: 0 14px 32px rgba(22, 101, 52, .08);
+            --bmi-line: #E9EEE9;
+            --bmi-shadow: 0 4px 20px rgba(24, 35, 30, .04);
         }
 
         * {
@@ -32,9 +33,9 @@
 
         body {
             margin: 0;
-            background: #F8FAF8;
+            background: #F8FAF7;
             color: var(--bmi-ink);
-            font-family: Segoe UI, Tahoma, sans-serif;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         }
 
         .bmiPage {
@@ -52,35 +53,38 @@
             justify-content: space-between;
             gap: 24px;
             margin-bottom: 22px;
-            padding: 30px clamp(18px, 4vw, 48px);
-            background: #FFFFFF;
-            border: 1px solid var(--bmi-line);
-            border-top: 4px solid var(--bmi-green);
-            border-radius: 3px;
-            box-shadow: var(--bmi-shadow);
+            padding: 28px clamp(18px, 4vw, 36px);
+            background: var(--bmi-ink);
+            color: #FFFFFF;
+            border-radius: 26px;
+            box-shadow: 0 10px 28px rgba(24, 35, 30, .14);
         }
 
         .bmiEyebrow {
-            margin: 0 0 8px;
-            color: var(--bmi-green);
+            display: inline-block;
+            margin: 0 0 10px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(216, 242, 154, .16);
+            color: var(--bmi-lime);
             font-size: .75rem;
             font-weight: 800;
-            letter-spacing: .14em;
+            letter-spacing: .08em;
             text-transform: uppercase;
         }
 
         .bmiHero h1 {
             margin: 0 0 8px;
-            color: var(--bmi-ink);
-            font-size: clamp(1.5rem, 3vw, 2.35rem);
+            color: #FFFFFF;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
             font-weight: 800;
-            letter-spacing: .06em;
+            letter-spacing: -0.01em;
         }
 
         .bmiHero p:not(.bmiEyebrow) {
             max-width: 700px;
             margin: 0;
-            color: var(--bmi-muted);
+            color: #CBD5CF;
             line-height: 1.55;
         }
 
@@ -333,7 +337,7 @@
 
 <body>
     <div id="navBarContainer"><button type="button" class="btn-warning" id="toggleBtn"><i
-                class="fa-sharp fa-solid fa-bars"></i></button><iframe id="searchbar" src="../fragsearchbar.html"
+                class="fa-sharp fa-solid fa-bars"></i></button><iframe id="searchbar" src="../fragsearchbar.html?v=2"
             loading="lazy"></iframe></div>
     <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
     <main class="bmiPage">

@@ -8,7 +8,7 @@
         integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" href="../images/static/logo.png" />
-    <link rel="stylesheet" href="../css/allcommon.css" />
+    <link rel="stylesheet" href="../css/allcommon.css?v=2" />
     <title>Height to Weight Ratio Calculator, Elatefit</title>
     <meta name="description"
         content="Determine your healthy height-to-weight ratio and ideal body weight range based on gender with ElateFit.">
@@ -16,30 +16,33 @@
     <meta name="author" content="elatefit">
     <style>
         :root {
-            --hw-ink: #24352a;
-            --hw-muted: #64756a;
-            --hw-green: #757575;
-            --hw-green-dark: #166534;
-            --hw-gold: #15803D;
+            --hw-ink: #18231E;
+            --hw-muted: #718078;
+            --hw-green: #18231E;
+            --hw-green-dark: #1F6B5B;
+            --hw-gold: #1F6B5B;
+            --hw-lime: #D8F29A;
             --hw-paper: #FFFFFF;
-            --hw-line: #DCE9DF;
-            --hw-shadow: 0 10px 28px rgba(22, 101, 52, 0.08);
+            --hw-line: #E9EEE9;
+            --hw-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
         }
 
         body {
-            background: #F8FAF8;
+            background: #F8FAF7;
             color: var(--hw-ink);
         }
 
         .hwTitle {
             box-sizing: border-box;
-            margin: 70px 0 0;
-            padding: 30px clamp(18px, 5vw, 72px);
-            color: var(--hw-ink);
-            background: #FFFFFF;
-            border-bottom: 1px solid var(--hw-line);
+            max-width: 960px;
+            margin: 90px auto 0;
+            padding: 28px clamp(18px, 4vw, 36px);
+            color: #FFFFFF;
+            background: var(--hw-ink);
+            border-radius: 26px;
+            box-shadow: 0 10px 28px rgba(24, 35, 30, 0.14);
             font-size: clamp(1.4rem, 3vw, 2.15rem) !important;
-            letter-spacing: 0.06em;
+            letter-spacing: -0.01em;
         }
 
         .hwForm {
@@ -189,7 +192,7 @@
         <button type="button" class="btn-warning" id="toggleBtn">
             <i class="fa-sharp fa-solid fa-bars"></i>
         </button>
-        <iframe id="searchbar" src="../fragsearchbar.html" name="iframe_a" title="Iframe Example"></iframe>
+        <iframe id="searchbar" src="../fragsearchbar.html?v=2" name="iframe_a" title="Iframe Example"></iframe>
     </div>
     <iframe id="navframe" src="../fragnav.html" name="iframe_a" title="Iframe Example"></iframe>
 
