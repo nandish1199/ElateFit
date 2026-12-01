@@ -1,18 +1,19 @@
 :root {
-    --serum-ink: #24352a;
-    --serum-muted: #64756a;
-    --serum-green: #757575;
-    --serum-dark: #166534;
-    --serum-gold: #15803D;
+    --serum-ink: #18231E;
+    --serum-muted: #718078;
+    --serum-green: #18231E;
+    --serum-dark: #1F6B5B;
+    --serum-gold: #1F6B5B;
+    --serum-lime: #D8F29A;
     --serum-paper: #FFFFFF;
-    --serum-line: #DCE9DF;
-    --serum-blush: #DCE9DF;
-    --serum-sage: #EFF8F0;
-    --serum-shadow: 0 14px 34px rgba(22, 101, 52, .08);
+    --serum-line: #E9EEE9;
+    --serum-blush: #FFDFCB;
+    --serum-sage: #DFF2E6;
+    --serum-shadow: 0 4px 20px rgba(24, 35, 30, .04);
 }
 
 body {
-    background: #F8FAF8;
+    background: #F8FAF7;
 }
 
 .serumPage {
@@ -30,8 +31,7 @@ body {
     padding: 28px clamp(18px, 4vw, 48px);
     background: #FFFFFF;
     border: 1px solid var(--serum-line);
-    border-top: 4px solid var(--serum-green);
-    border-radius: 3px;
+    border-radius: 24px;
     box-shadow: var(--serum-shadow);
 }
 

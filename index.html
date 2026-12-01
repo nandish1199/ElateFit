@@ -8,8 +8,8 @@
     integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="images/static/logo.png" />
-  <link rel="stylesheet" href="css/allcommon.css" />
-  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/allcommon.css?v=2" />
+  <link rel="stylesheet" href="css/index.css?v=3" />
   <title>Elatefit.com</title>
 
   <meta name="description"
@@ -29,27 +29,111 @@
   <iframe id="navframe" src="fragnav.html" loading="lazy"></iframe>
 
   <main>
-    <section class="indexfrontHead" aria-labelledby="welcome-heading">
-      <div class="indexfrontHeadleft">
-        <p class="eyebrow">A practical guide to feeling better</p>
-        <h1 class="indexfrontText" id="welcome-heading">Welcome to <span id="ininFront">Elate<span>Fit</span></span>
-        </h1>
-        <p id="indexFrontPara">
-          Here, you'll find information about yoga, fitness, health calculators, diet plans, blogs, and everything else
-          related to health and fitness.
-        </p>
-        <div id="indexLinkContainer">
-          <a href="calculators/workoutTracker.html" class="heroAction heroActionPrimary" id="sleepMusicBtn"><i
-              class="fa-solid fa-dumbbell"></i> WORKOUT TRACKER</a>
-          <a href="calculators/calcCategories.html" class="heroAction"><i class="fa-solid fa-chart-line"></i> FITNESS
-            TRACKERS</a>
-          <button type="button" class="heroAction aiAssistButton" id="aiAssistButton"><i
-              class="fa-solid fa-wand-magic-sparkles"></i> AI ASSIST</button>
+    <section class="flutterHomeTop" aria-label="Daily Dashboard">
+      <!-- _header() from main.dart -->
+      <header class="efHeader">
+        <div class="efHeaderBrand">
+          <div class="efHeaderLogo">
+            <img src="images/static/logo.png" alt="Elatefit logo" />
+          </div>
+          <div>
+            <h1 class="efHeaderTitle">Elatefit</h1>
+            <p class="efHeaderSubtitle">Let’s make today feel good.</p>
+          </div>
         </div>
-      </div>
-      <div class="indexfrontHeadRight">
-        <img src="images/static/wllogo.png" id="front-index-img" class="card-img-top" alt="yoga" loading="lazy" />
-      </div>
+        <div class="efHeaderActions">
+          <a href="calculators/groceryList.html" class="efIconActionBtn" title="Weekly Grocery List (Targeting Deficits)"
+            aria-label="Weekly Grocery List (Targeting Deficits)">
+            <i class="fa-solid fa-basket-shopping"></i>
+          </a>
+          <a href="calculators/aiAnalysis.html" class="efAiPillBtn" aria-label="Open AI Health Analysis">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>AI</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- _howToUseButton() from main.dart -->
+      <a class="efHowToCard" href="howToUse.html">
+        <span class="efHowToIcon"><i class="fa-regular fa-circle-question"></i></span>
+        <span class="efHowToCopy">
+          <strong>How to use?</strong>
+          <small>Step-by-step setup &amp; video tutorials</small>
+        </span>
+        <span class="efHowToGuidePill">
+          <span>Guide</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </span>
+      </a>
+
+      <!-- _snapshot() from main.dart -->
+      <section class="efSnapshotCard" aria-labelledby="snapshotHeading">
+        <div class="efSnapshotTop">
+          <span class="efSnapshotEyebrow" id="snapshotHeading">DAILY SNAPSHOT</span>
+          <span class="efSnapshotDate" id="snapshotDateBadge">--</span>
+        </div>
+
+        <a href="calculators/calorieCalculator.html" class="efSnapshotMacros" title="Open Calorie Tracker">
+          <div class="efMacroCol">
+            <span>Calories Intake</span>
+            <strong id="snapshotCaloriesValue">0 kcal</strong>
+          </div>
+          <div class="efMacroCol">
+            <span>Protein Intake</span>
+            <strong id="snapshotProteinValue">0 g</strong>
+          </div>
+        </a>
+
+        <div class="efFastingBanner" id="snapshotFastingBanner">
+          <span class="efFastingIcon"><i class="fa-solid fa-hourglass-half"></i></span>
+          <div class="efFastingCopy">
+            <span>Next Intermittent Fasting</span>
+            <strong id="snapshotFastingDate">-- (13th &amp; 28th)</strong>
+          </div>
+          <span class="efFastingBadge" id="snapshotFastingBadge">
+            <i class="fa-regular fa-clock"></i>
+            <span id="snapshotFastingCountdown">--</span>
+          </span>
+        </div>
+
+        <div class="efTaskRow" aria-label="Daily activity checklist">
+          <a href="calculators/workoutTracker.html" class="efTaskItem" data-snapshot-task="workout">
+            <span class="efTaskCircle">
+              <i class="fa-solid fa-dumbbell"></i>
+              <span class="efTaskCheck" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            </span>
+            <span class="efTaskLabel">Workout</span>
+          </a>
+          <a href="calculators/calorieCalculator.html" class="efTaskItem" data-snapshot-task="calorie">
+            <span class="efTaskCircle">
+              <i class="fa-solid fa-bowl-food"></i>
+              <span class="efTaskCheck" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            </span>
+            <span class="efTaskLabel">Calories</span>
+          </a>
+          <a href="calculators/cardioConfigure.html" class="efTaskItem" data-snapshot-task="cardio">
+            <span class="efTaskCircle">
+              <i class="fa-solid fa-person-running"></i>
+              <span class="efTaskCheck" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            </span>
+            <span class="efTaskLabel">Cardio</span>
+          </a>
+          <a href="calculators/stretchingConfigure.html" class="efTaskItem" data-snapshot-task="stretch">
+            <span class="efTaskCircle">
+              <i class="fa-solid fa-person-walking"></i>
+              <span class="efTaskCheck" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            </span>
+            <span class="efTaskLabel">Stretch</span>
+          </a>
+          <a href="calculators/breathingExercise.html" class="efTaskItem" data-snapshot-task="breathe">
+            <span class="efTaskCircle">
+              <i class="fa-solid fa-wind"></i>
+              <span class="efTaskCheck" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            </span>
+            <span class="efTaskLabel">Breathe</span>
+          </a>
+        </div>
+      </section>
     </section>
 
     <nav class="quickNav" aria-label="Popular sections">
@@ -97,33 +181,33 @@
           </div>
         </div> -->
 
-        <div class="indexcard">
-          <img src="images/static/yogaLogo.png" class="card-img-top" alt="..." loading="lazy" />
-          <div class="card-body">
+        <a href="yoga/yogaCategories.html" class="indexcard efWellnessTile efTile--peach">
+          <div class="efTileTop">
+            <i class="fa-solid fa-spa efTileIcon" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-right efTileChevron" aria-hidden="true"></i>
+          </div>
+          <div class="efTileBody">
             <h5 class="card-title">Yoga</h5>
             <p class="card-text">
               This section provides an explanation of what yoga actually is and how to maintain good health according to
-              the
-              Hathayoga Pradipika.
+              the Hathayoga Pradipika.
             </p>
-            <a href="yoga/yogaCategories.html" class="heroAction" style="border-radius: 20px">EXPLORE <i
-                class="fa-solid fa-right-long"></i></a>
           </div>
-        </div>
+        </a>
 
-        <div class="indexcard">
-          <img src="images/static/healthCalculator.png" class="card-img-top" alt="..." loading="lazy" />
-          <div class="card-body">
+        <a href="calculators/calcCategories.html" class="indexcard efWellnessTile efTile--lime">
+          <div class="efTileTop">
+            <i class="fa-solid fa-laptop-medical efTileIcon" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-right efTileChevron" aria-hidden="true"></i>
+          </div>
+          <div class="efTileBody">
             <h5 class="card-title">Health Calculator</h5>
             <p class="card-text">
               Here, you'll find the top health calculators that can help you understand how to improve your health
-              through
-              analogies.
+              through analogies.
             </p>
-            <a href="calculators/calcCategories.html" class="heroAction" style="border-radius: 20px">EXPLORE <i
-                class="fa-solid fa-right-long"></i></a>
           </div>
-        </div>
+        </a>
 
         <!-- <div class="indexcard">
           <img src="images/static/wllogo.png" class="card-img-top" alt="..." loading="lazy" />
@@ -149,19 +233,19 @@
           </div>
         </div> -->
 
-        <div class="indexcard">
-          <img src="images/static/nutritionLogo.png" class="card-img-top" alt="..." loading="lazy" />
-          <div class="card-body">
+        <a href="nutrition/nutcategories.html" class="indexcard efWellnessTile efTile--mint">
+          <div class="efTileTop">
+            <i class="fa-solid fa-apple-whole efTileIcon" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-right efTileChevron" aria-hidden="true"></i>
+          </div>
+          <div class="efTileBody">
             <h5 class="card-title">Nutrition</h5>
             <p class="card-text">
               Here, you'll find the Ayurvedic perspective on nutritional content of common foods, with clear indications
-              of
-              those that promote weight loss and those that promote weight gain.
+              of those that promote weight loss and those that promote weight gain.
             </p>
-            <a href="nutrition/nutcategories.html" class="heroAction" style="border-radius: 20px">EXPLORE <i
-                class="fa-solid fa-right-long"></i></a>
           </div>
-        </div>
+        </a>
 
         <!-- <div class="indexcard">
           <img src="images/static/sleepLogo.png" class="card-img-top" alt="Developer" loading="lazy" />
@@ -175,31 +259,32 @@
           </div>
         </div> -->
 
-        <div class="indexcard">
-          <img src="images/static/sleepLogo.png" class="card-img-top" alt="Developer" loading="lazy" />
-          <div class="card-body">
+        <a href="sleepmusic/musicMixer2.html" class="indexcard efWellnessTile efTile--lavender">
+          <div class="efTileTop">
+            <i class="fa-solid fa-moon efTileIcon" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-right efTileChevron" aria-hidden="true"></i>
+          </div>
+          <div class="efTileBody">
             <h5 class="card-title">Sleep Better</h5>
             <p class="card-text">
               Here, you'll get and can create the best sleep sounds as per your requirements.
             </p>
-            <a href="sleepmusic/musicMixer2.html" class="heroAction" style="border-radius: 20px">EXPLORE <i
-                class="fa-solid fa-right-long"></i></a>
           </div>
-        </div>
+        </a>
 
-        <div class="indexcard">
-          <img src="images/static/ayurLogo.png" class="card-img-top" alt="..." loading="lazy" />
-          <div class="card-body">
+        <a href="ayurveda/ayurvedaCategories.html" class="indexcard efWellnessTile efTile--peach">
+          <div class="efTileTop">
+            <i class="fa-solid fa-leaf efTileIcon" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-right efTileChevron" aria-hidden="true"></i>
+          </div>
+          <div class="efTileBody">
             <h5 class="card-title">Ayurveda</h5>
             <p class="card-text">
               Here, you'll get the knowledge on how to treat various diseases and the healthy way of living as per
-              Sushruta
-              Samhita.
+              Sushruta Samhita.
             </p>
-            <a href="ayurveda/ayurvedaCategories.html" class="heroAction" style="border-radius: 20px">EXPLORE <i
-                class="fa-solid fa-right-long"></i></a>
           </div>
-        </div>
+        </a>
 
         <!-- <div class="indexcard">
           <img src="images/static/vastuLogo.png" class="card-img-top" alt="..." loading="lazy" />
@@ -295,24 +380,7 @@
   <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
     crossorigin="anonymous"></script>
   <script src="js/allcommon.js"></script>
-  <script src="js/dailyActivityTracker.js"></script>
-  <div class="aiAssistDialog" id="aiAssistDialog" hidden>
-    <div class="aiAssistBackdrop" data-ai-close></div>
-    <section class="aiAssistPanel" role="dialog" aria-modal="true" aria-labelledby="aiAssistHeading">
-      <div class="aiAssistHeader">
-        <div>
-          <p class="eyebrow">Personal health overview</p>
-          <h2 id="aiAssistHeading">AI Assist</h2>
-        </div>
-        <button type="button" class="aiAssistClose" data-ai-close aria-label="Close AI Assist">&times;</button>
-      </div>
-      <div class="aiAssistLoading" id="aiAssistLoading">Reading your saved health data...</div>
-      <div class="aiAssistReport" id="aiAssistReport"></div>
-      <p class="aiAssistDisclaimer">This is an educational summary, not a medical diagnosis. Consult a qualified
-        professional for medical, dietary, or exercise decisions.</p>
-    </section>
-  </div>
-  <script src="js/aiAssist.js"></script>
+  <script src="js/dailyActivityTracker.js?v=2"></script>
   <script type="text/javascript">
     $(document).ready(function () {
       $("#kamasutra").on("click", function (e) {

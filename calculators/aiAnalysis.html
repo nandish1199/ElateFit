@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="../images/static/logo.png" />
+    <link rel="stylesheet" href="../css/allcommon.css?v=2" />
+    <title>AI Health Analysis, ElateFit</title>
+    <meta name="description"
+        content="Comprehensive 7-day and 30-day AI health, workout, micronutrient, and prescriptive fitness analysis in ElateFit.">
+    <meta name="keywords" content="ai health analysis, workout review, micronutrient deficiency, fitness coach, elatefit">
+    <meta name="author" content="elatefit">
+    <style>
+        :root {
+            --ef-ink: #18231E;
+            --ef-muted: #718078;
+            --ef-soft: #87938C;
+            --ef-lime: #D8F29A;
+            --ef-mint: #DFF2E6;
+            --ef-peach: #FFDFCB;
+            --ef-lavender: #E7E1F6;
+            --ef-paper: #FFFFFF;
+            --ef-line: #E9EEE9;
+            --ef-bg: #F8FAF7;
+            --ef-danger: #B42318;
+            --ef-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
+        }
+
+        .aiPage {
+            max-width: 1080px;
+            margin: 76px auto 0;
+            padding: 24px 20px 64px;
+            color: var(--ef-ink);
+        }
+
+        .aiHeader {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .aiBackBtn,
+        .aiRefreshBtn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--ef-line);
+            border-radius: 14px;
+            background: var(--ef-paper);
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 150ms ease, transform 150ms ease;
+        }
+
+        .aiBackBtn:hover,
+        .aiRefreshBtn:hover {
+            background: var(--ef-mint);
+            transform: translateY(-1px);
+        }
+
+        .aiHeaderIcon {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            background: var(--ef-ink);
+            color: var(--ef-lime);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .aiHeaderCopy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .aiHeaderCopy h1 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+            letter-spacing: -0.01em;
+        }
+
+        .aiHeaderCopy p {
+            margin: 2px 0 0;
+            font-size: 0.82rem;
+            color: var(--ef-muted);
+        }
+
+        .aiTabBar {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            padding: 5px;
+            margin-bottom: 20px;
+            background: var(--ef-paper);
+            border: 1px solid var(--ef-line);
+            border-radius: 16px;
+        }
+
+        .aiTabBtn {
+            min-height: 40px;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--ef-muted);
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .aiTabBtn.is-active {
+            background: var(--ef-ink);
+            color: var(--ef-lime);
+        }
+
+        .aiTabPanel {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .aiTabPanel.is-active {
+            display: flex;
+        }
+
+        .aiHeroCard {
+            padding: 24px;
+            border-radius: 26px;
+            background: var(--ef-ink);
+            color: #FFFFFF;
+            box-shadow: 0 10px 28px rgba(24, 35, 30, 0.14);
+        }
+
+        .aiHeroTop {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .aiHeroBadge {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(216, 242, 154, 0.16);
+            color: var(--ef-lime);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .aiHeroRating {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .aiHeroScore {
+            padding: 10px 16px;
+            border-radius: 16px;
+            background: var(--ef-lime);
+            color: var(--ef-ink);
+            font-size: 1.35rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .aiHeroSummary {
+            margin: 0;
+            color: #CBD5CF;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .aiSectionHeading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .aiSectionHeading h2 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .aiSectionHeading span {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ef-muted);
+        }
+
+        .aiStatGrid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .aiStatTile {
+            padding: 16px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .aiStatTile.is-mint { background: var(--ef-mint); }
+        .aiStatTile.is-peach { background: var(--ef-peach); }
+        .aiStatTile.is-lavender { background: var(--ef-lavender); }
+
+        .aiStatTop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--ef-ink);
+        }
+
+        .aiStatTop i {
+            font-size: 1.15rem;
+        }
+
+        .aiStatTop span {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #42524A;
+        }
+
+        .aiStatValue {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .aiStatSub {
+            font-size: 0.76rem;
+            color: #506057;
+            font-weight: 600;
+        }
+
+        .aiCard {
+            padding: 20px;
+            border-radius: 20px;
+            background: var(--ef-paper);
+            border: 1px solid var(--ef-line);
+            box-shadow: var(--ef-shadow);
+        }
+
+        .aiCardHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .aiCardTitle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+            margin: 0;
+        }
+
+        .aiCardMeta {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ef-muted);
+        }
+
+        .aiBarRow {
+            display: grid;
+            grid-template-columns: 86px 1fr 58px;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 0;
+        }
+
+        .aiBarLabel {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ef-ink);
+        }
+
+        .aiBarTrack {
+            height: 9px;
+            border-radius: 999px;
+            background: var(--ef-line);
+            overflow: hidden;
+        }
+
+        .aiBarFill {
+            height: 100%;
+            border-radius: inherit;
+            background: var(--ef-ink);
+            transition: width 300ms ease;
+        }
+
+        .aiBarFill.is-zero {
+            background: rgba(180, 35, 24, 0.45);
+        }
+
+        .aiBarCount {
+            text-align: right;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ef-muted);
+        }
+
+        .aiBarCount.is-zero {
+            color: var(--ef-danger);
+        }
+
+        .aiMicroFilters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .aiFilterBtn {
+            padding: 6px 12px;
+            border: 1px solid var(--ef-line);
+            border-radius: 10px;
+            background: var(--ef-paper);
+            color: var(--ef-muted);
+            font: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .aiFilterBtn.is-active {
+            background: var(--ef-ink);
+            border-color: var(--ef-ink);
+            color: var(--ef-lime);
+        }
+
+        .aiMicroList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .aiMicroItem {
+            border: 1px solid var(--ef-line);
+            border-radius: 14px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .aiMicroItem.is-deficient {
+            background: #FFFBFB;
+            border-color: rgba(254, 202, 202, 0.8);
+        }
+
+        .aiMicroMain {
+            padding: 12px 14px;
+        }
+
+        .aiMicroTop {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .aiMicroSymbol {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .aiMicroInfo {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .aiMicroInfo strong {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--ef-ink);
+        }
+
+        .aiMicroBadge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            margin-right: 6px;
+        }
+
+        .aiMicroCat {
+            font-size: 0.72rem;
+            color: var(--ef-muted);
+        }
+
+        .aiMicroPercent {
+            text-align: right;
+        }
+
+        .aiMicroPercent strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .aiMicroPercent small {
+            font-size: 0.68rem;
+            color: var(--ef-muted);
+        }
+
+        .aiMicroMetrics {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.76rem;
+            color: var(--ef-muted);
+        }
+
+        .aiMicroSources {
+            padding: 9px 14px;
+            background: #F8FAFC;
+            border-top: 1px solid var(--ef-line);
+            font-size: 0.76rem;
+            color: var(--ef-ink);
+            line-height: 1.45;
+        }
+
+        .aiMicroItem.is-deficient .aiMicroSources {
+            background: rgba(254, 243, 199, 0.35);
+            border-top-color: rgba(254, 202, 202, 0.6);
+        }
+
+        .aiWeightRow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .aiWeightIcon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--ef-mint);
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .aiWeightGrid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            text-align: center;
+        }
+
+        .aiWeightGrid strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--ef-ink);
+        }
+
+        .aiWeightGrid span {
+            font-size: 0.75rem;
+            color: var(--ef-muted);
+        }
+
+        .aiVolumeBars {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            align-items: end;
+            height: 160px;
+            padding-top: 16px;
+        }
+
+        .aiWeekCol {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .aiWeekBar {
+            width: 100%;
+            max-width: 56px;
+            min-height: 8px;
+            border-radius: 10px 10px 4px 4px;
+            background: var(--ef-ink);
+            transition: height 300ms ease;
+        }
+
+        .aiWeekCol span {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--ef-muted);
+        }
+
+        .aiWeekCol strong {
+            font-size: 0.76rem;
+            color: var(--ef-ink);
+        }
+
+        .aiActionBanner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: 20px;
+            background: var(--ef-lime);
+            color: var(--ef-ink);
+        }
+
+        .aiActionBanner h3 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .aiActionBanner p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: #36453C;
+        }
+
+        .aiActionBannerBtn {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--ef-ink);
+            color: var(--ef-lime);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .aiProtocolBox {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 14px;
+            background: var(--ef-bg);
+        }
+
+        .aiProtocolBox strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.84rem;
+            color: var(--ef-ink);
+        }
+
+        .aiProtocolBox ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.84rem;
+            line-height: 1.65;
+            color: var(--ef-ink);
+        }
+
+        .aiDisclaimer {
+            margin-top: 22px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: var(--ef-paper);
+            border: 1px solid var(--ef-line);
+            color: var(--ef-muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 760px) {
+            .aiStatGrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .aiWeightGrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .aiActionBanner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .aiStatGrid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navBarContainer">
+        <button type="button" class="btn-warning" id="toggleBtn"><i class="fa-sharp fa-solid fa-bars"></i></button>
+        <iframe id="searchbar" src="../fragsearchbar.html" loading="lazy"></iframe>
+    </div>
+    <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
+
+    <main class="aiPage">
+        <header class="aiHeader">
+            <a href="../index.html" class="aiBackBtn" aria-label="Back to Home">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="aiHeaderIcon" aria-hidden="true">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div class="aiHeaderCopy">
+                <h1>AI Health Analysis</h1>
+                <p>Intelligent review &amp; prescriptive coach</p>
+            </div>
+            <button type="button" class="aiRefreshBtn" id="refreshAnalysisBtn" title="Refresh Analysis"
+                aria-label="Refresh Analysis">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+        </header>
+
+        <div class="aiTabBar" role="tablist" aria-label="Analysis timeframes">
+            <button type="button" class="aiTabBtn is-active" role="tab" aria-selected="true" data-tab="week">Past Week</button>
+            <button type="button" class="aiTabBtn" role="tab" aria-selected="false" data-tab="month">Past Month</button>
+            <button type="button" class="aiTabBtn" role="tab" aria-selected="false" data-tab="next">What Next?</button>
+        </div>
+
+        <section class="aiTabPanel is-active" id="tab-week" role="tabpanel"></section>
+        <section class="aiTabPanel" id="tab-month" role="tabpanel"></section>
+        <section class="aiTabPanel" id="tab-next" role="tabpanel"></section>
+
+        <p class="aiDisclaimer">
+            <i class="fa-solid fa-circle-info"></i> Target quantities are based on adult ICMR &amp; RDA standards.
+            This analysis summarizes your locally saved workout, nutrition, weight, cardio, stretching, and breathing logs
+            and is for educational guidance, not medical diagnosis.
+        </p>
+    </main>
+
+    <iframe id="footer" src="../fragfooter.html" loading="lazy"></iframe>
+    <script src="https://code.jquery.com/jquery-3.6.1.js"
+        integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
+    <script src="../js/allcommon.js"></script>
+    <script src="calcJS/aiAnalysis.js"></script>
+</body>
+
+</html>

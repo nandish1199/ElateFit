@@ -20,7 +20,7 @@ calculators/breathingExercise.html
 calculators/calcCategories.html
 calculators/calorieCalculator.html
 calculators/cardioConfigure.html
-calculators/dietplanmaker.html
+calculators/groceryList.html
 calculators/hwcalculator.html
 calculators/medicineIntake.html
 calculators/searchWorkoutsByMuscle.html

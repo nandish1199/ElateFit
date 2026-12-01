@@ -1,13 +1,15 @@
 :root {
-    --exercise-ink: #24352a;
-    --exercise-muted: #64756a;
-    --exercise-green: #757575;
-    --exercise-dark: #166534;
-    --exercise-coral: #757575;
-    --exercise-gold: #15803D;
+    --exercise-ink: #18231E;
+    --exercise-muted: #718078;
+    --exercise-green: #18231E;
+    --exercise-dark: #1F6B5B;
+    --exercise-coral: #1F6B5B;
+    --exercise-gold: #1F6B5B;
+    --exercise-lime: #D8F29A;
+    --exercise-mint: #DFF2E6;
     --exercise-paper: #FFFFFF;
-    --exercise-line: #DCE9DF;
-    --exercise-shadow: 0 14px 32px rgba(22, 101, 52, .08);
+    --exercise-line: #E9EEE9;
+    --exercise-shadow: 0 4px 20px rgba(24, 35, 30, .04);
 }
 
 * {
@@ -16,9 +18,9 @@
 
 body {
     margin: 0;
-    background: #F8FAF8;
+    background: #F8FAF7;
     color: var(--exercise-ink);
-    font-family: Segoe UI, Tahoma, sans-serif;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 .exercisePage {
@@ -34,8 +36,7 @@ body {
     padding: 30px clamp(18px, 4vw, 48px);
     background: #FFFFFF;
     border: 1px solid var(--exercise-line);
-    border-top: 4px solid var(--exercise-green);
-    border-radius: 3px;
+    border-radius: 24px;
     box-shadow: var(--exercise-shadow);
 }
 

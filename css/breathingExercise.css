@@ -1,26 +1,27 @@
 :root {
-    --breath-ink: #24352a;
-    --breath-muted: #64756a;
-    --breath-teal: #757575;
-    --breath-teal-dark: #166534;
-    --breath-mint: #EAF6EC;
-    --breath-coral: #757575;
-    --breath-line: #DCE9DF;
+    --breath-ink: #18231E;
+    --breath-muted: #718078;
+    --breath-teal: #18231E;
+    --breath-teal-dark: #1F6B5B;
+    --breath-mint: #DFF2E6;
+    --breath-lime: #D8F29A;
+    --breath-coral: #1F6B5B;
+    --breath-line: #E9EEE9;
     --breath-paper: #FFFFFF;
-    --breath-shadow: 0 16px 40px rgba(22, 101, 52, .08);
+    --breath-shadow: 0 4px 20px rgba(24, 35, 30, .04);
 }
 
 .breathingPage {
     min-height: 100vh;
     margin: 0;
     padding: 28px;
-    background: #F8FAF8;
+    background: #F8FAF7;
     color: var(--breath-ink);
-    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 .breathingShell { width: min(1120px, 100%); margin: auto; }
-.breathingHero { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 70px 0 22px; padding: 32px clamp(18px, 4vw, 48px); background: #FFFFFF; border: 1px solid var(--breath-line); border-top: 4px solid var(--breath-teal); box-shadow: var(--breath-shadow); }
+.breathingHero { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 70px 0 22px; padding: 32px clamp(18px, 4vw, 48px); background: #FFFFFF; border: 1px solid var(--breath-line); border-radius: 24px; box-shadow: var(--breath-shadow); }
 .breathingHero h1 { margin: 0 0 8px; color: var(--breath-ink); font-size: clamp(1.5rem, 3vw, 2.35rem); letter-spacing: .06em; line-height: 1.15; font-weight: 800; }
 .breathingHero p:not(.breathingEyebrow) { max-width: 700px; margin: 0; color: var(--breath-muted); line-height: 1.55; }
 .breathingHeroIcon { color: var(--breath-teal); font-size: clamp(3rem, 7vw, 5rem); opacity: .72; filter: drop-shadow(0 10px 16px rgba(22, 163, 74, .14)); }
@@ -28,15 +29,15 @@
 .breathingPage p { color: var(--breath-muted); line-height: 1.6; }
 .breathingEyebrow { margin: 0 0 8px; color: var(--breath-teal) !important; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .breathingLayout { display: grid; grid-template-columns: minmax(320px, .88fr) minmax(380px, 1.12fr); gap: 24px; align-items: start; }
-.breathingPanel { padding: 26px; border: 1px solid rgba(220, 233, 223, .95); border-radius: 10px; background: #FFFFFF; box-shadow: var(--breath-shadow); }
+.breathingPanel { padding: 26px; border: 1px solid var(--breath-line); border-radius: 22px; background: #FFFFFF; box-shadow: var(--breath-shadow); }
 .breathingPanelHeading { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 20px; }
 .breathingPanelHeading h2 { color: var(--breath-ink); font-size: 1.05rem; letter-spacing: .04em; }
 .breathingPanelHeading h2 i { margin-right: 7px; color: var(--breath-coral); font-size: .9em; }
-.breathingTechniqueRow { position: relative; padding: 17px 42px 17px 17px; border: 1px solid var(--breath-line); border-radius: 8px; background: #FFFFFF; }
+.breathingTechniqueRow { position: relative; padding: 17px 42px 17px 17px; border: 1px solid var(--breath-line); border-radius: 16px; background: #F8FAF7; }
 .breathingTechniqueRow + .breathingTechniqueRow { margin-top: 12px; }
 .breathingPage label { display: block; margin-bottom: 7px; color: var(--breath-muted); font-size: .8rem; font-weight: 800; }
 .breathingPage label i { margin-right: 5px; color: var(--breath-coral); }
-.breathingPage select, .breathingPage input, .breathingPage button { min-height: 43px; border: 1px solid #C8DBCD; border-radius: 4px; font: inherit; }
+.breathingPage select, .breathingPage input, .breathingPage button { min-height: 44px; border: 1px solid var(--breath-line); border-radius: 14px; font: inherit; }
 .breathingPage select, .breathingPage input { width: 100%; padding: 0 11px; background: #FFFFFF; color: var(--breath-ink); transition: border-color 160ms ease, box-shadow 160ms ease; }
 .breathingPage select:focus, .breathingPage input:focus { border-color: var(--breath-teal); box-shadow: 0 0 0 3px rgba(22, 163, 74, .14); outline: none; }
 .breathingRowFields { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; align-items: end; }

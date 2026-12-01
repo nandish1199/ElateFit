@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="images/static/logo.png" />
+    <link rel="stylesheet" href="css/allcommon.css?v=2" />
+    <title>How to Use ElateFit</title>
+    <meta name="description"
+        content="Step-by-step Quick Start Guide and video tutorials for using ElateFit trackers, AI analysis, and daily wellness tools.">
+    <meta name="keywords" content="how to use elatefit, quick start guide, fitness tutorials, elatefit">
+    <meta name="author" content="elatefit">
+    <style>
+        :root {
+            --ef-ink: #18231E;
+            --ef-muted: #718078;
+            --ef-lime: #D8F29A;
+            --ef-mint: #DFF2E6;
+            --ef-peach: #FFDFCB;
+            --ef-lavender: #E7E1F6;
+            --ef-paper: #FFFFFF;
+            --ef-line: #E9EEE9;
+            --ef-bg: #F8FAF7;
+            --ef-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
+        }
+
+        .guidePage {
+            max-width: 960px;
+            margin: 76px auto 0;
+            padding: 24px 20px 64px;
+            color: var(--ef-ink);
+        }
+
+        .guideHeader {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .guideBackBtn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--ef-line);
+            border-radius: 14px;
+            background: var(--ef-paper);
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .guideBackBtn:hover {
+            background: var(--ef-mint);
+        }
+
+        .guideHeader h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .guideHero {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px;
+            border-radius: 20px;
+            background: var(--ef-ink);
+            color: #FFFFFF;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 26px rgba(24, 35, 30, 0.12);
+        }
+
+        .guideHeroIcon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: var(--ef-lime);
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .guideHero h2 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .guideHero p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #D1DDD6;
+            line-height: 1.45;
+        }
+
+        .guideSteps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .guideStepCard {
+            padding: 18px;
+            border-radius: 20px;
+            background: var(--ef-paper);
+            border: 1px solid var(--ef-line);
+            box-shadow: var(--ef-shadow);
+        }
+
+        .guideStepTop {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .guideStepBadge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .guideStepBadge.is-lavender { background: var(--ef-lavender); }
+        .guideStepBadge.is-peach { background: var(--ef-peach); }
+        .guideStepBadge.is-mint { background: var(--ef-mint); }
+        .guideStepBadge.is-lime { background: var(--ef-lime); }
+
+        .guideStepLabel {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--ef-muted);
+            text-transform: uppercase;
+        }
+
+        .guideStepTitle {
+            margin: 2px 0 0;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .guideStepDesc {
+            margin: 0;
+            font-size: 0.86rem;
+            color: #435048;
+            line-height: 1.55;
+        }
+
+        .guideVideoBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: var(--ef-bg);
+            border: 1px solid var(--ef-line);
+            color: var(--ef-ink);
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background-color 150ms ease, transform 150ms ease;
+        }
+
+        .guideVideoBtn i {
+            color: #DC2626;
+            font-size: 1rem;
+        }
+
+        .guideVideoBtn:hover {
+            background: var(--ef-mint);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navBarContainer">
+        <button type="button" class="btn-warning" id="toggleBtn"><i class="fa-sharp fa-solid fa-bars"></i></button>
+        <iframe id="searchbar" src="fragsearchbar.html" loading="lazy"></iframe>
+    </div>
+    <iframe id="navframe" src="fragnav.html" loading="lazy"></iframe>
+
+    <main class="guidePage">
+        <header class="guideHeader">
+            <a href="index.html" class="guideBackBtn" aria-label="Back to Home">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <h1>How to Use ElateFit</h1>
+        </header>
+
+        <section class="guideHero">
+            <div class="guideHeroIcon" aria-hidden="true">
+                <i class="fa-solid fa-circle-play"></i>
+            </div>
+            <div>
+                <h2>Quick Start Guide</h2>
+                <p>Follow these 10 steps in order and watch the short video tutorials anytime.</p>
+            </div>
+        </section>
+
+        <section class="guideSteps" aria-label="Setup and feature guide steps">
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-lavender"><i class="fa-regular fa-user"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 1</span>
+                        <h3 class="guideStepTitle">Configure Your Profile First</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open your Profile from the top bar. Enter your age, gender, height, weight, activity level, and goal so ElateFit can calculate your personalized daily calorie, protein, and micronutrient targets.</p>
+                <a class="guideVideoBtn" href="https://youtu.be/AaOuzanEVa0?si=tDALZxoRyY2DJZ_d" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-peach"><i class="fa-solid fa-bowl-food"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 2</span>
+                        <h3 class="guideStepTitle">Calorie &amp; Micronutrient Tracker</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open the Calorie Tracker to log your meals and track calories, macros, vitamins, and minerals. Open AI Health Analysis on Home to inspect weekly deficits and the Basket icon to generate a targeted Grocery List.</p>
+                <a class="guideVideoBtn" href="https://youtu.be/9MCt60MNbaQ?si=Zimukxxa7Nd8uKC_" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-mint"><i class="fa-solid fa-dumbbell"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 3</span>
+                        <h3 class="guideStepTitle">Workout Tracker &amp; Muscle Recovery</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Go to the Workout Tracker to log exercises, sets, reps, and weights. Check the 48-Hour Muscle Recovery Heatmap—Red means fatigued (0–24h), Yellow means recovering (24–48h), and Green means ready to train (48h+).</p>
+                <a class="guideVideoBtn" href="https://youtu.be/lmfmTkxdcMg?si=N5dy6j7LmNH-sg-F" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-lavender"><i class="fa-solid fa-wind"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 4</span>
+                        <h3 class="guideStepTitle">Breathing Exercises</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open Calm Yourself / Breathing Exercise from the Home screen. Follow the guided inhale, hold, and exhale rhythm with optional audio cues to reduce stress and boost recovery.</p>
+                <a class="guideVideoBtn" href="https://youtube.com/shorts/C3_UKQiAERU?si=wlpuTqPQ9wv0AF0A" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-mint"><i class="fa-solid fa-person-running"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 5</span>
+                        <h3 class="guideStepTitle">Cardio Builder</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open Cardio Session to configure custom interval or steady-state cardio workouts, set durations, and automatically record completed days on your Activity Calendar.</p>
+                <a class="guideVideoBtn" href="https://youtu.be/ZOpW53r5e3Y?si=B0M2BI6PSPwwibTe" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-peach"><i class="fa-solid fa-person-walking"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 6</span>
+                        <h3 class="guideStepTitle">Stretching Exercise Builder</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open Stretching Exercise from the Home screen to build and follow guided flexibility and mobility routines before or after your workouts.</p>
+                <a class="guideVideoBtn" href="https://youtu.be/iP--DRk8KZ8?si=JQme_n0H98H7RNsY" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-lavender"><i class="fa-solid fa-weight-scale"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 7</span>
+                        <h3 class="guideStepTitle">Weight Tracker</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open Weight Tracker from Home to log your body weight regularly, view trend charts, and monitor steady progress toward your goal weight.</p>
+                <a class="guideVideoBtn" href="https://youtube.com/shorts/_qhOFgbuNJ8?si=El4yul3OM_iLvxni" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-peach"><i class="fa-solid fa-spa"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 8</span>
+                        <h3 class="guideStepTitle">Serum Application Tracker</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open Serum Application Tracker from the menu to add your AM/PM skincare serums, pick days and times, and keep your routine consistent.</p>
+                <a class="guideVideoBtn" href="https://youtube.com/shorts/tgzwHcJJ714?si=91FKONMKFBkzCZnC" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-circle-play"></i> Watch How-To Video
+                </a>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-mint"><i class="fa-solid fa-pills"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 9</span>
+                        <h3 class="guideStepTitle">Medicine Intake Tracker</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">Open Medicine Intake from the menu to add your daily medicines or supplements, dosage notes, and scheduled times so you never miss a dose.</p>
+            </article>
+
+            <article class="guideStepCard">
+                <div class="guideStepTop">
+                    <span class="guideStepBadge is-lime"><i class="fa-regular fa-bell"></i></span>
+                    <div>
+                        <span class="guideStepLabel">Step 10</span>
+                        <h3 class="guideStepTitle">Daily Snapshot &amp; Intermittent Fasting</h3>
+                    </div>
+                </div>
+                <p class="guideStepDesc">On the Home screen's Daily Snapshot card, track your daily calories, protein, 5 core wellness habits, and the live countdown to the 13th &amp; 28th Intermittent Fasting dates.</p>
+            </article>
+        </section>
+    </main>
+
+    <iframe id="footer" src="fragfooter.html" loading="lazy"></iframe>
+    <script src="https://code.jquery.com/jquery-3.6.1.js"
+        integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
+    <script src="js/allcommon.js"></script>
+</body>
+
+</html>

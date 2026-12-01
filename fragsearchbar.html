@@ -15,26 +15,52 @@
   <meta name="keywords" content="elatefit search bar, quick search, site navigation">
   <meta name="author" content="elatefit">
   <style>
+    body {
+      background: transparent;
+    }
+
     #logoName {
-      color: #526461;
+      color: #18231E;
       text-decoration: none;
       border: none;
       gap: 0;
+      padding: 6px 10px;
+      background: transparent;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    #logoName:hover {
+      background: #DFF2E6;
+      box-shadow: none;
+      transform: none;
     }
 
     .fa-solid {
-      color: #828282;
+      color: #18231E;
     }
 
     #fragSearch-component {
       display: flex;
-      padding: 1px 0;
+      align-items: center;
+      padding: 4px 6px;
+      gap: 6px;
     }
 
     .fragSearch-component {
-      margin: 5px 5px 0px 5px;
-      padding: -5px;
+      margin: 0;
+      padding: 8px 12px;
+      border: 1px solid #E9EEE9;
+      border-radius: 14px;
+      background: #FFFFFF;
+    }
+
+    h1.fragSearch-component {
       border: none;
+      background: transparent;
+      padding: 0;
+      margin-right: 4px;
+      font-size: 1.35rem;
     }
   </style>
 </head>
@@ -42,7 +68,7 @@
 <body>
   <nav id="fragSearch-component">
     <h1 class="fragSearch-component"><b><a class="heroAction" href="index.html" target="_top" id="logoName">Elate<span
-            style="color: #d27b45;">Fit</span></a></b></h1>
+            style="color: #1F6B5B;">Fit</span></a></b></h1>
     <a class="fragSearch-component heroAction profileBadgeLink" id="profileBadge" href="calculators/userProfile.html"
       target="_top" title="Open profile">
       <span class="profileBadgeIcon"><i class="fa-solid fa-circle-user"></i></span>

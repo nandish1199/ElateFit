@@ -1,5 +1,391 @@
 body {
-    background: #ffffff;
+    background: #F8FAF7;
+}
+
+/* --- Flutter main.dart Home Top Section --- */
+.flutterHomeTop {
+    max-width: 1180px;
+    margin: 94px auto 26px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.efHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.efHeaderBrand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.efHeaderLogo {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 1.5px solid #18231E;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+}
+
+.efHeaderLogo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.efHeaderTitle {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #18231E;
+    line-height: 1.2;
+}
+
+.efHeaderSubtitle {
+    margin: 3px 0 0;
+    font-size: 0.84rem;
+    color: #718078;
+}
+
+.efHeaderActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.efIconActionBtn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 1px solid #E9EEE9;
+    border-radius: 15px;
+    color: #18231E;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.efIconActionBtn:hover {
+    background: #DFF2E6;
+    transform: translateY(-1px);
+}
+
+.efAiPillBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background: #18231E;
+    border: 1px solid #18231E;
+    border-radius: 15px;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(24, 35, 30, 0.12);
+    transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.efAiPillBtn i {
+    color: #D8F29A;
+}
+
+.efAiPillBtn:hover {
+    background: #23332C;
+    transform: translateY(-1px);
+}
+
+.efHowToCard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 1px solid #E9EEE9;
+    border-radius: 18px;
+    text-decoration: none;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.efHowToCard:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(24, 35, 30, 0.05);
+}
+
+.efHowToIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #D8F29A;
+    color: #18231E;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.efHowToCopy {
+    flex: 1;
+    min-width: 0;
+}
+
+.efHowToCopy strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #18231E;
+}
+
+.efHowToCopy small {
+    display: block;
+    margin-top: 1px;
+    font-size: 0.74rem;
+    color: #718078;
+}
+
+.efHowToGuidePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #18231E;
+    color: #D8F29A;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.efSnapshotCard {
+    padding: 22px;
+    background: #18231E;
+    border-radius: 28px;
+    color: #FFFFFF;
+    box-shadow: 0 10px 28px rgba(24, 35, 30, 0.14);
+}
+
+.efSnapshotTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.efSnapshotEyebrow {
+    color: #D8F29A;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.efSnapshotDate {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.efSnapshotMacros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    text-decoration: none;
+    padding: 4px 0;
+    border-radius: 14px;
+}
+
+.efMacroCol span {
+    display: block;
+    color: #B6C3BC;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.efMacroCol strong {
+    display: block;
+    margin-top: 4px;
+    color: #FFFFFF;
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+.efFastingBanner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.efFastingIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #D8F29A;
+    color: #18231E;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.efFastingCopy {
+    flex: 1;
+    min-width: 0;
+}
+
+.efFastingCopy span {
+    display: block;
+    color: #B6C3BC;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.efFastingCopy strong {
+    display: block;
+    margin-top: 2px;
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.efFastingBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.efFastingBadge i {
+    color: #D8F29A;
+}
+
+.efFastingBadge.is-today {
+    background: #D8F29A;
+    color: #18231E;
+}
+
+.efFastingBadge.is-today i {
+    color: #18231E;
+}
+
+.efTaskRow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.efTaskItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    padding: 6px 4px;
+    border-radius: 16px;
+    transition: background-color 150ms ease;
+}
+
+.efTaskItem:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.efTaskCircle {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.56);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.efTaskCheck {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #D8F29A;
+    color: #18231E;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 900;
+}
+
+.efTaskLabel {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.efTaskItem.is-complete .efTaskCircle {
+    background: rgba(216, 242, 154, 0.2);
+    color: #D8F29A;
+}
+
+.efTaskItem.is-complete .efTaskCheck {
+    display: inline-flex;
+}
+
+.efTaskItem.is-complete .efTaskLabel {
+    color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    .flutterHomeTop {
+        padding: 0 14px;
+        margin-top: 86px;
+    }
+
+    .efSnapshotCard {
+        padding: 18px;
+        border-radius: 24px;
+    }
+
+    .efFastingBanner {
+        flex-wrap: wrap;
+    }
 }
 
 .indexfrontHead {
@@ -12,9 +398,10 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    background: #ffffff;
-    border: 1px solid #DCE9DF;
-    border-radius: 28px;
+    background: #FFFFFF;
+    border: 1px solid #E9EEE9;
+    border-radius: 26px;
+    box-shadow: 0 6px 24px rgba(24, 35, 30, 0.04);
     overflow: hidden;
     position: relative;
 }
@@ -50,7 +437,7 @@ body {
 }
 
 .indexfrontText {
-    color: #24352A;
+    color: #18231E;
     font-size: clamp(2.8rem, 6vw, 5.2rem);
     font-weight: 800;
     line-height: 0.98;
@@ -58,12 +445,12 @@ body {
 }
 
 .indexfrontText span {
-    color: #d27b45;
+    color: #1F6B5B;
     font-size: inherit;
 }
 
 #indexFrontPara {
-    color: #64756A;
+    color: #718078;
     font-size: 1.05rem;
     line-height: 1.7;
     margin: 22px 0 28px;
@@ -481,28 +868,38 @@ body {
 .heroAction,
 .heroActionPrimary {
     background: #FFFFFF;
-    border: 1px solid #DCE9DF;
-    border-radius: 6px;
-    color: #526461;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    border: 1px solid #E9EEE9;
+    border-radius: 16px;
+    color: #18231E;
+    font-weight: 700;
+    letter-spacing: 0.04em;
 }
 
-.heroAction:hover,
+.heroAction:hover {
+    background: #DFF2E6;
+    color: #18231E;
+}
+
+.heroActionPrimary {
+    background: #18231E;
+    border-color: #18231E;
+    color: #D8F29A;
+}
+
 .heroActionPrimary:hover {
-    background: #EAF6ED;
-    color: #166534;
+    background: #23332C;
+    color: #FFFFFF;
 }
 
 #sleepMusicBtn {
-    background: #757575;
-    color: #ffffff;
-    border: none;
+    background: #18231E;
+    color: #D8F29A;
+    border: 1px solid #18231E;
 }
 
 .quickNav a:hover,
 .sectionLink:hover {
-    box-shadow: 0 8px 18px rgba(22, 101, 52, 0.13);
+    box-shadow: 0 10px 24px rgba(24, 35, 30, 0.08);
     transform: translateY(-2px);
 }
 
@@ -517,33 +914,43 @@ body {
 .quickNav a {
     position: relative;
     align-items: center;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(22, 101, 52, 0.06);
-    color: #526461ed;
+    background: #FFFFFF;
+    border: 1px solid #E9EEE9;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(24, 35, 30, 0.04);
+    color: #18231E;
     display: flex;
     gap: 12px;
-    min-height: 62px;
-    padding: 0 18px;
+    min-height: 64px;
+    padding: 0 16px;
     text-decoration: none;
     transition: transform 160ms ease, box-shadow 160ms ease;
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 0.94rem;
+    font-weight: 600;
     letter-spacing: 0.01em;
 }
 
 .quickNav > a > i {
-    padding:4px;
+    padding: 4px;
     align-items: center;
-    border: 1px solid #757575;
-    border-radius: 8px;
-    color: #757575;
+    border: none;
+    border-radius: 12px;
+    background: #DFF2E6;
+    color: #18231E;
     display: inline-flex;
-    font-size: 1.2rem;
-    height: 36px;
+    font-size: 1.15rem;
+    height: 38px;
     justify-content: center;
-    width: 36px;
-    flex: 0 0 36px;
+    width: 38px;
+    flex: 0 0 38px;
+}
+
+.quickNav > a:nth-child(3n+2) > i {
+    background: #FFDFCB;
+}
+
+.quickNav > a:nth-child(3n) > i {
+    background: #E7E1F6;
 }
 
 .contentSection {
@@ -563,19 +970,21 @@ body {
 }
 
 .sectionHeading h2 {
-    color: #24352A;
+    color: #18231E;
     font-size: 2rem;
     margin: 0;
 }
 
 .sectionLink {
     background: #FFFFFF;
-    border-radius: 6px;
-    font-weight: 800;
-    padding: 10px 14px;
+    border: 1px solid #E9EEE9;
+    border-radius: 14px;
+    color: #18231E;
+    font-weight: 700;
+    padding: 10px 16px;
     text-decoration: none;
     transition: transform 160ms ease, box-shadow 160ms ease;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.04em;
 }
 
 #index-front-card-container {
@@ -586,26 +995,90 @@ body {
 }
 
 .indexcard {
-    background: #ffffff;
-    border: 1px solid #DCE9DF;
-    border-radius: 12px;
-    box-shadow: 0 5px 18px rgba(22, 101, 52, 0.06);
+    background: #FFFFFF;
+    border: 1px solid #E9EEE9;
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(24, 35, 30, 0.04);
     overflow: hidden;
     display: flex;
     flex-direction: column;
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+.indexcard.efWellnessTile {
+    border: none;
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 175px;
+    text-decoration: none;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 4px 14px rgba(24, 35, 30, 0.04);
+}
+
+.efTile--peach {
+    background: #FFDFCB;
+}
+
+.efTile--lime {
+    background: #D8F29A;
+}
+
+.efTile--mint {
+    background: #DFF2E6;
+}
+
+.efTile--lavender {
+    background: #E7E1F6;
+}
+
+.efTileTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.efTileIcon {
+    font-size: 1.55rem;
+    color: #18231E;
+}
+
+.efTileChevron {
+    font-size: 0.85rem;
+    color: #18231E;
+    opacity: 0.55;
+    transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.indexcard.efWellnessTile:hover .efTileChevron {
+    transform: translateX(3px);
+    opacity: 1;
+}
+
+.efTileBody .card-title {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #18231E;
+}
+
+.efTileBody .card-text {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: #506057;
+}
+
 .indexcard:hover {
-    box-shadow: 0 14px 28px rgba(22, 101, 52, 0.12);
+    box-shadow: 0 14px 28px rgba(24, 35, 30, 0.09);
     transform: translateY(-4px);
 }
 
 .card-img-top {
-    background: #ffffff;
+    background: #FFFFFF;
     height: 150px;
     object-fit: contain;
-    padding:10px;
+    padding: 12px;
     width: 100%;
     box-sizing: border-box;
 }
@@ -617,7 +1090,7 @@ body {
     padding: 20px;
 }
 .card-body{
-    background: #F5F7F5;
+    background: #F8FAF7;
 }
 
 .card-body .heroAction{
@@ -626,26 +1099,31 @@ body {
 }
 
 .indexcard .card-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: #24352A;
+    font-weight: 700;
+    color: #18231E;
     font-size: 1.1rem;
     margin: 0 0 9px;
 }
 
 .indexcard .card-text {
-    color: #64756A;
+    color: #718078;
     line-height: 1.55;
     margin: 0 0 20px;
 }
 
 .indexcard .heroAction {
     align-self: flex-start;
-    background: #757575;
-    color: #ffffff;
-    border-radius: 8px !important;
+    background: #18231E;
+    border-color: #18231E;
+    color: #D8F29A;
+    border-radius: 14px !important;
     margin-top: auto;
-    padding: 10px 14px;
+    padding: 10px 16px;
+}
+
+.indexcard .heroAction:hover {
+    background: #23332C;
+    color: #FFFFFF;
 }
 
 @media only screen and (max-width: 600px) {

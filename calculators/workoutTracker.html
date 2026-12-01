@@ -16,18 +16,22 @@
     <meta name="author" content="elatefit">
     <style>
         :root {
-            --work-ink: #24352a;
-            --work-muted: #64756a;
-            --work-green: #757575;
-            --work-dark: #166534;
-            --work-coral: #757575;
+            --work-ink: #18231E;
+            --work-muted: #718078;
+            --work-green: #18231E;
+            --work-dark: #1F6B5B;
+            --work-coral: #1F6B5B;
+            --work-lime: #D8F29A;
+            --work-mint: #DFF2E6;
+            --work-peach: #FFDFCB;
+            --work-lavender: #E7E1F6;
             --work-paper: #FFFFFF;
-            --work-line: #DCE9DF;
-            --work-shadow: 0 14px 32px rgba(22, 101, 52, .08);
+            --work-line: #E9EEE9;
+            --work-shadow: 0 4px 20px rgba(24, 35, 30, .04);
         }
 
         body {
-            background: #F8FAF8;
+            background: #F8FAF7;
             color: var(--work-ink);
         }
 
@@ -44,8 +48,7 @@
             padding: 28px clamp(18px, 4vw, 48px);
             background: #FFFFFF;
             border: 1px solid var(--work-line);
-            border-top: 4px solid var(--work-green);
-            border-radius: 3px;
+            border-radius: 24px;
             box-shadow: var(--work-shadow);
         }
 
@@ -54,10 +57,13 @@
             align-items: center;
             gap: 7px;
             margin-bottom: 12px;
-            color: var(--work-coral);
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--work-mint);
+            color: var(--work-ink);
             font-size: .75rem;
             font-weight: 700;
-            letter-spacing: .14em;
+            letter-spacing: .08em;
             text-transform: uppercase;
         }
 
@@ -115,10 +121,9 @@
             gap: 24px;
             align-items: center;
             margin-bottom: 20px;
-            padding: 20px 22px;
-            border: 1px solid #C8DBCD;
-            border-left: 4px solid var(--work-green);
-            border-radius: 3px;
+            padding: 22px 24px;
+            border: 1px solid var(--work-line);
+            border-radius: 22px;
             background: #FFFFFF;
             box-shadow: var(--work-shadow);
         }
@@ -152,10 +157,18 @@
         }
 
         .challengeStat {
-            padding: 10px 12px;
-            border: 1px solid rgba(200, 219, 205, .95);
-            border-radius: 2px;
-            background: rgba(255, 255, 255, .92);
+            padding: 12px 14px;
+            border: none;
+            border-radius: 16px;
+            background: var(--work-mint);
+        }
+
+        .challengeStat:nth-child(2) {
+            background: var(--work-peach);
+        }
+
+        .challengeStat:nth-child(3) {
+            background: var(--work-lavender);
         }
 
         .challengeStat span {
@@ -205,21 +218,21 @@
         }
 
         .challengeAction {
-            min-height: 36px;
-            padding: 0 13px;
-            border: 1px solid var(--work-green);
-            border-radius: 2px;
-            background: var(--work-green);
-            color: #fff;
+            min-height: 40px;
+            padding: 0 16px;
+            border: 1px solid var(--work-ink);
+            border-radius: 14px;
+            background: var(--work-ink);
+            color: var(--work-lime);
             cursor: pointer;
             font: inherit;
-            font-size: .8rem;
-            font-weight: 600;
-            letter-spacing: .04em;
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .03em;
         }
 
         .challengeAction:hover {
-            background: var(--work-green);
+            background: #23332C;
         }
 
         .workoutGrid {
@@ -230,10 +243,10 @@
         }
 
         .workoutPanel {
-            padding: 22px;
+            padding: 24px;
             background: var(--work-paper);
             border: 1px solid var(--work-line);
-            border-radius: 3px;
+            border-radius: 22px;
             box-shadow: var(--work-shadow);
         }
 
@@ -408,20 +421,21 @@
         .workoutForm select {
             box-sizing: border-box;
             width: 100%;
-            min-height: 44px;
+            min-height: 46px;
             margin-top: 6px;
-            padding: 0 12px;
-            border: 1px solid #c5ddd7;
-            border-radius: 3px;
-            background: #fff;
+            padding: 0 14px;
+            border: 1px solid var(--work-line);
+            border-radius: 14px;
+            background: #F8FAF7;
             color: var(--work-ink);
             font: inherit;
         }
 
         .workoutForm input:focus,
         .workoutForm select:focus {
-            border-color: var(--work-green);
-            box-shadow: 0 0 0 3px rgba(15, 136, 121, .14);
+            border-color: var(--work-ink);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(216, 242, 154, .45);
             outline: none;
         }
 
@@ -479,22 +493,22 @@
         #addingWorkoutButton,
         .dangerButton,
         .rangeButton {
-            min-height: 42px;
-            border: 1px solid var(--work-green);
-            border-radius: 3px;
-            background: var(--work-green);
-            color: #fff;
+            min-height: 44px;
+            border: 1px solid var(--work-ink);
+            border-radius: 14px;
+            background: var(--work-ink);
+            color: var(--work-lime);
             cursor: pointer;
             font: inherit;
-            font-weight: 600;
+            font-weight: 700;
             transition: transform 160ms ease, box-shadow 160ms ease;
-            letter-spacing: .04em;
+            letter-spacing: .03em;
         }
 
         .workoutForm #addingWorkoutButton:hover,
         .dangerButton:hover,
         .rangeButton:hover {
-            box-shadow: 0 8px 16px rgba(22, 163, 74, .16);
+            box-shadow: 0 8px 16px rgba(24, 35, 30, .14);
             transform: translateY(-2px);
         }
 
@@ -504,7 +518,7 @@
         }
 
         .workoutForm #addingWorkoutButton:hover {
-            background: var(--work-green);
+            background: #23332C;
         }
 
         .statusMessage {
@@ -522,11 +536,17 @@
 
         .summaryCard {
             padding: 16px;
-            border: 1px solid var(--work-line);
-            border-top: 3px solid var(--work-coral);
-            border-radius: 3px;
-            background: #fff;
-            box-shadow: 0 4px 12px rgba(22, 101, 52, .05);
+            border: none;
+            border-radius: 18px;
+            background: var(--work-mint);
+        }
+
+        .summaryCard:nth-child(2) {
+            background: var(--work-peach);
+        }
+
+        .summaryCard:nth-child(3) {
+            background: var(--work-lavender);
         }
 
         .summaryCard span {
@@ -771,17 +791,17 @@
             gap: 16px;
             padding: 16px;
             border: 1px solid var(--work-line);
-            border-radius: 3px;
-            background: #F8FAF8;
+            border-radius: 18px;
+            background: #F8FAF7;
         }
 
         .bodyViewCard {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 12px 10px;
-            border: 1px solid #E2ECE4;
-            border-radius: 3px;
+            padding: 14px 10px;
+            border: 1px solid var(--work-line);
+            border-radius: 16px;
             background: #FFFFFF;
         }
 
@@ -842,10 +862,10 @@
         }
 
         .muscleDetailCard {
-            padding: 16px;
+            padding: 18px;
             border: 1px solid var(--work-line);
             border-left: 4px solid #16A34A;
-            border-radius: 3px;
+            border-radius: 18px;
             background: #FFFFFF;
             transition: border-left-color 200ms ease;
         }
@@ -956,9 +976,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 9px 11px;
+            padding: 10px 12px;
             border: 1px solid var(--work-line);
-            border-radius: 3px;
+            border-radius: 14px;
             background: #FFFFFF;
             color: var(--work-ink);
             cursor: pointer;

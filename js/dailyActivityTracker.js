@@ -23,6 +23,11 @@ const DAILY_ACTIVITY_TRACKERS = [
     label: "Stretch",
     storageKey: "elateFitStretchCompletedDays",
   },
+  {
+    id: "breathe",
+    label: "Breathe",
+    storageKey: "elateFitBreatheCompletedDays",
+  },
 ];
 
 function localDayKey(value) {
@@ -101,37 +106,113 @@ async function hasActivityForToday(tracker, today) {
 }
 
 function setTrackerStatus(trackerId, completed, unavailable = false) {
-  const item = document.querySelector(
-    `.quickNav a[data-tracker="${trackerId}"]`,
-  );
-  if (!item) return;
+  const items = [
+    document.querySelector(`.quickNav a[data-tracker="${trackerId}"]`),
+    document.querySelector(`.efTaskItem[data-snapshot-task="${trackerId}"]`),
+  ].filter(Boolean);
+  if (!items.length) return;
 
-  item.classList.toggle("is-complete", completed);
-  item.classList.toggle("is-unavailable", unavailable);
   const label = DAILY_ACTIVITY_TRACKERS.find(
     (tracker) => tracker.id === trackerId,
   )?.label;
-  if (label) {
-    item.setAttribute(
-      "aria-label",
-      unavailable
-        ? `${label}, today's status is unavailable`
-        : `${label}, ${completed ? "completed" : "not completed"} today`,
-    );
+
+  items.forEach((item) => {
+    item.classList.toggle("is-complete", completed);
+    item.classList.toggle("is-unavailable", unavailable);
+    if (label) {
+      item.setAttribute(
+        "aria-label",
+        unavailable
+          ? `${label}, today's status is unavailable`
+          : `${label}, ${completed ? "completed" : "not completed"} today`,
+      );
+    }
+  });
+}
+
+function renderSnapshotHeaderAndFasting() {
+  const now = new Date();
+  const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const monthsShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  const dateBadge = document.getElementById("snapshotDateBadge");
+  if (dateBadge) {
+    dateBadge.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+  }
+
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const d = now.getDate();
+  let targetDate;
+  if (d <= 13) {
+    targetDate = new Date(now.getFullYear(), now.getMonth(), 13);
+  } else if (d <= 28) {
+    targetDate = new Date(now.getFullYear(), now.getMonth(), 28);
+  } else {
+    targetDate = new Date(now.getFullYear(), now.getMonth() + 1, 13);
+  }
+
+  const daysAway = Math.round((targetDate - todayMidnight) / 86400000);
+  const isTodayFasting = daysAway === 0;
+  const targetStr = isTodayFasting
+    ? `Today (${targetDate.getDate()} ${monthsShort[targetDate.getMonth()]})`
+    : `${targetDate.getDate()} ${monthsShort[targetDate.getMonth()]}`;
+
+  const fastingDateEl = document.getElementById("snapshotFastingDate");
+  const fastingBadgeEl = document.getElementById("snapshotFastingBadge");
+  const fastingCountdownEl = document.getElementById("snapshotFastingCountdown");
+  if (fastingDateEl) {
+    fastingDateEl.textContent = `${targetStr} (13th & 28th)`;
+  }
+  if (fastingBadgeEl) {
+    fastingBadgeEl.classList.toggle("is-today", isTodayFasting);
+    const icon = fastingBadgeEl.querySelector("i");
+    if (icon) {
+      icon.className = isTodayFasting ? "fa-solid fa-bolt" : "fa-regular fa-clock";
+    }
+  }
+  if (fastingCountdownEl) {
+    fastingCountdownEl.textContent = isTodayFasting
+      ? "TODAY!"
+      : `${daysAway} ${daysAway === 1 ? "day" : "days"} left`;
+  }
+}
+
+async function refreshSnapshotMacros(today) {
+  const calEl = document.getElementById("snapshotCaloriesValue");
+  const proEl = document.getElementById("snapshotProteinValue");
+  if (!calEl && !proEl) return;
+
+  try {
+    const entries = await readActivityEntries("elateFitNutritionDB", "foodEntries");
+    let calories = 0;
+    let protein = 0;
+    entries.forEach((entry) => {
+      if (entry.createdAt && localDayKey(entry.createdAt) === today) {
+        calories += Number(entry.calories) || 0;
+        protein += Number(entry.protein) || 0;
+      }
+    });
+    if (calEl) calEl.textContent = `${Math.round(calories)} kcal`;
+    if (proEl) proEl.textContent = `${Math.round(protein)} g`;
+  } catch (error) {
+    console.error("Unable to compute today's snapshot macros:", error);
   }
 }
 
 async function refreshDailyActivityTracker() {
+  renderSnapshotHeaderAndFasting();
   const today = localDayKey(new Date());
-  const results = await Promise.allSettled(
-    DAILY_ACTIVITY_TRACKERS.map((tracker) =>
+  const results = await Promise.allSettled([
+    ...DAILY_ACTIVITY_TRACKERS.map((tracker) =>
       hasActivityForToday(tracker, today),
     ),
-  );
+    refreshSnapshotMacros(today),
+  ]);
   const failedTrackers = [];
 
-  results.forEach((result, index) => {
-    const tracker = DAILY_ACTIVITY_TRACKERS[index];
+  DAILY_ACTIVITY_TRACKERS.forEach((tracker, index) => {
+    const result = results[index];
     if (result.status === "fulfilled") {
       setTrackerStatus(tracker.id, result.value);
       return;

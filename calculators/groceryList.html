@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="../images/static/logo.png" />
+    <link rel="stylesheet" href="../css/allcommon.css?v=2" />
+    <title>Weekly Groceries, ElateFit</title>
+    <meta name="description"
+        content="Weekly grocery list tailored to fulfill micronutrient deficiencies identified in your past week's ElateFit AI health analysis.">
+    <meta name="keywords" content="weekly grocery list, micronutrient deficits, nutrition shopping, elatefit">
+    <meta name="author" content="elatefit">
+    <style>
+        :root {
+            --ef-ink: #18231E;
+            --ef-muted: #718078;
+            --ef-lime: #D8F29A;
+            --ef-mint: #DFF2E6;
+            --ef-peach: #FFDFCB;
+            --ef-lavender: #E7E1F6;
+            --ef-paper: #FFFFFF;
+            --ef-line: #E9EEE9;
+            --ef-bg: #F8FAF7;
+            --ef-danger: #B42318;
+            --ef-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
+        }
+
+        .groceryPage {
+            max-width: 1080px;
+            margin: 76px auto 0;
+            padding: 24px 20px 64px;
+            color: var(--ef-ink);
+        }
+
+        .groceryHeader {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .groceryBackBtn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--ef-line);
+            border-radius: 14px;
+            background: var(--ef-paper);
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .groceryBackBtn:hover {
+            background: var(--ef-mint);
+        }
+
+        .groceryHeaderIcon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: var(--ef-ink);
+            color: var(--ef-lime);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .groceryHeaderCopy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .groceryHeaderCopy h1 {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .groceryHeaderCopy p {
+            margin: 2px 0 0;
+            font-size: 0.8rem;
+            color: var(--ef-muted);
+        }
+
+        .groceryAddBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--ef-ink);
+            color: var(--ef-lime);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .groceryAddBtn:hover {
+            background: #23332C;
+        }
+
+        .groceryCard {
+            padding: 18px;
+            border-radius: 20px;
+            background: var(--ef-paper);
+            border: 1px solid var(--ef-line);
+            box-shadow: var(--ef-shadow);
+            margin-bottom: 14px;
+        }
+
+        .deficitTop {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .deficitIconBox {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--ef-peach);
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .deficitIconBox.is-ok {
+            background: var(--ef-mint);
+        }
+
+        .deficitCopy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .deficitCopy strong {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .deficitCopy span {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.78rem;
+            color: var(--ef-muted);
+        }
+
+        .reviewLink {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: var(--ef-bg);
+            border: 1px solid var(--ef-line);
+            color: var(--ef-ink);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .reviewLink:hover {
+            background: var(--ef-mint);
+        }
+
+        .deficitTags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .deficitTag {
+            padding: 4px 9px;
+            border-radius: 8px;
+            background: #FEE2E2;
+            color: var(--ef-danger);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .progressTop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .progressTop strong {
+            font-size: 0.9rem;
+            color: var(--ef-ink);
+        }
+
+        .progressTop span {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ef-muted);
+        }
+
+        .progressTrack {
+            height: 8px;
+            border-radius: 999px;
+            background: var(--ef-line);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progressFill {
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: var(--ef-ink);
+            transition: width 220ms ease;
+        }
+
+        .progressActions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .copyCartBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--ef-lime);
+            color: var(--ef-ink);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .copyCartBtn:hover {
+            filter: brightness(0.95);
+        }
+
+        .clearCartBtn {
+            border: 0;
+            background: transparent;
+            color: var(--ef-danger);
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 8px;
+        }
+
+        .categoryChips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .categoryChip {
+            padding: 8px 13px;
+            border: 1px solid var(--ef-line);
+            border-radius: 999px;
+            background: var(--ef-paper);
+            color: var(--ef-muted);
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .categoryChip.is-active {
+            background: var(--ef-ink);
+            border-color: var(--ef-ink);
+            color: var(--ef-lime);
+        }
+
+        .sectionBar {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 14px 0 10px;
+        }
+
+        .sectionBar h2 {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .sectionBar span {
+            font-size: 0.76rem;
+            color: var(--ef-muted);
+        }
+
+        .groceryList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .groceryTile {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 16px;
+            background: var(--ef-paper);
+            border: 1px solid var(--ef-line);
+            transition: background-color 150ms ease, border-color 150ms ease;
+        }
+
+        .groceryTile.is-targeted {
+            border-color: #F6D8B8;
+            background: #FFFDFB;
+        }
+
+        .groceryTile.is-checked {
+            opacity: 0.72;
+            background: #F4F7F4;
+        }
+
+        .groceryCheckBtn {
+            width: 28px;
+            height: 28px;
+            margin-top: 2px;
+            border-radius: 9px;
+            border: 1.5px solid #CBD5CE;
+            background: #FFFFFF;
+            color: var(--ef-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .groceryTile.is-checked .groceryCheckBtn {
+            background: var(--ef-lime);
+            border-color: var(--ef-lime);
+        }
+
+        .groceryTileBody {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .groceryTileTop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .groceryTileName {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--ef-ink);
+        }
+
+        .groceryTile.is-checked .groceryTileName {
+            text-decoration: line-through;
+        }
+
+        .groceryQtyBadge {
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: var(--ef-bg);
+            border: 1px solid var(--ef-line);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--ef-ink);
+        }
+
+        .groceryTileMeta {
+            margin-top: 4px;
+            font-size: 0.76rem;
+            color: var(--ef-muted);
+        }
+
+        .grocerySolves {
+            color: #B45309;
+            font-weight: 700;
+        }
+
+        .groceryBenefit {
+            margin: 6px 0 0;
+            font-size: 0.8rem;
+            color: #506057;
+            line-height: 1.4;
+        }
+
+        .groceryDeleteBtn {
+            border: 0;
+            background: transparent;
+            color: var(--ef-danger);
+            cursor: pointer;
+            padding: 4px;
+            font-size: 0.95rem;
+        }
+
+        .groceryToast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 40;
+            padding: 11px 16px;
+            border-radius: 14px;
+            background: var(--ef-ink);
+            color: #FFFFFF;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(24, 35, 30, 0.25);
+        }
+
+        .groceryModal[hidden] {
+            display: none;
+        }
+
+        .groceryModal {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: rgba(24, 35, 30, 0.48);
+        }
+
+        .groceryModalCard {
+            width: min(440px, 100%);
+            padding: 22px;
+            border-radius: 22px;
+            background: var(--ef-paper);
+            border: 1px solid var(--ef-line);
+        }
+
+        .groceryModalCard h3 {
+            margin: 0 0 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .groceryModalForm {
+            display: grid;
+            gap: 12px;
+        }
+
+        .groceryModalForm label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ef-muted);
+        }
+
+        .groceryModalForm input,
+        .groceryModalForm select {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 44px;
+            margin-top: 6px;
+            padding: 0 12px;
+            border: 1px solid var(--ef-line);
+            border-radius: 12px;
+            background: var(--ef-bg);
+            color: var(--ef-ink);
+            font: inherit;
+        }
+
+        .groceryModalActions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .groceryModalActions button {
+            min-height: 40px;
+            padding: 0 16px;
+            border-radius: 12px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .groceryCancelBtn {
+            border: 1px solid var(--ef-line);
+            background: #FFFFFF;
+            color: var(--ef-ink);
+        }
+
+        .grocerySaveBtn {
+            border: 0;
+            background: var(--ef-ink);
+            color: var(--ef-lime);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navBarContainer">
+        <button type="button" class="btn-warning" id="toggleBtn"><i class="fa-sharp fa-solid fa-bars"></i></button>
+        <iframe id="searchbar" src="../fragsearchbar.html" loading="lazy"></iframe>
+    </div>
+    <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
+
+    <main class="groceryPage">
+        <header class="groceryHeader">
+            <a href="../index.html" class="groceryBackBtn" aria-label="Back to Home">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="groceryHeaderIcon" aria-hidden="true">
+                <i class="fa-solid fa-basket-shopping"></i>
+            </div>
+            <div class="groceryHeaderCopy">
+                <h1>Weekly Groceries</h1>
+                <p>Targeted to past-week micronutrient deficits</p>
+            </div>
+            <button type="button" class="groceryAddBtn" id="openAddItemBtn">
+                <i class="fa-solid fa-plus"></i> Add New Item
+            </button>
+        </header>
+
+        <section class="groceryCard" id="deficiencySummaryCard"></section>
+
+        <section class="groceryCard" id="shoppingProgressCard">
+            <div class="progressTop">
+                <strong>Cart Progress</strong>
+                <span id="cartProgressText">0 of 0 items in cart</span>
+            </div>
+            <div class="progressTrack">
+                <div class="progressFill" id="cartProgressFill"></div>
+            </div>
+            <div class="progressActions">
+                <button type="button" class="copyCartBtn" id="copyCartBtn">
+                    <i class="fa-regular fa-copy"></i> Copy Cart Items
+                </button>
+                <button type="button" class="clearCartBtn" id="clearCartBtn">Clear all checked</button>
+            </div>
+        </section>
+
+        <div class="categoryChips" id="categoryChips" role="group" aria-label="Filter grocery categories"></div>
+
+        <div id="groceryListContainer"></div>
+    </main>
+
+    <div class="groceryModal" id="addItemModal" hidden>
+        <div class="groceryModalCard" role="dialog" aria-modal="true" aria-labelledby="addItemHeading">
+            <h3 id="addItemHeading">Add Custom Grocery Item</h3>
+            <form class="groceryModalForm" id="addItemForm">
+                <label>Item name
+                    <input type="text" id="customItemName" placeholder="e.g. Organic Oats" required />
+                </label>
+                <label>Quantity
+                    <input type="text" id="customItemQty" placeholder="e.g. 500g pack" />
+                </label>
+                <label>Category
+                    <select id="customItemCategory">
+                        <option value="Greens & Veggies">Greens &amp; Veggies</option>
+                        <option value="Seeds & Nuts">Seeds &amp; Nuts</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Legumes & Grains">Legumes &amp; Grains</option>
+                        <option value="Dairy & Protein">Dairy &amp; Protein</option>
+                    </select>
+                </label>
+                <div class="groceryModalActions">
+                    <button type="button" class="groceryCancelBtn" id="closeAddItemBtn">Cancel</button>
+                    <button type="submit" class="grocerySaveBtn">Add Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="groceryToast" id="groceryToast" hidden></div>
+
+    <iframe id="footer" src="../fragfooter.html" loading="lazy"></iframe>
+    <script src="https://code.jquery.com/jquery-3.6.1.js"
+        integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
+    <script src="../js/allcommon.js"></script>
+    <script src="calcJS/groceryList.js"></script>
+</body>
+
+</html>

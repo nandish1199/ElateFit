@@ -1,12 +1,14 @@
 :root {
-    --profile-ink: #24352a;
-    --profile-muted: #64756a;
-    --profile-green: #757575;
-    --profile-dark: #166534;
-    --profile-gold: #15803d;
-    --profile-paper: #ffffff;
-    --profile-line: #dce9df;
-    --profile-shadow: 0 14px 32px rgba(22, 101, 52, .08);
+    --profile-ink: #18231E;
+    --profile-muted: #718078;
+    --profile-green: #18231E;
+    --profile-dark: #1F6B5B;
+    --profile-gold: #1F6B5B;
+    --profile-lime: #D8F29A;
+    --profile-mint: #DFF2E6;
+    --profile-paper: #FFFFFF;
+    --profile-line: #E9EEE9;
+    --profile-shadow: 0 4px 20px rgba(24, 35, 30, .04);
 }
 
 .profilePage {
@@ -23,8 +25,7 @@
     padding: 28px clamp(18px, 4vw, 48px);
     background: #ffffff;
     border: 1px solid var(--profile-line);
-    border-top: 4px solid var(--profile-green);
-    border-radius: 3px;
+    border-radius: 24px;
     box-shadow: var(--profile-shadow);
 }
 
