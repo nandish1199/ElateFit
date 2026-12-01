@@ -15,7 +15,11 @@
   <meta name="keywords" content="elatefit search bar, quick search, site navigation">
   <meta name="author" content="elatefit">
   <style>
+    html,
     body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
       background: transparent;
     }
 
@@ -43,8 +47,10 @@
     #fragSearch-component {
       display: flex;
       align-items: center;
-      padding: 4px 6px;
-      gap: 6px;
+      padding: 4px 10px;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .fragSearch-component {
@@ -62,6 +68,91 @@
       margin-right: 4px;
       font-size: 1.35rem;
     }
+
+    .navRightActions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 6px;
+    }
+
+    .navGroceryBtn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid #E9EEE9;
+      border-radius: 14px;
+      color: #18231E;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .navGroceryBtn:hover {
+      background: #DFF2E6;
+    }
+
+    .navAiBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #18231E;
+      border: 1px solid #18231E;
+      border-radius: 14px;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(24, 35, 30, 0.12);
+    }
+
+    .navAiBtn i {
+      color: #D8F29A;
+    }
+
+    .navAiBtn:hover {
+      background: #23332C;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 480px) {
+      #fragSearch-component {
+        padding: 4px;
+        gap: 4px;
+      }
+
+      h1.fragSearch-component {
+        font-size: 1.08rem;
+        margin-right: 0;
+      }
+
+      #logoName {
+        padding: 4px 6px;
+      }
+
+      .navRightActions {
+        gap: 5px;
+        padding-right: 2px;
+      }
+
+      .navGroceryBtn {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+      }
+
+      .navAiBtn {
+        padding: 6px 10px;
+        border-radius: 11px;
+        font-size: 0.74rem;
+      }
+    }
   </style>
 </head>
 
@@ -77,12 +168,17 @@
         <strong class="profileBadgeName">Set profile</strong>
       </span>
     </a>
-    <a class="fragSearch-component heroAction" href="index.html" target="_top" title="Home"><i
-        class="fa-solid fa-house h4"></i></a>
-    <a class="fragSearch-component heroAction" href="calculators/calcCategories.html" target="_top"
-      title="Health Calculator"><i class="fa-solid fa-laptop-medical h4"></i></a>
-    <a class="fragSearch-component heroAction" href="contact.html" target="_top" title="Contact Us"><i
-        class="fa-solid fa-phone h4"></i></a>
+    <div class="navRightActions">
+      <a class="navGroceryBtn" href="calculators/groceryList.html" target="_top"
+        title="Weekly Grocery List (Targeting Deficits)" aria-label="Weekly Grocery List (Targeting Deficits)">
+        <i class="fa-solid fa-basket-shopping"></i>
+      </a>
+      <a class="navAiBtn" href="calculators/aiAnalysis.html" target="_top"
+        title="AI Health Analysis" aria-label="AI Health Analysis">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>AI</span>
+      </a>
+    </div>
   </nav>
   <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
     crossorigin="anonymous"></script>

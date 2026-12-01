@@ -8,7 +8,7 @@
         integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" href="../images/static/logo.png" />
-    <link rel="stylesheet" href="../css/allcommon.css" />
+    <link rel="stylesheet" href="../css/allcommon.css?v=2" />
     <title>Calories Calculator, Elatefit</title>
     <meta name="description"
         content="Track daily calories, estimate energy expenditure, and manage your nutritional intake with the ElateFit calorie calculator.">
@@ -17,19 +17,27 @@
     <meta name="author" content="elatefit">
     <style>
         :root {
-            --nutrition-ink: #24352a;
-            --nutrition-muted: #64756a;
-            --nutrition-green: #757575;
-            --nutrition-dark: #166534;
-            --nutrition-coral: #757575;
-            --nutrition-gold: #15803D;
+            --nutrition-ink: #18231E;
+            --nutrition-muted: #718078;
+            --nutrition-green: #18231E;
+            --nutrition-dark: #1F6B5B;
+            --nutrition-coral: #1F6B5B;
+            --nutrition-gold: #1F6B5B;
+            --nutrition-lime: #D8F29A;
+            --nutrition-mint: #DFF2E6;
+            --nutrition-peach: #FFDFCB;
+            --nutrition-lavender: #E7E1F6;
             --nutrition-paper: #FFFFFF;
-            --nutrition-line: #DCE9DF;
-            --nutrition-shadow: 0 14px 32px rgba(22, 101, 52, 0.08);
+            --nutrition-line: #E9EEE9;
+            --nutrition-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background: #F8FAF8;
+            background: #F8FAF7;
             color: var(--nutrition-ink);
         }
 
@@ -46,8 +54,7 @@
             padding: 28px clamp(18px, 4vw, 48px);
             background: #FFFFFF;
             border: 1px solid var(--nutrition-line);
-            border-top: 4px solid var(--nutrition-green);
-            border-radius: 3px;
+            border-radius: 24px;
             box-shadow: var(--nutrition-shadow);
         }
 
@@ -56,10 +63,13 @@
             align-items: center;
             gap: 7px;
             margin-bottom: 12px;
-            color: var(--nutrition-coral);
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--nutrition-mint);
+            color: var(--nutrition-ink);
             font-size: .75rem;
             font-weight: 700;
-            letter-spacing: .14em;
+            letter-spacing: .08em;
             text-transform: uppercase;
         }
 
@@ -85,10 +95,11 @@
         }
 
         .nutritionPanel {
-            padding: 22px;
+            min-width: 0;
+            padding: 24px;
             background: var(--nutrition-paper);
             border: 1px solid var(--nutrition-line);
-            border-radius: 3px;
+            border-radius: 22px;
             box-shadow: var(--nutrition-shadow);
         }
 
@@ -206,22 +217,22 @@
         .foodForm button,
         .dangerButton,
         .periodButton {
-            min-height: 42px;
-            border: 1px solid var(--nutrition-green);
-            border-radius: 3px;
-            background: var(--nutrition-green);
-            color: #ffffff;
+            min-height: 44px;
+            border: 1px solid var(--nutrition-ink);
+            border-radius: 14px;
+            background: var(--nutrition-ink);
+            color: var(--nutrition-lime);
             cursor: pointer;
             font: inherit;
-            font-weight: 600;
+            font-weight: 700;
             transition: transform 160ms ease, box-shadow 160ms ease;
-            letter-spacing: .04em;
+            letter-spacing: .03em;
         }
 
         .foodForm button:hover,
         .periodButton:hover,
         .dangerButton:hover {
-            box-shadow: 0 8px 16px rgba(22, 163, 74, .16);
+            box-shadow: 0 8px 16px rgba(24, 35, 30, .14);
             transform: translateY(-2px);
         }
 
@@ -818,14 +829,20 @@
             }
         }
 
-        @media only screen and (max-width: 600px) {
+        @media only screen and (max-width: 640px) {
             .nutritionPage {
-                padding: 22px 14px 42px;
+                padding: 18px 14px 44px;
+            }
+
+            .nutritionPanel {
+                padding: 18px;
             }
 
             .trendGrid,
             .micronutrientList {
                 grid-template-columns: 1fr;
+                gap: 10px;
+                max-height: 70vh;
             }
 
             .foodCalendarTools {
@@ -851,21 +868,22 @@
 
             .targetGrid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 5px;
+                gap: 8px;
             }
 
             .summaryGrid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 6px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
             }
 
             .summaryCard {
                 min-width: 0;
-                padding: 10px 7px;
+                padding: 12px 10px;
+                border-radius: 16px;
             }
 
             .summaryCard span {
-                font-size: .62rem;
+                font-size: .68rem;
                 letter-spacing: .03em;
                 line-height: 1.2;
                 overflow-wrap: anywhere;
@@ -873,24 +891,25 @@
 
             .summaryCard strong {
                 margin-top: 5px;
-                font-size: .95rem;
+                font-size: 1rem;
                 white-space: nowrap;
             }
 
             .nutrientGrid {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 4px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
             }
 
             .nutrientCard {
                 min-width: 0;
-                padding: 8px 4px;
+                padding: 10px 8px;
+                border-radius: 14px;
             }
 
             .nutrientCard span {
-                font-size: .62rem;
+                font-size: .68rem;
                 letter-spacing: 0;
-                line-height: 1.2;
+                line-height: 1.25;
                 overflow-wrap: anywhere;
                 word-break: break-word;
             }
@@ -902,40 +921,40 @@
             }
 
             .targetCard {
-                padding: 9px 7px;
-            }
-
-            .micronutrientList {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 6px;
-                max-height: 70vh;
+                padding: 10px 8px;
+                border-radius: 14px;
             }
 
             .micronutrientCard {
-                padding: 10px 8px;
+                padding: 12px 12px;
+                border-radius: 16px;
             }
 
             .micronutrientCard span {
-                font-size: .62rem;
+                font-size: .78rem;
             }
 
             .micronutrientCard strong {
-                font-size: .95rem;
+                font-size: .88rem;
             }
 
             .micronutrientHeader {
-                display: block;
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 8px;
+                flex-wrap: wrap;
             }
 
             .micronutrientHeader strong {
-                margin-top: 5px;
-                font-size: .78rem;
-                text-align: left;
+                margin-top: 0;
+                font-size: .82rem;
+                text-align: right;
                 white-space: normal;
             }
 
             .micronutrientGuidance {
-                font-size: .68rem;
+                font-size: .74rem;
             }
 
             .micronutrientGuidance ul {
@@ -950,8 +969,9 @@
 
             .entryTableScroll {
                 overflow-x: auto;
-                width: 90vw;
-                max-width: 90vw;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
             }
 
             .entryHeader {
@@ -959,7 +979,8 @@
             }
 
             .nutritionPanel {
-                max-width: 83vw;
+                width: 100%;
+                max-width: 100%;
             }
         }
     </style>
@@ -968,7 +989,7 @@
 <body>
     <div id="navBarContainer">
         <button type="button" class="btn-warning" id="toggleBtn"><i class="fa-sharp fa-solid fa-bars"></i></button>
-        <iframe id="searchbar" src="../fragsearchbar.html" loading="lazy"></iframe>
+        <iframe id="searchbar" src="../fragsearchbar.html?v=2" loading="lazy"></iframe>
     </div>
     <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
 

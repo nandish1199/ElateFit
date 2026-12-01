@@ -8,7 +8,7 @@
         integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" href="../images/static/logo.png" />
-    <link rel="stylesheet" href="../css/allcommon.css" />
+    <link rel="stylesheet" href="../css/allcommon.css?v=2" />
     <title>About Us, Elatefit</title>
     <meta name="description"
         content="About ElateFit, a free fitness website with research-based guidance and honest product recommendations.">
@@ -17,62 +17,82 @@
     <meta name="author" content="elatefit">
     <style>
         :root {
-            --about-ink: #24332f;
-            --about-muted: #687873;
-            --about-green: #1f6b5b;
-            --about-dark: #174e44;
-            --about-gold: #b58b45;
-            --about-paper: #fbfaf6;
-            --about-line: #dfe5df;
-            --about-shadow: 0 12px 30px rgba(30, 58, 49, .09);
+            --about-ink: #18231E;
+            --about-muted: #718078;
+            --about-green: #1F6B5B;
+            --about-dark: #18231E;
+            --about-lime: #D8F29A;
+            --about-mint: #DFF2E6;
+            --about-peach: #FFDFCB;
+            --about-lavender: #E7E1F6;
+            --about-paper: #FFFFFF;
+            --about-line: #E9EEE9;
+            --about-shadow: 0 4px 20px rgba(24, 35, 30, .04);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background: #f1f4f1;
+            background: #F8FAF7;
             color: var(--about-ink);
         }
 
         .aboutPage {
-            max-width: 1240px;
-            margin: 70px auto 0;
-            padding: 30px 24px 60px;
+            max-width: 1120px;
+            margin: 74px auto 0;
+            padding: 26px 20px 60px;
         }
 
         .aboutHero {
             display: flex;
             justify-content: space-between;
             gap: 20px;
-            align-items: end;
-            margin-bottom: 22px;
-            padding: 30px clamp(18px, 4vw, 48px);
-            background: linear-gradient(115deg, #e7f0eb, var(--about-paper) 70%);
-            border: 1px solid var(--about-line);
-            border-top: 4px solid var(--about-gold);
-            box-shadow: var(--about-shadow);
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 26px clamp(18px, 4vw, 36px);
+            background: var(--about-ink);
+            color: #FFFFFF;
+            border-radius: 26px;
+            box-shadow: 0 10px 28px rgba(24, 35, 30, .14);
         }
 
         .aboutHero h1 {
             margin: 0 0 8px;
-            color: var(--about-ink);
-            font-size: clamp(1.6rem, 3vw, 2.5rem);
-            letter-spacing: .06em;
+            color: #FFFFFF;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
         }
 
         .aboutHero p {
-            max-width: 760px;
+            max-width: 700px;
             margin: 0;
-            color: var(--about-muted);
+            color: #CBD5CF;
             line-height: 1.55;
+            font-size: 0.94rem;
         }
 
         .aboutHero .heroAction {
             white-space: nowrap;
+            background: var(--about-lime);
+            border-color: var(--about-lime);
+            color: var(--about-ink);
+            border-radius: 14px;
+            font-weight: 800;
+        }
+
+        .aboutHero .heroAction:hover {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            color: var(--about-ink);
         }
 
         .aboutLayout {
             display: grid;
             grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
-            gap: 20px;
+            gap: 18px;
             align-items: start;
         }
 
@@ -80,15 +100,16 @@
             padding: 22px;
             background: var(--about-paper);
             border: 1px solid var(--about-line);
-            border-radius: 6px;
+            border-radius: 22px;
             box-shadow: var(--about-shadow);
         }
 
         .aboutPanel h2 {
-            margin: 0 0 18px;
-            color: var(--about-dark);
-            font-size: 1.05rem;
-            letter-spacing: .1em;
+            margin: 0 0 16px;
+            color: var(--about-ink);
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: .04em;
             text-transform: uppercase;
         }
 
@@ -101,9 +122,8 @@
         .aboutCard {
             padding: 18px;
             border: 1px solid var(--about-line);
-            border-top: 3px solid var(--about-gold);
-            border-radius: 6px;
-            background: #fff;
+            border-radius: 20px;
+            background: #F8FAF7;
         }
 
         .aboutCardIcon {
@@ -113,31 +133,38 @@
             width: 42px;
             height: 42px;
             margin-bottom: 12px;
-            border-radius: 50%;
-            background: #eef5f0;
-            color: var(--about-green);
+            border-radius: 14px;
+            background: var(--about-mint);
+            color: var(--about-ink);
             font-size: 1rem;
+        }
+
+        .aboutCard:nth-child(2) .aboutCardIcon {
+            background: var(--about-peach);
         }
 
         .aboutCard h3 {
             margin: 0 0 8px;
-            color: var(--about-dark);
+            color: var(--about-ink);
             font-size: 1rem;
+            font-weight: 800;
         }
 
         .aboutCard p {
             margin: 0;
             color: var(--about-muted);
             line-height: 1.55;
+            font-size: 0.88rem;
         }
 
         .aboutQuote {
             margin-top: 14px;
-            padding: 14px 16px;
-            border-left: 3px solid var(--about-green);
-            background: #eef5f0;
-            color: var(--about-dark);
+            padding: 15px 18px;
+            border-radius: 16px;
+            background: var(--about-mint);
+            color: var(--about-ink);
             line-height: 1.55;
+            font-size: 0.9rem;
         }
 
         .aboutList {
@@ -150,9 +177,9 @@
             gap: 12px;
             align-items: flex-start;
             padding: 14px;
-            border: 1px solid #e3ebe6;
-            border-radius: 4px;
-            background: #fff;
+            border: 1px solid var(--about-line);
+            border-radius: 16px;
+            background: #F8FAF7;
         }
 
         .aboutListItem i {
@@ -163,32 +190,34 @@
         .aboutListItem strong {
             display: block;
             margin-bottom: 3px;
-            color: var(--about-dark);
+            color: var(--about-ink);
         }
 
         .aboutListItem span {
             color: var(--about-muted);
             line-height: 1.45;
+            font-size: 0.88rem;
         }
 
         .aboutAside {
             display: grid;
-            gap: 12px;
+            gap: 14px;
         }
 
         .aboutContact {
-            padding: 18px;
+            padding: 20px;
             border: 1px solid var(--about-line);
-            border-radius: 6px;
-            background: #fff;
+            border-radius: 22px;
+            background: #FFFFFF;
             box-shadow: var(--about-shadow);
         }
 
         .aboutContact h2 {
-            margin: 0 0 14px;
-            color: var(--about-dark);
+            margin: 0 0 12px;
+            color: var(--about-ink);
             font-size: 1rem;
-            letter-spacing: .1em;
+            font-weight: 800;
+            letter-spacing: .04em;
             text-transform: uppercase;
         }
 
@@ -196,12 +225,14 @@
             margin: 0 0 12px;
             color: var(--about-muted);
             line-height: 1.55;
+            font-size: 0.88rem;
         }
 
         .aboutContact a {
             color: var(--about-green);
             text-decoration: none;
             font-weight: 700;
+            word-break: break-word;
         }
 
         .aboutContact a:hover {
@@ -209,10 +240,11 @@
         }
 
         .aboutNote {
-            padding: 16px;
-            border-left: 3px solid var(--about-gold);
-            background: #f4f0e5;
-            color: #725b2e;
+            padding: 16px 18px;
+            border-radius: 18px;
+            border: 1px solid var(--about-line);
+            background: var(--about-peach);
+            color: var(--about-ink);
             font-size: .86rem;
             line-height: 1.55;
         }
@@ -223,11 +255,11 @@
             gap: 8px;
             padding: 7px 12px;
             border-radius: 999px;
-            background: #eef5f0;
-            color: var(--about-green);
-            font-size: .75rem;
-            font-weight: 700;
-            letter-spacing: .08em;
+            background: var(--about-lavender);
+            color: var(--about-ink);
+            font-size: .74rem;
+            font-weight: 800;
+            letter-spacing: .06em;
             text-transform: uppercase;
         }
 
@@ -237,14 +269,21 @@
             }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             .aboutPage {
-                padding: 22px 14px 42px;
+                padding: 18px 14px 44px;
             }
 
             .aboutHero {
                 align-items: flex-start;
                 flex-direction: column;
+                padding: 22px 18px;
+                border-radius: 22px;
+            }
+
+            .aboutPanel,
+            .aboutContact {
+                padding: 18px;
             }
 
             .aboutCards {
@@ -262,7 +301,7 @@
 <body>
     <div id="navBarContainer">
         <button type="button" class="btn-warning" id="toggleBtn"><i class="fa-sharp fa-solid fa-bars"></i></button>
-        <iframe id="searchbar" src="../fragsearchbar.html" loading="lazy"></iframe>
+        <iframe id="searchbar" src="../fragsearchbar.html?v=2" loading="lazy"></iframe>
     </div>
     <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
 

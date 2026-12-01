@@ -8,7 +8,7 @@
     integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="images/static/logo.png" />
-  <link rel="stylesheet" href="css/allcommon.css" />
+  <link rel="stylesheet" href="css/allcommon.css?v=2" />
   <title>Contact, Elatefit</title>
   <meta name="description" content="contact us elatefit.com">
   <meta name="keywords"
@@ -16,62 +16,82 @@
   <meta name="author" content="elatefit">
   <style>
     :root {
-      --contact-ink: #24332f;
-      --contact-muted: #687873;
-      --contact-green: #1f6b5b;
-      --contact-dark: #174e44;
-      --contact-gold: #b58b45;
-      --contact-paper: #fbfaf6;
-      --contact-line: #dfe5df;
-      --contact-shadow: 0 12px 30px rgba(30, 58, 49, 0.09);
+      --contact-ink: #18231E;
+      --contact-muted: #718078;
+      --contact-green: #1F6B5B;
+      --contact-dark: #18231E;
+      --contact-lime: #D8F29A;
+      --contact-mint: #DFF2E6;
+      --contact-peach: #FFDFCB;
+      --contact-lavender: #E7E1F6;
+      --contact-paper: #FFFFFF;
+      --contact-line: #E9EEE9;
+      --contact-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      background: #f1f4f1;
+      background: #F8FAF7;
       color: var(--contact-ink);
     }
 
     .contactPage {
-      max-width: 1240px;
-      margin: 70px auto 0;
-      padding: 30px 24px 60px;
+      max-width: 1120px;
+      margin: 74px auto 0;
+      padding: 26px 20px 60px;
     }
 
     .contactHero {
       display: flex;
       justify-content: space-between;
       gap: 20px;
-      align-items: end;
-      margin-bottom: 22px;
-      padding: 30px clamp(18px, 4vw, 48px);
-      background: linear-gradient(115deg, #e7f0eb, var(--contact-paper) 70%);
-      border: 1px solid var(--contact-line);
-      border-top: 4px solid var(--contact-gold);
-      box-shadow: var(--contact-shadow);
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 26px clamp(18px, 4vw, 36px);
+      background: var(--contact-ink);
+      color: #FFFFFF;
+      border-radius: 26px;
+      box-shadow: 0 10px 28px rgba(24, 35, 30, 0.14);
     }
 
     .contactHero h1 {
       margin: 0 0 8px;
-      color: var(--contact-ink);
-      font-size: clamp(1.6rem, 3vw, 2.5rem);
-      letter-spacing: .06em;
+      color: #FFFFFF;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .contactHero p {
-      max-width: 720px;
+      max-width: 680px;
       margin: 0;
-      color: var(--contact-muted);
+      color: #CBD5CF;
       line-height: 1.55;
+      font-size: 0.94rem;
     }
 
     .contactHero .heroAction {
       white-space: nowrap;
+      background: var(--contact-lime);
+      border-color: var(--contact-lime);
+      color: var(--contact-ink);
+      border-radius: 14px;
+      font-weight: 800;
+    }
+
+    .contactHero .heroAction:hover {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: var(--contact-ink);
     }
 
     .contactLayout {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
+      gap: 18px;
       align-items: start;
     }
 
@@ -79,55 +99,61 @@
       padding: 22px;
       background: var(--contact-paper);
       border: 1px solid var(--contact-line);
-      border-radius: 6px;
+      border-radius: 22px;
       box-shadow: var(--contact-shadow);
     }
 
     .contactPanel h2 {
-      margin: 0 0 18px;
-      color: var(--contact-dark);
-      font-size: 1.05rem;
-      letter-spacing: .1em;
+      margin: 0 0 16px;
+      color: var(--contact-ink);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .04em;
       text-transform: uppercase;
     }
 
     .contactCards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .contactCard {
-      padding: 18px;
+      padding: 20px;
       border: 1px solid var(--contact-line);
-      border-top: 3px solid var(--contact-gold);
-      border-radius: 6px;
-      background: #fff;
+      border-radius: 20px;
+      background: #F8FAF7;
     }
 
     .contactCardIcon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       margin-bottom: 12px;
-      border-radius: 50%;
-      background: #eef5f0;
-      color: var(--contact-green);
-      font-size: 1rem;
+      border-radius: 14px;
+      background: var(--contact-mint);
+      color: var(--contact-ink);
+      font-size: 1.05rem;
+    }
+
+    .contactCard:nth-child(2) .contactCardIcon {
+      background: var(--contact-peach);
     }
 
     .contactCard h3 {
-      margin: 0 0 8px;
-      color: var(--contact-dark);
+      margin: 0 0 6px;
+      color: var(--contact-ink);
       font-size: 1rem;
+      font-weight: 800;
     }
 
     .contactCard p {
       margin: 0 0 12px;
       color: var(--contact-muted);
-      line-height: 1.55;
+      line-height: 1.5;
+      font-size: 0.88rem;
     }
 
     .contactLink {
@@ -137,6 +163,7 @@
       color: var(--contact-green);
       text-decoration: none;
       font-weight: 700;
+      font-size: 0.9rem;
       word-break: break-word;
     }
 
@@ -147,36 +174,43 @@
     .contactMetaGrid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     .contactMeta {
-      padding: 12px;
-      border: 1px solid #e3ebe6;
-      border-radius: 4px;
-      background: #f8fbf9;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 16px;
+      background: var(--contact-lavender);
+    }
+
+    .contactMeta:nth-child(2) {
+      background: var(--contact-mint);
     }
 
     .contactMeta span {
       display: block;
-      color: var(--contact-muted);
-      font-size: .74rem;
-      letter-spacing: .08em;
+      color: #4A5B52;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
       text-transform: uppercase;
     }
 
     .contactMeta strong {
       display: block;
       margin-top: 5px;
-      color: var(--contact-dark);
+      color: var(--contact-ink);
+      font-size: 0.94rem;
     }
 
     .contactNote {
-      padding: 16px;
-      border-left: 3px solid var(--contact-gold);
-      background: #f4f0e5;
-      color: #725b2e;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--contact-line);
+      background: var(--contact-peach);
+      color: var(--contact-ink);
       font-size: .86rem;
       line-height: 1.55;
     }
@@ -187,14 +221,20 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .contactPage {
-        padding: 22px 14px 42px;
+        padding: 18px 14px 44px;
       }
 
       .contactHero {
         align-items: flex-start;
         flex-direction: column;
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .contactPanel {
+        padding: 18px;
       }
 
       .contactCards,
@@ -206,7 +246,6 @@
         width: 100%;
         justify-content: center;
       }
-
     }
   </style>
 </head>
@@ -216,7 +255,7 @@
     <button type="button" class="btn-warning" id="toggleBtn">
       <i class="fa-sharp fa-solid fa-bars"></i>
     </button>
-    <iframe id="searchbar" src="fragsearchbar.html" name="iframe_a" title="Iframe Example"></iframe>
+    <iframe id="searchbar" src="fragsearchbar.html?v=2" name="iframe_a" title="Iframe Example"></iframe>
   </div>
   <iframe id="navframe" src="fragnav.html" name="iframe_a" title="Iframe Example"></iframe>
 
