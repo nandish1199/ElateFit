@@ -695,8 +695,301 @@
             font-size: .88rem;
         }
 
+        /* --- Muscle Recovery Heatmap --- */
+        .heatmapPanel {
+            grid-column: 1 / -1;
+        }
+
+        .heatmapHeader {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .heatmapHeader h2 {
+            margin: 0;
+        }
+
+        .heatmapSubtitle {
+            margin: 4px 0 0;
+            color: var(--work-muted);
+            font-size: .86rem;
+        }
+
+        .heatmapLegend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .legendBadge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border: 1px solid var(--work-line);
+            border-radius: 999px;
+            background: #F8FAF8;
+            font-size: .76rem;
+            font-weight: 600;
+            color: var(--work-ink);
+        }
+
+        .legendDot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legendDot.is-red {
+            background: #DC2626;
+        }
+
+        .legendDot.is-yellow {
+            background: #F59E0B;
+        }
+
+        .legendDot.is-green {
+            background: #16A34A;
+        }
+
+        .heatmapLayout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(260px, .85fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .bodyDiagramGrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid var(--work-line);
+            border-radius: 3px;
+            background: #F8FAF8;
+        }
+
+        .bodyViewCard {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 10px;
+            border: 1px solid #E2ECE4;
+            border-radius: 3px;
+            background: #FFFFFF;
+        }
+
+        .bodyViewLabel {
+            margin-bottom: 8px;
+            color: var(--work-muted);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .muscleSvg {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            overflow: visible;
+        }
+
+        .bodyOutline {
+            fill: #F1F5F2;
+            stroke: #CBD5CE;
+            stroke-width: 1.5;
+        }
+
+        .muscleGroup {
+            cursor: pointer;
+            transition: fill 220ms ease, filter 160ms ease, stroke 160ms ease, stroke-width 160ms ease;
+            stroke: rgba(36, 53, 42, 0.35);
+            stroke-width: 1.2;
+        }
+
+        .muscleGroup[data-status="green"] {
+            fill: #22C55E;
+        }
+
+        .muscleGroup[data-status="yellow"] {
+            fill: #F59E0B;
+        }
+
+        .muscleGroup[data-status="red"] {
+            fill: #EF4444;
+        }
+
+        .muscleGroup:hover,
+        .muscleGroup:focus-visible,
+        .muscleGroup.is-active {
+            filter: brightness(0.92);
+            stroke: #142219;
+            stroke-width: 2.2;
+            outline: none;
+        }
+
+        .heatmapSidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .muscleDetailCard {
+            padding: 16px;
+            border: 1px solid var(--work-line);
+            border-left: 4px solid #16A34A;
+            border-radius: 3px;
+            background: #FFFFFF;
+            transition: border-left-color 200ms ease;
+        }
+
+        .muscleDetailCard[data-status="red"] {
+            border-left-color: #DC2626;
+        }
+
+        .muscleDetailCard[data-status="yellow"] {
+            border-left-color: #F59E0B;
+        }
+
+        .muscleDetailCard[data-status="green"] {
+            border-left-color: #16A34A;
+        }
+
+        .muscleDetailTop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .muscleDetailTop h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--work-ink);
+        }
+
+        .recoveryBadge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .recoveryBadge.is-red {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .recoveryBadge.is-yellow {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .recoveryBadge.is-green {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .muscleDetailAdvice {
+            margin: 0 0 12px;
+            color: var(--work-muted);
+            font-size: .86rem;
+            line-height: 1.45;
+        }
+
+        .muscleMetaGrid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .muscleMetaBox {
+            padding: 8px 10px;
+            border: 1px solid var(--work-line);
+            border-radius: 2px;
+            background: #F8FAF8;
+        }
+
+        .muscleMetaBox span {
+            display: block;
+            color: var(--work-muted);
+            font-size: .66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .muscleMetaBox strong {
+            display: block;
+            margin-top: 3px;
+            color: var(--work-ink);
+            font-size: .9rem;
+        }
+
+        .muscleRecentList {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--work-muted);
+            font-size: .82rem;
+            line-height: 1.5;
+        }
+
+        .musclePillGrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .musclePill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 11px;
+            border: 1px solid var(--work-line);
+            border-radius: 3px;
+            background: #FFFFFF;
+            color: var(--work-ink);
+            cursor: pointer;
+            font: inherit;
+            font-size: .82rem;
+            font-weight: 600;
+            text-align: left;
+            transition: border-color 150ms ease, background-color 150ms ease;
+        }
+
+        .musclePill:hover,
+        .musclePill.is-active {
+            border-color: var(--work-ink);
+            background: #F3F8F4;
+        }
+
+        .musclePillStatus {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .72rem;
+            color: var(--work-muted);
+            font-weight: 700;
+        }
+
         @media(max-width:900px) {
             .workoutGrid {
+                grid-template-columns: 1fr;
+            }
+
+            .heatmapLayout {
                 grid-template-columns: 1fr;
             }
 
@@ -710,6 +1003,14 @@
         }
 
         @media(max-width:600px) {
+            .bodyDiagramGrid {
+                grid-template-columns: 1fr;
+            }
+
+            .muscleMetaGrid {
+                grid-template-columns: 1fr;
+            }
+
             .workoutPage {
                 padding: 22px 14px 42px;
             }
@@ -882,6 +1183,149 @@
                 <div id="workoutList"></div>
                 <button type="button" class="dangerButton" id="deleteAllWorkouts"><i class="fa-solid fa-trash"></i>
                     DELETE ALL WORKOUTS</button>
+            </section>
+            <section class="workoutPanel heatmapPanel" aria-labelledby="heatmapHeading">
+                <div class="heatmapHeader">
+                    <div>
+                        <h2 id="heatmapHeading"><i class="fa-solid fa-person-running"></i> 48-Hour Muscle Recovery Heatmap</h2>
+                        <p class="heatmapSubtitle">Click or hover any muscle group to inspect recovery status over the last 48 hours and avoid overtraining.</p>
+                    </div>
+                    <div class="heatmapLegend" aria-label="Recovery status legend">
+                        <span class="legendBadge"><span class="legendDot is-red" aria-hidden="true"></span> Fatigued (0–24h)</span>
+                        <span class="legendBadge"><span class="legendDot is-yellow" aria-hidden="true"></span> Recovering (24–48h)</span>
+                        <span class="legendBadge"><span class="legendDot is-green" aria-hidden="true"></span> Ready (48h+)</span>
+                    </div>
+                </div>
+                <div class="heatmapLayout">
+                    <div class="bodyDiagramGrid">
+                        <div class="bodyViewCard">
+                            <span class="bodyViewLabel">Front View</span>
+                            <svg class="muscleSvg" viewBox="0 0 220 420" role="img" aria-label="Front muscle recovery body diagram">
+                                <!-- Neutral Head, Neck & Forearms/Hands/Feet -->
+                                <circle class="bodyOutline" cx="110" cy="34" r="20" />
+                                <rect class="bodyOutline" x="100" y="53" width="20" height="14" rx="4" />
+                                <!-- Forearms -->
+                                <path class="bodyOutline" d="M40 162 L56 164 L48 220 L34 218 Z" />
+                                <path class="bodyOutline" d="M180 162 L164 164 L172 220 L186 218 Z" />
+                                <!-- Hands -->
+                                <ellipse class="bodyOutline" cx="39" cy="230" rx="8" ry="11" />
+                                <ellipse class="bodyOutline" cx="181" cy="230" rx="8" ry="11" />
+                                <!-- Knees & Feet -->
+                                <ellipse class="bodyOutline" cx="85" cy="296" rx="13" ry="9" />
+                                <ellipse class="bodyOutline" cx="135" cy="296" rx="13" ry="9" />
+                                <ellipse class="bodyOutline" cx="82" cy="402" rx="12" ry="8" />
+                                <ellipse class="bodyOutline" cx="138" cy="402" rx="12" ry="8" />
+
+                                <!-- Traps (Front Upper) -->
+                                <g class="muscleGroup" data-muscle="Traps" data-status="green" tabindex="0" role="button" aria-label="Trapezoidal muscles">
+                                    <path d="M100 62 L66 76 L82 84 L104 74 Z" />
+                                    <path d="M120 62 L154 76 L138 84 L116 74 Z" />
+                                </g>
+
+                                <!-- Shoulders (Front/Lateral Deltoids) -->
+                                <g class="muscleGroup" data-muscle="Shoulders" data-status="green" tabindex="0" role="button" aria-label="Shoulders">
+                                    <path d="M66 76 C50 78 44 96 47 114 L63 112 C65 98 70 88 78 84 Z" />
+                                    <path d="M154 76 C170 78 176 96 173 114 L157 112 C155 98 150 88 142 84 Z" />
+                                </g>
+
+                                <!-- Chest (Pectorals) -->
+                                <g class="muscleGroup" data-muscle="Chest" data-status="green" tabindex="0" role="button" aria-label="Chest">
+                                    <path d="M78 84 L108 82 L108 120 C94 122 76 116 71 104 C69 95 72 88 78 84 Z" />
+                                    <path d="M142 84 L112 82 L112 120 C126 122 144 116 149 104 C151 95 148 88 142 84 Z" />
+                                </g>
+
+                                <!-- Biceps -->
+                                <g class="muscleGroup" data-muscle="Biceps" data-status="green" tabindex="0" role="button" aria-label="Biceps">
+                                    <path d="M47 116 L63 114 L59 160 L41 158 C41 142 43 128 47 116 Z" />
+                                    <path d="M173 116 L157 114 L161 160 L179 158 C179 142 177 128 173 116 Z" />
+                                </g>
+
+                                <!-- Core (Abs & Obliques) -->
+                                <g class="muscleGroup" data-muscle="Core" data-status="green" tabindex="0" role="button" aria-label="Core">
+                                    <rect x="90" y="124" width="18" height="19" rx="4" />
+                                    <rect x="112" y="124" width="18" height="19" rx="4" />
+                                    <rect x="90" y="146" width="18" height="19" rx="4" />
+                                    <rect x="112" y="146" width="18" height="19" rx="4" />
+                                    <rect x="91" y="168" width="17" height="22" rx="5" />
+                                    <rect x="112" y="168" width="17" height="22" rx="5" />
+                                    <path d="M74 118 L86 124 L86 186 L76 178 C72 158 72 136 74 118 Z" />
+                                    <path d="M146 118 L134 124 L134 186 L144 178 C148 158 148 136 146 118 Z" />
+                                </g>
+
+                                <!-- Legs (Quads & Front Lower Legs) -->
+                                <g class="muscleGroup" data-muscle="Legs" data-status="green" tabindex="0" role="button" aria-label="Legs">
+                                    <path d="M72 198 L106 202 L101 286 L72 284 C68 256 68 224 72 198 Z" />
+                                    <path d="M148 198 L114 202 L119 286 L148 284 C152 256 152 224 148 198 Z" />
+                                    <path d="M73 306 L97 306 L92 392 L74 392 C70 364 70 332 73 306 Z" />
+                                    <path d="M147 306 L123 306 L128 392 L146 392 C150 364 150 332 147 306 Z" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="bodyViewCard">
+                            <span class="bodyViewLabel">Back View</span>
+                            <svg class="muscleSvg" viewBox="0 0 220 420" role="img" aria-label="Back muscle recovery body diagram">
+                                <!-- Neutral Head, Neck & Forearms/Hands/Feet -->
+                                <circle class="bodyOutline" cx="110" cy="34" r="20" />
+                                <rect class="bodyOutline" x="100" y="53" width="20" height="14" rx="4" />
+                                <path class="bodyOutline" d="M40 162 L56 164 L48 220 L34 218 Z" />
+                                <path class="bodyOutline" d="M180 162 L164 164 L172 220 L186 218 Z" />
+                                <ellipse class="bodyOutline" cx="39" cy="230" rx="8" ry="11" />
+                                <ellipse class="bodyOutline" cx="181" cy="230" rx="8" ry="11" />
+                                <ellipse class="bodyOutline" cx="82" cy="402" rx="12" ry="8" />
+                                <ellipse class="bodyOutline" cx="138" cy="402" rx="12" ry="8" />
+
+                                <!-- Traps (Upper & Mid Trapezius Diamond) -->
+                                <g class="muscleGroup" data-muscle="Traps" data-status="green" tabindex="0" role="button" aria-label="Trapezoidal muscles">
+                                    <path d="M100 62 L120 62 L152 80 L124 114 L110 124 L96 114 L68 80 Z" />
+                                </g>
+
+                                <!-- Shoulders (Rear Deltoids) -->
+                                <g class="muscleGroup" data-muscle="Shoulders" data-status="green" tabindex="0" role="button" aria-label="Shoulders">
+                                    <path d="M66 78 C50 80 44 96 47 114 L63 112 C65 98 70 88 78 84 Z" />
+                                    <path d="M154 78 C170 80 176 96 173 114 L157 112 C155 98 150 88 142 84 Z" />
+                                </g>
+
+                                <!-- Back (Lats, Rhomboids & Lower Back) -->
+                                <g class="muscleGroup" data-muscle="Back" data-status="green" tabindex="0" role="button" aria-label="Back">
+                                    <path d="M74 96 L96 116 L108 126 L108 190 L80 184 C73 156 70 124 74 96 Z" />
+                                    <path d="M146 96 L124 116 L112 126 L112 190 L140 184 C147 156 150 124 146 96 Z" />
+                                </g>
+
+                                <!-- Triceps -->
+                                <g class="muscleGroup" data-muscle="Triceps" data-status="green" tabindex="0" role="button" aria-label="Triceps">
+                                    <path d="M47 116 L63 114 L59 160 L41 158 C41 142 43 128 47 116 Z" />
+                                    <path d="M173 116 L157 114 L161 160 L179 158 C179 142 177 128 173 116 Z" />
+                                </g>
+
+                                <!-- Legs (Glutes, Hamstrings & Calves) -->
+                                <g class="muscleGroup" data-muscle="Legs" data-status="green" tabindex="0" role="button" aria-label="Legs">
+                                    <path d="M74 194 L108 194 L106 234 C94 238 78 234 72 224 C70 212 71 202 74 194 Z" />
+                                    <path d="M146 194 L112 194 L114 234 C126 238 142 234 148 224 C150 212 149 202 146 194 Z" />
+                                    <path d="M72 234 L104 238 L100 292 L73 290 C69 270 69 250 72 234 Z" />
+                                    <path d="M148 234 L116 238 L120 292 L147 290 C151 270 151 250 148 234 Z" />
+                                    <path d="M73 302 L98 302 L93 392 L75 392 C69 360 69 328 73 302 Z" />
+                                    <path d="M147 302 L122 302 L127 392 L145 392 C151 360 151 328 147 302 Z" />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="heatmapSidebar">
+                        <div class="muscleDetailCard" id="muscleDetailCard" data-status="green">
+                            <div class="muscleDetailTop">
+                                <h3 id="muscleDetailTitle">Traps</h3>
+                                <span class="recoveryBadge is-green" id="muscleDetailBadge">Ready</span>
+                            </div>
+                            <p class="muscleDetailAdvice" id="muscleDetailAdvice">No workouts logged in the last 48 hours. This muscle group is recovered and ready to train.</p>
+                            <div class="muscleMetaGrid">
+                                <div class="muscleMetaBox"><span>Last trained</span><strong id="muscleLastTrained">48h+ ago</strong></div>
+                                <div class="muscleMetaBox"><span>48h sets</span><strong id="muscleSessions48h">0</strong></div>
+                                <div class="muscleMetaBox"><span>48h volume</span><strong id="muscleVolume48h">0 kg</strong></div>
+                            </div>
+                            <ul class="muscleRecentList" id="muscleRecentList"></ul>
+                        </div>
+                        <div class="musclePillGrid" id="musclePillGrid" role="group" aria-label="Select muscle group"></div>
+                    </div>
+                </div>
             </section>
             <section class="workoutPanel calendarPanel" aria-labelledby="workoutCalendarHeading">
                 <div class="calendarTools">

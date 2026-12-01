@@ -651,6 +651,199 @@ async function refreshWorkoutDashboard() {
   renderWorkoutCalendar();
   renderChallenge();
   renderProgress();
+  renderMuscleHeatmap();
+}
+
+const HEATMAP_MUSCLES = [
+  { key: "Traps", label: "Traps (Trapezoidal)" },
+  { key: "Shoulders", label: "Shoulders" },
+  { key: "Chest", label: "Chest" },
+  { key: "Back", label: "Back" },
+  { key: "Biceps", label: "Biceps" },
+  { key: "Triceps", label: "Triceps" },
+  { key: "Core", label: "Core" },
+  { key: "Legs", label: "Legs" },
+];
+
+let selectedMuscle = "Traps";
+let latestRecoveryMap = {};
+
+function resolveMuscleGroups(exerciseName) {
+  if (!exerciseName) return [];
+  const normalized = String(exerciseName).trim().toLowerCase();
+  const matched = new Set();
+
+  EXERCISE_OPTIONS.forEach((option) => {
+    if (
+      option.value &&
+      option.muscleGroup &&
+      option.muscleGroup !== "Other" &&
+      option.value.toLowerCase() === normalized
+    ) {
+      matched.add(option.muscleGroup);
+    }
+  });
+
+  if (matched.size > 0) return [...matched];
+
+  const keywordRules = [
+    { group: "Traps", pattern: /\b(trap|traps|trapezius|shrug|farmer)\b/ },
+    { group: "Shoulders", pattern: /\b(shoulder|delt|deltoid|lateral raise|front raise|overhead press|arnold|face pull|upright row)\b/ },
+    { group: "Chest", pattern: /\b(chest|pec|bench|fly|push-?up|pushup|crossover)\b/ },
+    { group: "Back", pattern: /\b(back|lat|row|pull-?up|pullup|chin-?up|pulldown|deadlift|rack pull|hyperextension|good morning)\b/ },
+    { group: "Biceps", pattern: /\b(bicep|biceps|curl)\b/ },
+    { group: "Triceps", pattern: /\b(tricep|triceps|pushdown|skull crusher|kickback|dip)\b/ },
+    { group: "Core", pattern: /\b(core|ab|abs|crunch|plank|leg raise|twist|rollout|mountain climber|dead bug)\b/ },
+    { group: "Legs", pattern: /\b(leg|legs|squat|lunge|calf|calves|hamstring|quad|glute|hip thrust|step-?up)\b/ },
+  ];
+
+  keywordRules.forEach((rule) => {
+    if (rule.pattern.test(normalized)) {
+      matched.add(rule.group);
+    }
+  });
+
+  return [...matched];
+}
+
+function formatHoursAgo(hours) {
+  if (hours === null || hours === undefined) return "48h+ ago";
+  if (hours < 1) return "Just now";
+  const rounded = Math.round(hours);
+  return `${rounded}h ago`;
+}
+
+function computeMuscleRecovery48h(now = new Date()) {
+  const nowMs = now.getTime();
+  const cutoffMs = 48 * 3600 * 1000;
+  const recovery = {};
+
+  HEATMAP_MUSCLES.forEach((muscle) => {
+    recovery[muscle.key] = {
+      key: muscle.key,
+      label: muscle.label,
+      status: "green",
+      badge: "Ready",
+      advice:
+        "No workouts logged in the last 48 hours. This muscle group is recovered and ready to train.",
+      hoursSinceLast: null,
+      sessions48h: 0,
+      volume48h: 0,
+      exercises: [],
+    };
+  });
+
+  workoutEntries.forEach((entry) => {
+    const createdMs = new Date(entry.createdAt).getTime();
+    if (Number.isNaN(createdMs)) return;
+    const elapsedMs = nowMs - createdMs;
+    if (elapsedMs < 0 || elapsedMs > cutoffMs) return;
+
+    const hoursAgo = elapsedMs / 3600000;
+    const groups = resolveMuscleGroups(entry.exercise);
+    groups.forEach((group) => {
+      const target = recovery[group];
+      if (!target) return;
+      target.sessions48h += 1;
+      target.volume48h += Number(entry.volume) || 0;
+      if (!target.exercises.includes(entry.exercise)) {
+        target.exercises.push(entry.exercise);
+      }
+      if (target.hoursSinceLast === null || hoursAgo < target.hoursSinceLast) {
+        target.hoursSinceLast = hoursAgo;
+      }
+    });
+  });
+
+  Object.values(recovery).forEach((item) => {
+    if (item.hoursSinceLast === null) return;
+    if (item.hoursSinceLast < 24) {
+      item.status = "red";
+      item.badge = "Fatigued";
+      item.advice =
+        "Trained within the last 24 hours. Rest this muscle group to avoid overtraining.";
+    } else {
+      item.status = "yellow";
+      item.badge = "Recovering";
+      item.advice =
+        "Trained 24–48 hours ago. Keep intensity light or allow another day of rest.";
+    }
+  });
+
+  return recovery;
+}
+
+function renderSelectedMuscleDetails() {
+  const info = latestRecoveryMap[selectedMuscle] || latestRecoveryMap.Traps;
+  if (!info) return;
+
+  const card = document.getElementById("muscleDetailCard");
+  const title = document.getElementById("muscleDetailTitle");
+  const badge = document.getElementById("muscleDetailBadge");
+  const advice = document.getElementById("muscleDetailAdvice");
+  const lastTrained = document.getElementById("muscleLastTrained");
+  const sessions48h = document.getElementById("muscleSessions48h");
+  const volume48h = document.getElementById("muscleVolume48h");
+  const recentList = document.getElementById("muscleRecentList");
+
+  if (!card) return;
+
+  card.dataset.status = info.status;
+  title.textContent = info.label;
+  badge.className = `recoveryBadge is-${info.status}`;
+  badge.textContent = info.badge;
+  advice.textContent = info.advice;
+  lastTrained.textContent = formatHoursAgo(info.hoursSinceLast);
+  sessions48h.textContent = String(info.sessions48h);
+  volume48h.textContent = `${info.volume48h.toFixed(1)} kg`;
+
+  if (info.exercises.length > 0) {
+    recentList.innerHTML = info.exercises
+      .slice(0, 4)
+      .map((ex) => `<li>Recent (48h): ${escapeHtml(ex)}</li>`)
+      .join("");
+  } else {
+    recentList.innerHTML = "";
+  }
+
+  document.querySelectorAll(".muscleGroup").forEach((el) => {
+    el.classList.toggle("is-active", el.dataset.muscle === selectedMuscle);
+  });
+  document.querySelectorAll(".musclePill").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.muscle === selectedMuscle);
+  });
+}
+
+function selectHeatmapMuscle(muscleKey) {
+  if (!muscleKey || !latestRecoveryMap[muscleKey]) return;
+  selectedMuscle = muscleKey;
+  renderSelectedMuscleDetails();
+}
+
+function renderMuscleHeatmap() {
+  latestRecoveryMap = computeMuscleRecovery48h();
+
+  document.querySelectorAll(".muscleGroup").forEach((el) => {
+    const info = latestRecoveryMap[el.dataset.muscle];
+    if (!info) return;
+    el.dataset.status = info.status;
+    el.setAttribute("aria-label", `${info.label}: ${info.badge}`);
+  });
+
+  const pillGrid = document.getElementById("musclePillGrid");
+  if (pillGrid) {
+    pillGrid.innerHTML = HEATMAP_MUSCLES.map((muscle) => {
+      const info = latestRecoveryMap[muscle.key];
+      return `<button type="button" class="musclePill${
+        muscle.key === selectedMuscle ? " is-active" : ""
+      }" data-muscle="${escapeHtml(muscle.key)}">
+        <span>${escapeHtml(muscle.key)}</span>
+        <span class="musclePillStatus"><span class="legendDot is-${info.status}" aria-hidden="true"></span>${escapeHtml(info.badge)}</span>
+      </button>`;
+    }).join("");
+  }
+
+  renderSelectedMuscleDetails();
 }
 
 document.addEventListener("DOMContentLoaded", async function () {
@@ -787,6 +980,31 @@ document.addEventListener("DOMContentLoaded", async function () {
       .getElementById("chartExercise")
       .addEventListener("change", renderProgress);
     window.addEventListener("resize", renderProgress);
+
+    document.querySelectorAll(".muscleGroup").forEach((groupEl) => {
+      groupEl.addEventListener("click", function () {
+        selectHeatmapMuscle(this.dataset.muscle);
+      });
+      groupEl.addEventListener("mouseenter", function () {
+        selectHeatmapMuscle(this.dataset.muscle);
+      });
+      groupEl.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectHeatmapMuscle(this.dataset.muscle);
+        }
+      });
+    });
+
+    const musclePillGrid = document.getElementById("musclePillGrid");
+    if (musclePillGrid) {
+      musclePillGrid.addEventListener("click", function (event) {
+        const pill = event.target.closest(".musclePill");
+        if (!pill) return;
+        selectHeatmapMuscle(pill.dataset.muscle);
+      });
+    }
+
     await refreshWorkoutDashboard();
   } catch (error) {
     console.error("Unable to initialize workout tracker:", error);
