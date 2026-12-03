@@ -1455,3 +1455,156 @@ body {
         padding: 4px 9px;
     }
 }
+
+/* --- Home Wellness Insights Chart --- */
+.efChartSection {
+    margin: 0 auto 64px;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+.efChartCard {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E9EEE9;
+    border-radius: 22px;
+    box-shadow: 0 4px 20px rgba(24, 35, 30, 0.04);
+}
+
+.efChartHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.efChartTitle {
+    margin: 4px 0 0;
+    color: #18231E;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.efChartControls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.efChartPills,
+.efChartRange {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #F8FAF7;
+    border: 1px solid #E9EEE9;
+}
+
+.efChartPill,
+.efRangeBtn {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #718078;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.efChartPill.is-active,
+.efRangeBtn.is-active {
+    background: #18231E;
+    color: #D8F29A;
+}
+
+.efChartSummary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.efChartStat {
+    padding: 12px 14px;
+    border-radius: 16px;
+}
+
+.efChartStat.is-mint { background: #DFF2E6; }
+.efChartStat.is-peach { background: #FFDFCB; }
+.efChartStat.is-lavender { background: #E7E1F6; }
+
+.efChartStat span {
+    display: block;
+    color: #4A5B52;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.efChartStat strong {
+    display: block;
+    margin-top: 4px;
+    color: #18231E;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.efChartWrap {
+    position: relative;
+    height: 260px;
+    padding: 12px 10px 6px;
+    border-radius: 18px;
+    background: #F8FAF7;
+    border: 1px solid #E9EEE9;
+}
+
+#efInsightsChart {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.efChartTooltip {
+    position: absolute;
+    pointer-events: none;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: #18231E;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(24, 35, 30, 0.22);
+    transform: translate(-50%, -105%);
+    z-index: 4;
+}
+
+@media (max-width: 600px) {
+    .efChartSection {
+        padding: 0 14px;
+        margin: 0 auto 44px;
+    }
+
+    .efChartCard {
+        padding: 16px 14px;
+        border-radius: 20px;
+    }
+
+    .efChartSummary {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .efChartWrap {
+        height: 220px;
+        padding: 10px 6px 4px;
+    }
+}

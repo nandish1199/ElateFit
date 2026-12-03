@@ -243,6 +243,11 @@ const CALENDAR_ACTIVITY_ORDER = ["workout", "calorie", "cardio", "breathe", "str
 let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let calendarActivitiesByDay = new Map();
 let selectedCalendarDayKey = null;
+let cachedWorkoutEntries = [];
+let cachedFoodEntries = [];
+let chartMetric = "habits";
+let chartDays = 7;
+let latestChartPoints = [];
 
 function addCalendarActivity(day, type) {
   if (!day) return;
@@ -260,6 +265,9 @@ async function loadCalendarActivities() {
     readActivityEntries("elateFitWorkoutDB", "workouts").catch(() => []),
     readActivityEntries("elateFitNutritionDB", "foodEntries").catch(() => []),
   ]);
+
+  cachedWorkoutEntries = workoutEntries;
+  cachedFoodEntries = foodEntries;
 
   workoutEntries.forEach((entry) => {
     if (entry.createdAt) addCalendarActivity(localDayKey(entry.createdAt), "workout");
@@ -341,7 +349,271 @@ async function refreshActivityCalendar() {
   if (!document.getElementById("efCalendarGrid")) return;
   await loadCalendarActivities();
   renderActivityCalendar();
+  renderInsightsChart();
 }
+
+function buildInsightsSeries() {
+  const today = new Date();
+  const points = [];
+  const calByDay = new Map();
+  const proByDay = new Map();
+  const volByDay = new Map();
+  const setsByDay = new Map();
+
+  cachedFoodEntries.forEach((entry) => {
+    const k = entry.createdAt ? localDayKey(entry.createdAt) : "";
+    if (!k) return;
+    calByDay.set(k, (calByDay.get(k) || 0) + (Number(entry.calories) || 0));
+    proByDay.set(k, (proByDay.get(k) || 0) + (Number(entry.protein) || 0));
+  });
+
+  cachedWorkoutEntries.forEach((entry) => {
+    const k = entry.createdAt ? localDayKey(entry.createdAt) : "";
+    if (!k) return;
+    const vol = Number(entry.volume) || (Number(entry.reps) || 0) * (Number(entry.weight) || 0);
+    volByDay.set(k, (volByDay.get(k) || 0) + vol);
+    setsByDay.set(k, (setsByDay.get(k) || 0) + 1);
+  });
+
+  for (let offset = chartDays - 1; offset >= 0; offset -= 1) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
+    const key = localDayKey(d);
+    const label = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(d);
+    const habits = calendarActivitiesByDay.get(key)?.size || 0;
+    const calories = Math.round(calByDay.get(key) || 0);
+    const protein = Math.round(proByDay.get(key) || 0);
+    const volume = Math.round(volByDay.get(key) || 0);
+    const sets = setsByDay.get(key) || 0;
+
+    let value = habits;
+    let secondary = 0;
+    let tooltipText = `${label}: ${habits}/5 habits`;
+
+    if (chartMetric === "nutrition") {
+      value = calories;
+      secondary = protein;
+      tooltipText = `${label}: ${calories} kcal · ${protein}g protein`;
+    } else if (chartMetric === "workout") {
+      value = volume;
+      secondary = sets;
+      tooltipText = `${label}: ${volume} kg · ${sets} set${sets === 1 ? "" : "s"}`;
+    }
+
+    points.push({ key, label, value, secondary, tooltipText, x: 0, y: 0, barTop: 0, barW: 0 });
+  }
+
+  return points;
+}
+
+function updateChartSummary(points) {
+  const s1L = document.getElementById("efChartStat1Label");
+  const s1V = document.getElementById("efChartStat1Value");
+  const s2L = document.getElementById("efChartStat2Label");
+  const s2V = document.getElementById("efChartStat2Value");
+  const s3L = document.getElementById("efChartStat3Label");
+  const s3V = document.getElementById("efChartStat3Value");
+  if (!s1L || !s1V) return;
+
+  const activeDays = points.filter((p) => p.value > 0).length;
+  const best = points.reduce((top, p) => (p.value > top.value ? p : top), points[0] || { value: 0, label: "--" });
+
+  if (chartMetric === "habits") {
+    const avg = (points.reduce((sum, p) => sum + p.value, 0) / Math.max(1, points.length)).toFixed(1);
+    s1L.textContent = "Active days";
+    s1V.textContent = `${activeDays} / ${points.length}`;
+    s2L.textContent = "Daily avg habits";
+    s2V.textContent = `${avg} / 5`;
+    s3L.textContent = "Best day";
+    s3V.textContent = best.value > 0 ? `${best.label} (${best.value}/5)` : "--";
+  } else if (chartMetric === "nutrition") {
+    const logged = points.filter((p) => p.value > 0);
+    const avgCal = logged.length ? Math.round(logged.reduce((s, p) => s + p.value, 0) / logged.length) : 0;
+    s1L.textContent = "Logged days";
+    s1V.textContent = `${logged.length} / ${points.length}`;
+    s2L.textContent = "Avg calories";
+    s2V.textContent = `${avgCal} kcal`;
+    s3L.textContent = "Peak intake";
+    s3V.textContent = best.value > 0 ? `${best.label} (${best.value} kcal)` : "--";
+  } else {
+    const totalVol = points.reduce((s, p) => s + p.value, 0);
+    s1L.textContent = "Training days";
+    s1V.textContent = `${activeDays} / ${points.length}`;
+    s2L.textContent = "Total volume";
+    s2V.textContent = `${totalVol.toLocaleString()} kg`;
+    s3L.textContent = "Heaviest day";
+    s3V.textContent = best.value > 0 ? `${best.label} (${best.value} kg)` : "--";
+  }
+}
+
+function renderInsightsChart() {
+  const canvas = document.getElementById("efInsightsChart");
+  if (!canvas) return;
+
+  const points = buildInsightsSeries();
+  latestChartPoints = points;
+  updateChartSummary(points);
+
+  const ctx = canvas.getContext("2d");
+  const width = canvas.clientWidth || 600;
+  const height = canvas.clientHeight || 240;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const pad = { top: 18, right: 16, bottom: 32, left: 44 };
+  const chartW = Math.max(40, width - pad.left - pad.right);
+  const chartH = Math.max(40, height - pad.top - pad.bottom);
+
+  const rawMax = Math.max(...points.map((p) => p.value), 0);
+  const maxVal = chartMetric === "habits" ? 5 : Math.max(10, Math.ceil(rawMax * 1.15));
+
+  ctx.font = "600 11px Segoe UI, sans-serif";
+  ctx.textBaseline = "middle";
+
+  // Horizontal dashed gridlines
+  const ticks = chartMetric === "habits" ? 5 : 4;
+  for (let i = 0; i <= ticks; i += 1) {
+    const y = pad.top + chartH - (chartH * i) / ticks;
+    ctx.save();
+    ctx.strokeStyle = i === 0 ? "#DCE4DE" : "#E9EEE9";
+    if (i > 0) ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(width - pad.right, y);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = "#718078";
+    const tickLabel = Math.round((maxVal * i) / ticks);
+    ctx.fillText(String(tickLabel), 6, y);
+  }
+
+  const stepX = chartW / Math.max(1, points.length);
+  const barW = Math.min(34, Math.max(10, stepX * 0.54));
+
+  points.forEach((p, idx) => {
+    const cx = pad.left + stepX * idx + stepX / 2;
+    const barH = p.value > 0 ? Math.max(6, (p.value / maxVal) * chartH) : 3;
+    const topY = pad.top + chartH - barH;
+    p.x = cx;
+    p.y = topY;
+    p.barTop = topY;
+    p.barW = barW;
+
+    const grad = ctx.createLinearGradient(0, topY, 0, pad.top + chartH);
+    if (p.value === 0) {
+      grad.addColorStop(0, "#E3EAE5");
+      grad.addColorStop(1, "#E3EAE5");
+    } else if (idx === points.length - 1) {
+      grad.addColorStop(0, "#D8F29A");
+      grad.addColorStop(1, "#1F6B5B");
+    } else {
+      grad.addColorStop(0, "#1F6B5B");
+      grad.addColorStop(1, "#18231E");
+    }
+
+    ctx.fillStyle = grad;
+    const rx = cx - barW / 2;
+    const r = Math.min(8, barW / 2, barH / 2);
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(rx, topY, barW, barH, [r, r, 3, 3]);
+    } else {
+      ctx.rect(rx, topY, barW, barH);
+    }
+    ctx.fill();
+  });
+
+  // Smooth trend line overlay
+  if (points.length > 1) {
+    ctx.save();
+    ctx.strokeStyle = "#18231E";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    points.forEach((p, idx) => {
+      if (idx === 0) {
+        ctx.moveTo(p.x, p.y);
+      } else {
+        const prev = points[idx - 1];
+        const midX = (prev.x + p.x) / 2;
+        ctx.bezierCurveTo(midX, prev.y, midX, p.y, p.x, p.y);
+      }
+    });
+    ctx.stroke();
+    ctx.restore();
+
+    points.forEach((p, idx) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, idx === points.length - 1 ? 4.5 : 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = idx === points.length - 1 ? "#D8F29A" : "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#18231E";
+      ctx.stroke();
+    });
+  }
+
+  // X-axis date labels
+  const labelEvery = points.length > 10 ? (width < 480 ? 3 : 2) : (width < 360 ? 2 : 1);
+  ctx.fillStyle = "#718078";
+  ctx.textAlign = "center";
+  points.forEach((p, idx) => {
+    if (idx % labelEvery !== 0 && idx !== points.length - 1) return;
+    ctx.fillText(p.label, p.x, height - 12);
+  });
+  ctx.textAlign = "left";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".efChartPill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chartMetric = btn.dataset.chartMetric;
+      document.querySelectorAll(".efChartPill").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderInsightsChart();
+    });
+  });
+
+  document.querySelectorAll(".efRangeBtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chartDays = Number(btn.dataset.chartDays) || 7;
+      document.querySelectorAll(".efRangeBtn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderInsightsChart();
+    });
+  });
+
+  const canvas = document.getElementById("efInsightsChart");
+  const tooltip = document.getElementById("efChartTooltip");
+  if (canvas && tooltip) {
+    function showNearestTooltip(clientX) {
+      if (!latestChartPoints.length) return;
+      const rect = canvas.getBoundingClientRect();
+      const relX = clientX - rect.left;
+      let nearest = latestChartPoints[0];
+      let minDist = Infinity;
+      latestChartPoints.forEach((p) => {
+        const d = Math.abs(p.x - relX);
+        if (d < minDist) {
+          minDist = d;
+          nearest = p;
+        }
+      });
+      tooltip.textContent = nearest.tooltipText;
+      tooltip.style.left = `${Math.max(60, Math.min(rect.width - 60, nearest.x))}px`;
+      tooltip.style.top = `${Math.max(28, nearest.y)}px`;
+      tooltip.hidden = false;
+    }
+
+    canvas.addEventListener("pointermove", (e) => showNearestTooltip(e.clientX));
+    canvas.addEventListener("click", (e) => showNearestTooltip(e.clientX));
+    canvas.addEventListener("pointerleave", () => {
+      tooltip.hidden = true;
+    });
+  }
+
+  window.addEventListener("resize", renderInsightsChart);
+});
 
 document.addEventListener("DOMContentLoaded", () => {
   const prevBtn = document.getElementById("efCalendarPrevBtn");

@@ -9,7 +9,7 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="images/static/logo.png" />
   <link rel="stylesheet" href="css/allcommon.css?v=2" />
-  <link rel="stylesheet" href="css/index.css?v=4" />
+  <link rel="stylesheet" href="css/index.css?v=5" />
   <title>Elatefit.com</title>
 
   <meta name="description"
@@ -376,13 +376,55 @@
         </div>
       </div>
     </section>
+
+    <section class="contentSection efChartSection" aria-labelledby="insightsChartHeading">
+      <div class="efChartCard">
+        <div class="efChartHeader">
+          <div>
+            <span class="efCalendarEyebrow" id="insightsChartHeading">WELLNESS INSIGHTS</span>
+            <h2 class="efChartTitle">Activity &amp; Nutrition Trends</h2>
+          </div>
+          <div class="efChartControls">
+            <div class="efChartPills" role="group" aria-label="Chart metric">
+              <button type="button" class="efChartPill is-active" data-chart-metric="habits">Habits</button>
+              <button type="button" class="efChartPill" data-chart-metric="nutrition">Calories</button>
+              <button type="button" class="efChartPill" data-chart-metric="workout">Volume</button>
+            </div>
+            <div class="efChartRange" role="group" aria-label="Chart range">
+              <button type="button" class="efRangeBtn is-active" data-chart-days="7">7D</button>
+              <button type="button" class="efRangeBtn" data-chart-days="14">14D</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="efChartSummary">
+          <div class="efChartStat is-mint">
+            <span id="efChartStat1Label">Active days</span>
+            <strong id="efChartStat1Value">0 / 7</strong>
+          </div>
+          <div class="efChartStat is-peach">
+            <span id="efChartStat2Label">Daily avg habits</span>
+            <strong id="efChartStat2Value">0.0</strong>
+          </div>
+          <div class="efChartStat is-lavender">
+            <span id="efChartStat3Label">Best day</span>
+            <strong id="efChartStat3Value">--</strong>
+          </div>
+        </div>
+
+        <div class="efChartWrap">
+          <canvas id="efInsightsChart" aria-label="Wellness activity and nutrition chart"></canvas>
+          <div class="efChartTooltip" id="efChartTooltip" hidden></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <iframe src="fragfooter.html" id="footer" loading="lazy"></iframe>
   <script src="https://code.jquery.com/jquery-3.6.1.js" integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI="
     crossorigin="anonymous"></script>
   <script src="js/allcommon.js"></script>
-  <script src="js/dailyActivityTracker.js?v=3"></script>
+  <script src="js/dailyActivityTracker.js?v=4"></script>
   <script type="text/javascript">
     $(document).ready(function () {
       $("#kamasutra").on("click", function (e) {
