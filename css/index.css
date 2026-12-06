@@ -1174,7 +1174,35 @@ body {
     }
 
     #index-front-card-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 44px;
+    }
+
+    .indexcard.efWellnessTile {
+        box-sizing: border-box;
+        aspect-ratio: 1 / 1;
+        min-height: 0;
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .efTileIcon {
+        font-size: 1.25rem;
+    }
+
+    .efTileBody .card-title {
+        font-size: 0.94rem;
+        margin-bottom: 4px;
+    }
+
+    .efTileBody .card-text {
+        font-size: 0.74rem;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
 
     .indexcard img {
