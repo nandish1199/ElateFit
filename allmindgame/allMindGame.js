@@ -539,55 +539,128 @@ function spawnNextTask() {
       : `Steer into the written word "${targetObj.name}" gate!`;
     setBanner("is-focus", "CONCENTRATION FILTER", instr);
   } else {
-    // Memory Encode -> Then Recall Portals
-    const symbols = [
-      { sym: "⚡", name: "BOLT", hex: "#f59e0b" },
-      { sym: "🌿", name: "LEAF", hex: "#22c55e" },
-      { sym: "🌙", name: "MOON", hex: "#a78bfa" },
-      { sym: "💧", name: "DROP", hex: "#38bdf8" },
-    ];
-    const shuffled = [...symbols].sort(() => Math.random() - 0.5);
-    const span = state.streak >= 4 ? 3 : 2;
-    const seq = shuffled.slice(0, span);
-    const seqLabel = seq.map((s) => `${s.sym} ${s.name}`).join("  •  ");
-    const shortSeq = seq.map((s) => s.name).join(" • ");
+    // Memory Encode -> Sequential Numbers on the Road
+    const span = state.streak >= 3 ? 4 : 3;
+    const seq = [];
+    while (seq.length < span) {
+      const n = Math.floor(Math.random() * 28) + 2;
+      if (!seq.includes(n)) seq.push(n);
+    }
 
     state.activeTask = {
       mode: "memory_encode",
       seq,
-      shortSeq,
-      encodeLeft: 2.8,
+      stepIndex: 0,
+      allCorrect: true,
+      encodeLeft: 3.1,
       resolved: false,
     };
-    setBanner("is-memory", `MEMORIZE ${span} SYMBOLS`, seqLabel);
+    setBanner("is-memory", `MEMORIZE ${span} NUMBERS`, seq.join("  →  "));
   }
 }
 
-function spawnMemoryRecallPortals(seq, shortSeq) {
+function makeRoadNumberTexture(numStr) {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "#1e1b4b";
+  ctx.fillRect(0, 0, 256, 256);
+
+  ctx.strokeStyle = "#a78bfa";
+  ctx.lineWidth = 14;
+  ctx.strokeRect(10, 10, 236, 236);
+
+  ctx.fillStyle = "#f5f3ff";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "900 108px Segoe UI, sans-serif";
+  ctx.fillText(numStr, 128, 134);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function buildRoadNumberMarker(laneX, numVal) {
+  const group = new THREE.Group();
+  group.position.set(laneX, 0, 0);
+
+  const texMat = new THREE.MeshBasicMaterial({
+    map: makeRoadNumberTexture(String(numVal)),
+  });
+
+  // Glowing tile painted directly inside the road lane
+  const roadTile = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 2.8), texMat);
+  roadTile.rotation.x = -Math.PI / 2;
+  roadTile.position.set(0, 0.06, 0);
+
+  // Upright angled marker standing on the road tile for instant readability from afar
+  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 1.5), texMat);
+  plaque.position.set(0, 0.95, 0);
+  plaque.rotation.x = -0.2;
+
+  const rimMat = new THREE.MeshStandardMaterial({
+    color: 0xa78bfa,
+    emissive: 0x7c3aed,
+    emissiveIntensity: 0.45,
+  });
+  const baseGlow = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.08, 0.2), rimMat);
+  baseGlow.position.set(0, 0.05, 1.4);
+
+  group.add(roadTile, plaque, baseGlow);
+  return group;
+}
+
+function ordinalLabel(n) {
+  if (n === 1) return "1st";
+  if (n === 2) return "2nd";
+  if (n === 3) return "3rd";
+  return `${n}th`;
+}
+
+function spawnMemoryNumberOnRoad(seq, stepIndex, allCorrect) {
   clearActiveTaskMeshes();
-  const poolNames = ["BOLT", "LEAF", "MOON", "DROP"];
-  const decoyA = [...seq.map((s) => s.name)].reverse().join(" • ");
-  const altPick = poolNames.filter((n) => n !== seq[0].name).slice(0, seq.length).join(" • ");
-  const options = [
-    { label: shortSeq, isCorrect: true },
-    { label: decoyA === shortSeq ? `${seq[0].name} • SUN` : decoyA, isCorrect: false },
-    { label: altPick === shortSeq ? `STAR • ${seq[0].name}` : altPick, isCorrect: false },
+  const targetNum = seq[stepIndex];
+
+  // Pick two different decoy numbers not in seq
+  const decoys = [];
+  while (decoys.length < 2) {
+    const candidate = Math.floor(Math.random() * 29) + 1;
+    if (!seq.includes(candidate) && !decoys.includes(candidate)) {
+      decoys.push(candidate);
+    }
+  }
+
+  const laneNumbers = [
+    { val: targetNum, isCorrect: true },
+    { val: decoys[0], isCorrect: false },
+    { val: decoys[1], isCorrect: false },
   ].sort(() => Math.random() - 0.5);
 
   let targetLane = 0;
-  options.forEach((opt, i) => {
-    const portal = buildPortalArch(LANES[i], opt.label, "#a78bfa", "MEMORY");
-    taskGroup.add(portal);
-    if (opt.isCorrect) targetLane = i;
+  laneNumbers.forEach((item, i) => {
+    const marker = buildRoadNumberMarker(LANES[i], item.val);
+    taskGroup.add(marker);
+    if (item.isCorrect) targetLane = i;
   });
 
-  taskGroup.position.set(0, 0, -76);
+  taskGroup.position.set(0, 0, -56);
   state.activeTask = {
-    mode: "memory_recall",
+    mode: "memory_road",
+    seq,
+    stepIndex,
+    allCorrect,
+    targetNum,
     targetLane,
     resolved: false,
   };
-  setBanner("is-memory", "MEMORY RECALL", "Steer into the exact sequence you memorized!");
+  setBanner(
+    "is-memory",
+    `MEMORY ROAD • NUMBER ${stepIndex + 1} OF ${seq.length}`,
+    `Steer into the ${ordinalLabel(stepIndex + 1)} number you memorized!`,
+  );
 }
 
 // ==========================================
@@ -810,7 +883,7 @@ function tick(now) {
     } else if (state.activeTask.mode === "memory_encode") {
       state.activeTask.encodeLeft -= dt;
       if (state.activeTask.encodeLeft <= 0) {
-        spawnMemoryRecallPortals(state.activeTask.seq, state.activeTask.shortSeq);
+        spawnMemoryNumberOnRoad(state.activeTask.seq, 0, true);
       }
     } else {
       taskGroup.position.z += state.speed * dt;
@@ -863,29 +936,40 @@ function tick(now) {
             state.streak = 0;
             showToast("Missed focus gate — watch the rule!", true);
           }
-        } else if (task.mode === "memory_recall") {
+        } else if (task.mode === "memory_road") {
           state.memoryAttempts += 1;
           if (state.targetLane === task.targetLane) {
             state.memoryHits += 1;
+            state.score += 25;
+            spawnParticleBurst(boyRig.root.position.x, 1.4, 0, 0xa78bfa);
+            showToast(`Matched #${task.stepIndex + 1} (${task.targetNum})! (+25 pts)`);
+          } else {
+            task.allCorrect = false;
+            state.streak = 0;
+            showToast(`Missed #${task.stepIndex + 1} — needed ${task.targetNum}`, true);
+          }
+
+          if (task.stepIndex + 1 >= task.seq.length && task.allCorrect) {
             state.tasksCleared += 1;
             state.streak += 1;
             state.bestStreak = Math.max(state.bestStreak, state.streak);
-            state.score += 50;
-            showToast("Memory Match! (+50 pts)");
-            spawnParticleBurst(boyRig.root.position.x, 1.6, 0, 0xa78bfa);
-          } else {
-            state.streak = 0;
-            showToast("Wrong memory portal — next sequence soon!", true);
+            state.score += 30;
+            showToast(`Sequence Complete! (+30 bonus)`);
           }
         }
         updateStatsUi();
       }
 
-      if (taskGroup.position.z > 8) {
-        clearActiveTaskMeshes();
-        state.activeTask = null;
-        state.nextTaskCooldown = 2.0;
-        setBanner("", "KEEP RUNNING", "Next cognitive challenge approaching...");
+      if (taskGroup.position.z > 6) {
+        const prevTask = state.activeTask;
+        if (prevTask && prevTask.mode === "memory_road" && prevTask.stepIndex + 1 < prevTask.seq.length) {
+          spawnMemoryNumberOnRoad(prevTask.seq, prevTask.stepIndex + 1, prevTask.allCorrect);
+        } else {
+          clearActiveTaskMeshes();
+          state.activeTask = null;
+          state.nextTaskCooldown = 2.0;
+          setBanner("", "KEEP RUNNING", "Next cognitive challenge approaching...");
+        }
       }
     }
 
