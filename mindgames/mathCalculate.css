@@ -1,0 +1,742 @@
+:root {
+    --mt-ink: #18231E;
+    --mt-muted: #5C6B63;
+    --mt-bg: #F7FAF3;
+    --mt-surface: #FFFFFF;
+    --mt-line: #DFE9D2;
+    --mt-lime: #65A30D;
+    --mt-forest: #3F6212;
+    --mt-shadow: 0 8px 24px rgba(63, 98, 18, 0.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--mt-bg);
+    color: var(--mt-ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.mtPage {
+    max-width: 1200px;
+    margin: 74px auto 0;
+    padding: 22px 20px 64px;
+}
+
+.mtBackLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--mt-line);
+    background: #FFFFFF;
+    color: var(--mt-ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.mtBackLink:hover {
+    background: #ECFCCB;
+    transform: translateX(-2px);
+    color: var(--mt-ink);
+}
+
+.mtHero {
+    background: var(--mt-ink);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: clamp(22px, 4vw, 38px);
+    margin-bottom: 20px;
+    box-shadow: 0 14px 32px rgba(24, 35, 30, 0.14);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.mtHero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(216, 242, 154, 0.25), transparent 70%);
+    pointer-events: none;
+}
+
+.mtHeroCopy {
+    max-width: 620px;
+}
+
+.mtEyebrow {
+    margin: 0 0 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #D8F29A;
+}
+
+.mtHero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.mtHero p {
+    margin: 0;
+    color: #CBD5CF;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.mtPlayCurrentBtn {
+    border: none;
+    border-radius: 999px;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #84CC16, #4D7C0F);
+    color: #FFFFFF;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 22px rgba(101, 163, 13, 0.35);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    position: relative;
+    z-index: 1;
+}
+
+.mtPlayCurrentBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(101, 163, 13, 0.45);
+}
+
+/* Summary Stats */
+.mtStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.mtStatCard {
+    background: var(--mt-surface);
+    border: 1px solid var(--mt-line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--mt-shadow);
+}
+
+.mtStatLabel {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mt-muted);
+    margin-bottom: 4px;
+}
+
+.mtStatValue {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--mt-ink);
+}
+
+.mtMapToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mtMapToolbar h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.mtMapToolbar p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--mt-muted);
+}
+
+.mtToolbarActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mtActionBtn {
+    border: 1px solid var(--mt-line);
+    background: #FFFFFF;
+    color: var(--mt-ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mtActionBtn:hover {
+    background: #ECFCCB;
+}
+
+/* Chapter Filter Pills */
+.mtChapterNav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.mtChapterPill {
+    border: 1px solid var(--mt-line);
+    background: #FFFFFF;
+    color: var(--mt-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+
+.mtChapterPill:hover,
+.mtChapterPill.active {
+    background: var(--mt-ink);
+    border-color: var(--mt-ink);
+    color: #D8F29A;
+}
+
+/* Chapters & 100-Stage Serpentine Path (5x2 on desktop, 2-col on smaller viewports) */
+.mtZonesList {
+    display: grid;
+    gap: 22px;
+}
+
+.mtZoneCard {
+    background: var(--mt-surface);
+    border: 1px solid var(--mt-line);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: var(--mt-shadow);
+}
+
+.mtZoneCard.is-hidden {
+    display: none;
+}
+
+.mtZoneHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--mt-line);
+}
+
+.mtZoneBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: #D8F29A;
+    color: #365314;
+}
+
+.mtZoneTitle {
+    margin: 6px 0 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--mt-ink);
+}
+
+.mtZoneMeta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--mt-muted);
+}
+
+.mtStagePath {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px 22px;
+    position: relative;
+}
+
+@media (min-width: 1020px) {
+    /* Serpentine 5x2 S-curve path per 10-stage chapter */
+    .mtStageNode:nth-child(1) { order: 1; }
+    .mtStageNode:nth-child(2) { order: 2; }
+    .mtStageNode:nth-child(3) { order: 3; }
+    .mtStageNode:nth-child(4) { order: 4; }
+    .mtStageNode:nth-child(5) { order: 5; }
+    .mtStageNode:nth-child(6) { order: 10; }
+    .mtStageNode:nth-child(7) { order: 9; }
+    .mtStageNode:nth-child(8) { order: 8; }
+    .mtStageNode:nth-child(9) { order: 7; }
+    .mtStageNode:nth-child(10) { order: 6; }
+
+    .mtStageNode:nth-child(1)::after,
+    .mtStageNode:nth-child(2)::after,
+    .mtStageNode:nth-child(3)::after,
+    .mtStageNode:nth-child(4)::after {
+        content: "→";
+        position: absolute;
+        right: -19px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94A3B8;
+        font-weight: 900;
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+    .mtStageNode:nth-child(5)::after {
+        content: "↓";
+        position: absolute;
+        left: 50%;
+        bottom: -22px;
+        transform: translateX(-50%);
+        color: #94A3B8;
+        font-weight: 900;
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+    .mtStageNode:nth-child(6)::after,
+    .mtStageNode:nth-child(7)::after,
+    .mtStageNode:nth-child(8)::after,
+    .mtStageNode:nth-child(9)::after {
+        content: "←";
+        position: absolute;
+        left: -19px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94A3B8;
+        font-weight: 900;
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+    .mtStageNode.is-completed::after {
+        color: #65A30D;
+    }
+}
+
+.mtStageNode {
+    position: relative;
+    border: 2px solid var(--mt-line);
+    border-radius: 18px;
+    padding: 13px;
+    background: #FCFDF9;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 140px;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.mtStageNode:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(63, 98, 18, 0.09);
+}
+
+.mtStageNode.is-locked {
+    background: #F4F7EF;
+    border-style: dashed;
+    border-color: #D2DEC1;
+    color: var(--mt-muted);
+    cursor: not-allowed;
+    opacity: 0.78;
+}
+
+.mtStageNode.is-current {
+    border-color: #65A30D;
+    background: #F7FEE7;
+    box-shadow: 0 0 0 4px rgba(101, 163, 13, 0.17);
+}
+
+.mtStageNode.is-completed {
+    border-color: #16A34A;
+    background: #F0FDF4;
+}
+
+.mtNodeTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.mtStageNum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    background: #E8F0DC;
+    color: var(--mt-ink);
+}
+
+.mtStageNode.is-current .mtStageNum {
+    background: #65A30D;
+    color: #FFFFFF;
+}
+
+.mtStageNode.is-completed .mtStageNum {
+    background: #16A34A;
+    color: #FFFFFF;
+}
+
+.mtGameTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(24, 35, 30, 0.06);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--mt-ink);
+    white-space: nowrap;
+}
+
+.mtStageTitle {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--mt-ink);
+}
+
+.mtStageTarget {
+    margin: 3px 0 0;
+    font-size: 0.72rem;
+    color: var(--mt-muted);
+}
+
+.mtNodeBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.mtStars {
+    color: #F59E0B;
+    letter-spacing: 1px;
+}
+
+.mtStars .is-empty {
+    color: #D1D9D3;
+}
+
+.mtStageBest {
+    color: var(--mt-forest);
+}
+
+.mtStageNode.is-current .mtStageBest {
+    color: #4D7C0F;
+}
+
+/* Interactive Math Arena Modal */
+.mtModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(24, 35, 30, 0.66);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.mtModalBackdrop.is-open {
+    display: flex;
+}
+
+.mtModal {
+    width: 100%;
+    max-width: 540px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 28px 60px rgba(24, 35, 30, 0.34);
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.mtModalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.mtModalStagePill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #D8F29A;
+    color: #365314;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.mtModalHeader h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.mtCloseBtn {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    border: 1px solid var(--mt-line);
+    background: #F7FAF3;
+    color: var(--mt-ink);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.mtArenaMeta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #F5FAEE;
+    border: 1px solid var(--mt-line);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.mtTimerBarTrack {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #E8F0DC;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.mtTimerBarFill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #84CC16, #16A34A);
+    transition: width 150ms linear;
+}
+
+.mtTimerBarFill.is-low {
+    background: linear-gradient(90deg, #F59E0B, #DC2626);
+}
+
+.mtArenaPrompt {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--mt-ink);
+    min-height: 22px;
+}
+
+.mtPromptCard {
+    background: #F7FAF3;
+    border: 1px solid var(--mt-line);
+    border-radius: 18px;
+    padding: 22px 14px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.mtExprBig {
+    font-size: clamp(1.45rem, 4vw, 2rem);
+    font-weight: 900;
+    color: var(--mt-ink);
+    margin: 0;
+}
+
+.mtCompareBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mtCompareSide {
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 2px solid var(--mt-line);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.mtChainRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.mtChainStep {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--mt-line);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.mtChainStep.is-start {
+    background: #D8F29A;
+    border-color: #84CC16;
+}
+
+.mtOptionRow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.mtOptionRow.is-triple {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.mtOptionBtn {
+    min-height: 52px;
+    border: 2px solid var(--mt-line);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--mt-ink);
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.mtOptionBtn:hover {
+    border-color: #65A30D;
+    background: #F7FEE7;
+}
+
+/* Stage Summary */
+.mtSummaryCard {
+    text-align: center;
+    padding: 18px;
+    border-radius: 18px;
+    background: #F7FAF3;
+    border: 1px solid var(--mt-line);
+}
+
+.mtSummaryStars {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.mtSummaryScore {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--mt-ink);
+    margin: 0 0 6px;
+}
+
+.mtSummaryActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.mtBtnPrimary {
+    border: none;
+    border-radius: 999px;
+    padding: 11px 20px;
+    background: var(--mt-ink);
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.mtBtnSecondary {
+    border: 1px solid var(--mt-line);
+    border-radius: 999px;
+    padding: 11px 20px;
+    background: #FFFFFF;
+    color: var(--mt-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 1019px) {
+    .mtStatsGrid,
+    .mtStagePath {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    .mtPage {
+        padding: 16px 12px 48px;
+    }
+
+    .mtZoneCard {
+        padding: 14px;
+    }
+
+    .mtStagePath {
+        gap: 10px;
+    }
+
+    .mtStageNode {
+        padding: 12px;
+        min-height: 132px;
+    }
+
+    .mtStageTitle {
+        font-size: 0.85rem;
+    }
+}

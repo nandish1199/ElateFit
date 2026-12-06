@@ -9,7 +9,7 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="icon" href="../images/static/logo.png" />
   <link rel="stylesheet" href="../css/allcommon.css?v=2" />
-  <link rel="stylesheet" href="mindGames.css?v=1" />
+  <link rel="stylesheet" href="mindGames.css?v=4" />
   <title>Mind Games, Elatefit</title>
   <meta name="description"
     content="Train reaction time, concentration, memory, and mental math with interactive cognitive drills on ElateFit.">
@@ -61,7 +61,7 @@
           <div class="mgProgressMeta" id="meta-reaction">Click to open 30-stage Reaction Map</div>
         </a>
 
-        <div class="mgProgressCard mgProgressCard--concentration">
+        <a href="concentrationCalculate.html" class="mgProgressCard mgProgressCard--concentration">
           <div class="mgProgressTop">
             <span class="mgProgressTitle">
               <span class="mgProgressIcon"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i></span>
@@ -73,10 +73,10 @@
             aria-valuemax="100">
             <div class="mgBarFill" id="bar-concentration"></div>
           </div>
-          <div class="mgProgressMeta" id="meta-concentration">No runs yet — start a focus drill</div>
-        </div>
+          <div class="mgProgressMeta" id="meta-concentration">Click to open 40-stage Concentration Map</div>
+        </a>
 
-        <div class="mgProgressCard mgProgressCard--memory">
+        <a href="memoryCalculate.html" class="mgProgressCard mgProgressCard--memory">
           <div class="mgProgressTop">
             <span class="mgProgressTitle">
               <span class="mgProgressIcon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
@@ -88,10 +88,10 @@
             aria-valuemax="100">
             <div class="mgBarFill" id="bar-memory"></div>
           </div>
-          <div class="mgProgressMeta" id="meta-memory">No runs yet — train pattern recall</div>
-        </div>
+          <div class="mgProgressMeta" id="meta-memory">Click to open 50-stage Memory Map</div>
+        </a>
 
-        <div class="mgProgressCard mgProgressCard--math">
+        <a href="mathCalculate.html" class="mgProgressCard mgProgressCard--math">
           <div class="mgProgressTop">
             <span class="mgProgressTitle">
               <span class="mgProgressIcon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
@@ -103,8 +103,8 @@
             aria-valuemax="100">
             <div class="mgBarFill" id="bar-math"></div>
           </div>
-          <div class="mgProgressMeta" id="meta-math">No runs yet — start a math sprint</div>
-        </div>
+          <div class="mgProgressMeta" id="meta-math">Click to open 100-stage Math Map</div>
+        </a>
       </div>
     </section>
 
@@ -133,66 +133,52 @@
           <div>
             <div class="mgCardTop">
               <span class="mgCardIcon"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i></span>
-              <span class="mgCardBadge">Focus</span>
+              <span class="mgCardBadge">40-Stage Map</span>
             </div>
             <h3>Improve Concentration</h3>
-            <p>Filter out distractions with quick color-word Stroop challenges that train selective attention.</p>
+            <p>Climb a 40-stage progressive focus map with scanning, Stroop filter, Schulte grid, and pattern-check games.</p>
           </div>
-          <button type="button" class="mgStartBtn" data-game="concentration">
-            Start Focus Drill <i class="fa-solid fa-play" aria-hidden="true"></i>
-          </button>
+          <a href="concentrationCalculate.html" class="mgStartBtn" id="openConcentrationMapLink">
+            Open Concentration Map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </article>
 
         <article class="mgGameCard mgGameCard--memory">
           <div>
             <div class="mgCardTop">
               <span class="mgCardIcon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
-              <span class="mgCardBadge">Recall</span>
+              <span class="mgCardBadge">50-Stage Map</span>
             </div>
             <h3>Improve Memory</h3>
-            <p>Watch glowing tile sequences and repeat them accurately as patterns grow longer each round.</p>
+            <p>Journey through a 50-stage progressive memory map featuring sequence, matrix, card pairs, digit span, and word recall games.</p>
           </div>
-          <button type="button" class="mgStartBtn" data-game="memory">
-            Start Memory Grid <i class="fa-solid fa-play" aria-hidden="true"></i>
-          </button>
+          <a href="memoryCalculate.html" class="mgStartBtn" id="openMemoryMapLink">
+            Open Memory Map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </article>
 
         <article class="mgGameCard mgGameCard--math">
           <div>
             <div class="mgCardTop">
               <span class="mgCardIcon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
-              <span class="mgCardBadge">Arithmetic</span>
+              <span class="mgCardBadge">100-Stage Map</span>
             </div>
             <h3>Improve Math</h3>
-            <p>Solve rapid addition, subtraction, and multiplication sprints to boost mental calculation speed.</p>
+            <p>Climb a 100-stage progressive math quest featuring rapid arithmetic, missing numbers, operators, comparisons, sequences, and mental chains.</p>
           </div>
-          <button type="button" class="mgStartBtn" data-game="math">
-            Start Math Sprint <i class="fa-solid fa-play" aria-hidden="true"></i>
-          </button>
+          <a href="mathCalculate.html" class="mgStartBtn" id="openMathMapLink">
+            Open Math Map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </article>
       </div>
     </section>
   </main>
 
-  <div class="mgModalBackdrop" id="mgModalBackdrop" aria-hidden="true">
-    <div class="mgModal" role="dialog" aria-modal="true" aria-labelledby="mgModalTitle">
-      <div class="mgModalHeader">
-        <h3 id="mgModalTitle">Mind Game</h3>
-        <button type="button" class="mgCloseBtn" id="mgCloseBtn" aria-label="Close drill">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-      </div>
-      <p class="mgArenaStatus" id="mgArenaStatus"></p>
-      <div id="mgArenaBody"></div>
-      <div class="mgArenaFooter" id="mgArenaFooter"></div>
-    </div>
-  </div>
-
   <iframe id="footer" src="../fragfooter.html" loading="lazy"></iframe>
   <script src="https://code.jquery.com/jquery-3.6.1.js"
     integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
   <script src="../js/allcommon.js"></script>
-  <script src="mindGames.js?v=2"></script>
+  <script src="mindGames.js?v=5"></script>
 </body>
 
 </html>

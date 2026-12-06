@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+    integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="../images/static/logo.png" />
+  <link rel="stylesheet" href="../css/allcommon.css?v=2" />
+  <link rel="stylesheet" href="memoryCalculate.css?v=1" />
+  <title>Memory Map, Elatefit</title>
+  <meta name="description"
+    content="50-stage progressive memory training map featuring Pattern Flash, Memory Matrix, Card Pairs, Digit Span, Word Recall, and Mind Vault bosses on ElateFit.">
+  <meta name="keywords"
+    content="memory games, working memory, pattern recall, digit span, card match, elatefit">
+  <meta name="author" content="elatefit">
+</head>
+
+<body>
+  <div id="navBarContainer">
+    <button type="button" class="btn-warning" id="toggleBtn" aria-label="Open menu">
+      <i class="fa-sharp fa-solid fa-bars"></i>
+    </button>
+    <iframe id="searchbar" src="../fragsearchbar.html" loading="lazy"></iframe>
+  </div>
+  <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
+
+  <main class="mcPage">
+    <a href="mindGames.html" class="mcBackLink">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Mind Games
+    </a>
+
+    <section class="mcHero">
+      <div class="mcHeroCopy">
+        <p class="mcEyebrow">50-Stage Memory Quest</p>
+        <h1>Memory Map</h1>
+        <p>Start at Stage 1 and advance through 50 progressively deeper recall challenges across five zones and six memory training games.</p>
+      </div>
+      <button type="button" class="mcPlayCurrentBtn" id="mcPlayCurrentBtn">
+        <i class="fa-solid fa-play" aria-hidden="true"></i>
+        <span id="mcPlayCurrentLabel">Play Stage 1</span>
+      </button>
+    </section>
+
+    <section class="mcStatsGrid" aria-label="Memory map stats">
+      <div class="mcStatCard">
+        <span class="mcStatLabel">Stages Cleared</span>
+        <span class="mcStatValue" id="mcStatCleared">0 / 50</span>
+      </div>
+      <div class="mcStatCard">
+        <span class="mcStatLabel">Total Stars</span>
+        <span class="mcStatValue" id="mcStatStars">0 / 150</span>
+      </div>
+      <div class="mcStatCard">
+        <span class="mcStatLabel">Best Accuracy</span>
+        <span class="mcStatValue" id="mcStatBest">—</span>
+      </div>
+      <div class="mcStatCard">
+        <span class="mcStatLabel">Current Stage</span>
+        <span class="mcStatValue" id="mcStatCurrent">Stage 1</span>
+      </div>
+    </section>
+
+    <div class="mcMapToolbar">
+      <div>
+        <h2>Progression Map (Stages 1–50)</h2>
+        <p>Reach each stage's recall accuracy target to unlock the next increment stage.</p>
+      </div>
+      <button type="button" class="mcResetMapBtn" id="mcResetMapBtn">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Map Progress
+      </button>
+    </div>
+
+    <div class="mcZonesList" id="mcZonesList"></div>
+  </main>
+
+  <div class="mcModalBackdrop" id="mcModalBackdrop" aria-hidden="true">
+    <div class="mcModal" role="dialog" aria-modal="true" aria-labelledby="mcModalTitle">
+      <div class="mcModalHeader">
+        <div>
+          <span class="mcModalStagePill" id="mcModalStagePill">Stage 1</span>
+          <h3 id="mcModalTitle">Pattern Flash</h3>
+        </div>
+        <button type="button" class="mcCloseBtn" id="mcCloseBtn" aria-label="Close stage">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="mcArenaMeta">
+        <span id="mcArenaRound">Round 1 / 2</span>
+        <span id="mcArenaGoal">Goal: ≥ 60%</span>
+        <span id="mcArenaAcc">Accuracy: 100%</span>
+      </div>
+
+      <p class="mcArenaPrompt" id="mcArenaPrompt"></p>
+      <div id="mcArenaBody"></div>
+    </div>
+  </div>
+
+  <iframe id="footer" src="../fragfooter.html" loading="lazy"></iframe>
+  <script src="https://code.jquery.com/jquery-3.6.1.js"
+    integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
+  <script src="../js/allcommon.js"></script>
+  <script src="memoryCalculate.js?v=1"></script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+    integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="../images/static/logo.png" />
+  <link rel="stylesheet" href="../css/allcommon.css?v=2" />
+  <link rel="stylesheet" href="concentrationCalculate.css?v=1" />
+  <title>Concentration Map, Elatefit</title>
+  <meta name="description"
+    content="40-stage progressive concentration training map featuring Odd One Out, Schulte Grids, Dual Stroop, Symbol Counting, Twin Check, and Zen Gauntlets on ElateFit.">
+  <meta name="keywords"
+    content="concentration games, focus training, schulte grid, stroop test, attention exercises, elatefit">
+  <meta name="author" content="elatefit">
+</head>
+
+<body>
+  <div id="navBarContainer">
+    <button type="button" class="btn-warning" id="toggleBtn" aria-label="Open menu">
+      <i class="fa-sharp fa-solid fa-bars"></i>
+    </button>
+    <iframe id="searchbar" src="../fragsearchbar.html" loading="lazy"></iframe>
+  </div>
+  <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
+
+  <main class="ccPage">
+    <a href="mindGames.html" class="ccBackLink">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Mind Games
+    </a>
+
+    <section class="ccHero">
+      <div class="ccHeroCopy">
+        <p class="ccEyebrow">40-Stage Focus Quest</p>
+        <h1>Concentration Map</h1>
+        <p>Start at Stage 1 and advance through 40 progressively sharper focus challenges across five zones and six concentration games.</p>
+      </div>
+      <button type="button" class="ccPlayCurrentBtn" id="ccPlayCurrentBtn">
+        <i class="fa-solid fa-play" aria-hidden="true"></i>
+        <span id="ccPlayCurrentLabel">Play Stage 1</span>
+      </button>
+    </section>
+
+    <section class="ccStatsGrid" aria-label="Concentration map stats">
+      <div class="ccStatCard">
+        <span class="ccStatLabel">Stages Cleared</span>
+        <span class="ccStatValue" id="ccStatCleared">0 / 40</span>
+      </div>
+      <div class="ccStatCard">
+        <span class="ccStatLabel">Total Stars</span>
+        <span class="ccStatValue" id="ccStatStars">0 / 120</span>
+      </div>
+      <div class="ccStatCard">
+        <span class="ccStatLabel">Best Accuracy</span>
+        <span class="ccStatValue" id="ccStatBest">—</span>
+      </div>
+      <div class="ccStatCard">
+        <span class="ccStatLabel">Current Stage</span>
+        <span class="ccStatValue" id="ccStatCurrent">Stage 1</span>
+      </div>
+    </section>
+
+    <div class="ccMapToolbar">
+      <div>
+        <h2>Progression Map (Stages 1–40)</h2>
+        <p>Meet each stage's accuracy goal within the timer to unlock the next increment stage.</p>
+      </div>
+      <button type="button" class="ccResetMapBtn" id="ccResetMapBtn">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Map Progress
+      </button>
+    </div>
+
+    <div class="ccZonesList" id="ccZonesList"></div>
+  </main>
+
+  <div class="ccModalBackdrop" id="ccModalBackdrop" aria-hidden="true">
+    <div class="ccModal" role="dialog" aria-modal="true" aria-labelledby="ccModalTitle">
+      <div class="ccModalHeader">
+        <div>
+          <span class="ccModalStagePill" id="ccModalStagePill">Stage 1</span>
+          <h3 id="ccModalTitle">Odd One Out</h3>
+        </div>
+        <button type="button" class="ccCloseBtn" id="ccCloseBtn" aria-label="Close stage">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="ccArenaMeta">
+        <span id="ccArenaRound">Round 1 / 3</span>
+        <span id="ccArenaGoal">Goal: ≥ 60%</span>
+        <span id="ccArenaTimer">Time: 52s</span>
+      </div>
+
+      <div class="ccTimerBarTrack" aria-hidden="true">
+        <div class="ccTimerBarFill" id="ccTimerBarFill"></div>
+      </div>
+
+      <p class="ccArenaPrompt" id="ccArenaPrompt"></p>
+      <div id="ccArenaBody"></div>
+    </div>
+  </div>
+
+  <iframe id="footer" src="../fragfooter.html" loading="lazy"></iframe>
+  <script src="https://code.jquery.com/jquery-3.6.1.js"
+    integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
+  <script src="../js/allcommon.js"></script>
+  <script src="concentrationCalculate.js?v=1"></script>
+</body>
+
+</html>
