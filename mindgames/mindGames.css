@@ -1,0 +1,513 @@
+:root {
+    --mg-ink: #18231E;
+    --mg-muted: #5C6B63;
+    --mg-bg: #F8FAF7;
+    --mg-surface: #FFFFFF;
+    --mg-line: #E3EAE4;
+    --mg-green: #1F6B5B;
+    --mg-shadow: 0 8px 24px rgba(24, 35, 30, 0.06);
+
+    /* Category accents */
+    --mg-reaction-bg: #FFDFCB;
+    --mg-reaction-accent: #EA580C;
+    --mg-focus-bg: #DFF2E6;
+    --mg-focus-accent: #0D9488;
+    --mg-memory-bg: #E7E1F6;
+    --mg-memory-accent: #7C3AED;
+    --mg-math-bg: #D8F29A;
+    --mg-math-accent: #4D7C0F;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--mg-bg);
+    color: var(--mg-ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.mgPage {
+    max-width: 1120px;
+    margin: 74px auto 0;
+    padding: 24px 20px 64px;
+}
+
+/* Header matching ElateFit --contact-ink */
+.mgHero {
+    background: var(--mg-ink);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 44px);
+    margin-bottom: 24px;
+    box-shadow: 0 14px 32px rgba(24, 35, 30, 0.14);
+    position: relative;
+    overflow: hidden;
+}
+
+.mgHero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(216, 242, 154, 0.18), transparent 70%);
+    pointer-events: none;
+}
+
+.mgEyebrow {
+    margin: 0 0 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #D8F29A;
+}
+
+.mgHero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.75rem, 4vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.mgHero p {
+    margin: 0;
+    max-width: 640px;
+    color: #CBD5CF;
+    font-size: 0.96rem;
+    line-height: 1.55;
+}
+
+/* Progress Section at Top */
+.mgProgressPanel {
+    background: var(--mg-surface);
+    border: 1px solid var(--mg-line);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 26px;
+    box-shadow: var(--mg-shadow);
+}
+
+.mgSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mgSectionHeader h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--mg-ink);
+}
+
+.mgSectionHeader p {
+    margin: 4px 0 0;
+    font-size: 0.84rem;
+    color: var(--mg-muted);
+}
+
+.mgResetBtn {
+    border: 1px solid var(--mg-line);
+    background: #F4F7F4;
+    color: var(--mg-muted);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+    white-space: nowrap;
+}
+
+.mgResetBtn:hover {
+    background: #E7EFE9;
+    color: var(--mg-ink);
+}
+
+.mgProgressGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.mgProgressCard {
+    display: block;
+    border: 1px solid var(--mg-line);
+    border-radius: 16px;
+    padding: 15px 16px;
+    background: #FCFDFC;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+a.mgProgressCard:hover {
+    transform: translateY(-2px);
+    border-color: #FDBA74;
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.1);
+}
+
+.mgProgressTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mgProgressTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--mg-ink);
+}
+
+.mgProgressIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.mgProgressCard--reaction .mgProgressIcon {
+    background: var(--mg-reaction-bg);
+    color: var(--mg-reaction-accent);
+}
+
+.mgProgressCard--concentration .mgProgressIcon {
+    background: var(--mg-focus-bg);
+    color: var(--mg-focus-accent);
+}
+
+.mgProgressCard--memory .mgProgressIcon {
+    background: var(--mg-memory-bg);
+    color: var(--mg-memory-accent);
+}
+
+.mgProgressCard--math .mgProgressIcon {
+    background: var(--mg-math-bg);
+    color: var(--mg-math-accent);
+}
+
+.mgProgressValue {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--mg-ink);
+}
+
+.mgBarTrack {
+    width: 100%;
+    height: 11px;
+    border-radius: 999px;
+    background: #EDF2EE;
+    overflow: hidden;
+}
+
+.mgBarFill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 320ms ease;
+}
+
+.mgProgressCard--reaction .mgBarFill {
+    background: linear-gradient(90deg, #FB923C, #EA580C);
+}
+
+.mgProgressCard--concentration .mgBarFill {
+    background: linear-gradient(90deg, #34D399, #0D9488);
+}
+
+.mgProgressCard--memory .mgBarFill {
+    background: linear-gradient(90deg, #A78BFA, #7C3AED);
+}
+
+.mgProgressCard--math .mgBarFill {
+    background: linear-gradient(90deg, #A3E635, #4D7C0F);
+}
+
+.mgProgressMeta {
+    margin-top: 8px;
+    font-size: 0.76rem;
+    color: var(--mg-muted);
+}
+
+/* Training Cards Grid */
+.mgCardsSectionHeading {
+    margin-bottom: 16px;
+}
+
+.mgCardsSectionHeading h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--mg-ink);
+}
+
+.mgCardsSectionHeading p {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: var(--mg-muted);
+}
+
+.mgCardGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mgGameCard {
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 6px 18px rgba(24, 35, 30, 0.05);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.mgGameCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(24, 35, 30, 0.09);
+}
+
+.mgGameCard--reaction {
+    background: var(--mg-reaction-bg);
+    cursor: pointer;
+}
+
+.mgGameCard--concentration {
+    background: var(--mg-focus-bg);
+}
+
+.mgGameCard--memory {
+    background: var(--mg-memory-bg);
+}
+
+.mgGameCard--math {
+    background: var(--mg-math-bg);
+}
+
+.mgCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mgCardIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--mg-ink);
+}
+
+.mgCardBadge {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mg-ink);
+}
+
+.mgGameCard h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--mg-ink);
+}
+
+.mgGameCard p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #36453E;
+}
+
+.mgStartBtn {
+    align-self: flex-start;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    background: var(--mg-ink);
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.mgStartBtn:hover {
+    opacity: 0.9;
+    transform: translateX(2px);
+    color: #FFFFFF;
+}
+
+/* Interactive Mini-Game Modal */
+.mgModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(24, 35, 30, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.mgModalBackdrop.is-open {
+    display: flex;
+}
+
+.mgModal {
+    width: 100%;
+    max-width: 480px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 24px 50px rgba(24, 35, 30, 0.25);
+}
+
+.mgModalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mgModalHeader h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--mg-ink);
+}
+
+.mgCloseBtn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--mg-line);
+    background: #F7FAF7;
+    color: var(--mg-ink);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.mgArenaStatus {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--mg-muted);
+    min-height: 22px;
+}
+
+/* Memory 3x3 Grid */
+.mgMemoryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 280px;
+    margin: 0 auto 14px;
+}
+
+.mgMemoryTile {
+    aspect-ratio: 1 / 1;
+    border: 2px solid #DDD6FE;
+    border-radius: 14px;
+    background: #F5F3FF;
+    cursor: pointer;
+    transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.mgMemoryTile.is-lit {
+    background: #7C3AED;
+    border-color: #5B21B6;
+    transform: scale(0.96);
+}
+
+/* Concentration & Math Options */
+.mgPromptBox {
+    background: #F8FAF7;
+    border: 1px solid var(--mg-line);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.mgPromptBig {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.mgOptionRow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.mgOptionBtn {
+    border: 1px solid var(--mg-line);
+    background: #FFFFFF;
+    color: var(--mg-ink);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mgOptionBtn:hover {
+    background: #F1F6F2;
+    border-color: var(--mg-green);
+}
+
+.mgArenaFooter {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--mg-muted);
+}
+
+@media (max-width: 680px) {
+    .mgPage {
+        padding: 18px 14px 48px;
+    }
+
+    .mgProgressGrid,
+    .mgCardGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .mgSectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

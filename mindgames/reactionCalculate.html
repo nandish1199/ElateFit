@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+    integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="../images/static/logo.png" />
+  <link rel="stylesheet" href="../css/allcommon.css?v=2" />
+  <link rel="stylesheet" href="reactionCalculate.css?v=1" />
+  <title>Reaction Time Map, Elatefit</title>
+  <meta name="description"
+    content="30-stage progressive reaction time training map featuring diverse speed, target, impulse, direction, and color-match games on ElateFit.">
+  <meta name="keywords"
+    content="reaction time calculator, reflex test, mind games, reaction speed training, elatefit">
+  <meta name="author" content="elatefit">
+</head>
+
+<body>
+  <div id="navBarContainer">
+    <button type="button" class="btn-warning" id="toggleBtn" aria-label="Open menu">
+      <i class="fa-sharp fa-solid fa-bars"></i>
+    </button>
+    <iframe id="searchbar" src="../fragsearchbar.html" loading="lazy"></iframe>
+  </div>
+  <iframe id="navframe" src="../fragnav.html" loading="lazy"></iframe>
+
+  <main class="rcPage">
+    <a href="mindGames.html" class="rcBackLink">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Mind Games
+    </a>
+
+    <section class="rcHero">
+      <div class="rcHeroCopy">
+        <p class="rcEyebrow">30-Stage Reaction Quest</p>
+        <h1>Reaction Time Map</h1>
+        <p>Start at Stage 1 and advance through 30 progressively faster reflex challenges across five zones and six reaction game modes.</p>
+      </div>
+      <button type="button" class="rcPlayCurrentBtn" id="rcPlayCurrentBtn">
+        <i class="fa-solid fa-play" aria-hidden="true"></i>
+        <span id="rcPlayCurrentLabel">Play Stage 1</span>
+      </button>
+    </section>
+
+    <section class="rcStatsGrid" aria-label="Reaction map stats">
+      <div class="rcStatCard">
+        <span class="rcStatLabel">Stages Cleared</span>
+        <span class="rcStatValue" id="rcStatCleared">0 / 30</span>
+      </div>
+      <div class="rcStatCard">
+        <span class="rcStatLabel">Total Stars</span>
+        <span class="rcStatValue" id="rcStatStars">0 / 90</span>
+      </div>
+      <div class="rcStatCard">
+        <span class="rcStatLabel">Fastest Tap</span>
+        <span class="rcStatValue" id="rcStatBest">—</span>
+      </div>
+      <div class="rcStatCard">
+        <span class="rcStatLabel">Current Stage</span>
+        <span class="rcStatValue" id="rcStatCurrent">Stage 1</span>
+      </div>
+    </section>
+
+    <div class="rcMapToolbar">
+      <div>
+        <h2>Progression Map (Stages 1–30)</h2>
+        <p>Beat each stage's target average speed to unlock the next increment stage.</p>
+      </div>
+      <button type="button" class="rcResetMapBtn" id="rcResetMapBtn">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Map Progress
+      </button>
+    </div>
+
+    <div class="rcZonesList" id="rcZonesList"></div>
+  </main>
+
+  <div class="rcModalBackdrop" id="rcModalBackdrop" aria-hidden="true">
+    <div class="rcModal" role="dialog" aria-modal="true" aria-labelledby="rcModalTitle">
+      <div class="rcModalHeader">
+        <div>
+          <span class="rcModalStagePill" id="rcModalStagePill">Stage 1</span>
+          <h3 id="rcModalTitle">Green Signal</h3>
+        </div>
+        <button type="button" class="rcCloseBtn" id="rcCloseBtn" aria-label="Close stage">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="rcArenaMeta">
+        <span id="rcArenaRound">Round 1 / 3</span>
+        <span id="rcArenaTarget">Goal: ≤ 700 ms</span>
+        <span id="rcArenaAvg">Avg: —</span>
+      </div>
+
+      <p class="rcArenaPrompt" id="rcArenaPrompt"></p>
+      <div id="rcArenaBody"></div>
+    </div>
+  </div>
+
+  <iframe id="footer" src="../fragfooter.html" loading="lazy"></iframe>
+  <script src="https://code.jquery.com/jquery-3.6.1.js"
+    integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
+  <script src="../js/allcommon.js"></script>
+  <script src="reactionCalculate.js?v=1"></script>
+</body>
+
+</html>

@@ -1,0 +1,744 @@
+:root {
+    --rc-ink: #18231E;
+    --rc-muted: #5C6B63;
+    --rc-bg: #F6F9F6;
+    --rc-surface: #FFFFFF;
+    --rc-line: #E0E9E2;
+    --rc-green: #1F6B5B;
+    --rc-accent: #EA580C;
+    --rc-gold: #D97706;
+    --rc-shadow: 0 8px 24px rgba(24, 35, 30, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--rc-bg);
+    color: var(--rc-ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.rcPage {
+    max-width: 1120px;
+    margin: 74px auto 0;
+    padding: 22px 20px 64px;
+}
+
+.rcBackLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--rc-line);
+    background: #FFFFFF;
+    color: var(--rc-ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.rcBackLink:hover {
+    background: #EFF5F0;
+    transform: translateX(-2px);
+    color: var(--rc-ink);
+}
+
+.rcHero {
+    background: var(--rc-ink);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: clamp(22px, 4vw, 38px);
+    margin-bottom: 20px;
+    box-shadow: 0 14px 32px rgba(24, 35, 30, 0.14);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.rcHero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 146, 60, 0.24), transparent 70%);
+    pointer-events: none;
+}
+
+.rcHeroCopy {
+    max-width: 600px;
+}
+
+.rcEyebrow {
+    margin: 0 0 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FDBA74;
+}
+
+.rcHero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.rcHero p {
+    margin: 0;
+    color: #CBD5CF;
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.rcPlayCurrentBtn {
+    border: none;
+    border-radius: 999px;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #FB923C, #EA580C);
+    color: #FFFFFF;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 22px rgba(234, 88, 12, 0.35);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    position: relative;
+    z-index: 1;
+}
+
+.rcPlayCurrentBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(234, 88, 12, 0.42);
+}
+
+/* Top Summary Stats */
+.rcStatsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.rcStatCard {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--rc-shadow);
+}
+
+.rcStatLabel {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--rc-muted);
+    margin-bottom: 4px;
+}
+
+.rcStatValue {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--rc-ink);
+}
+
+.rcMapToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.rcMapToolbar h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.rcMapToolbar p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--rc-muted);
+}
+
+.rcResetMapBtn {
+    border: 1px solid var(--rc-line);
+    background: #FFFFFF;
+    color: var(--rc-muted);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rcResetMapBtn:hover {
+    background: #F1F6F2;
+    color: var(--rc-ink);
+}
+
+/* Zone Map Sections */
+.rcZonesList {
+    display: grid;
+    gap: 22px;
+}
+
+.rcZoneCard {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-line);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: var(--rc-shadow);
+    position: relative;
+}
+
+.rcZoneHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--rc-line);
+}
+
+.rcZoneBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.rcZoneCard[data-zone="1"] .rcZoneBadge { background: #FFDFCB; color: #9A3412; }
+.rcZoneCard[data-zone="2"] .rcZoneBadge { background: #DBEAFE; color: #1E40AF; }
+.rcZoneCard[data-zone="3"] .rcZoneBadge { background: #DFF2E6; color: #115E59; }
+.rcZoneCard[data-zone="4"] .rcZoneBadge { background: #E7E1F6; color: #5B21B6; }
+.rcZoneCard[data-zone="5"] .rcZoneBadge { background: #FEF3C7; color: #92400E; }
+
+.rcZoneTitle {
+    margin: 6px 0 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--rc-ink);
+}
+
+.rcZoneMeta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--rc-muted);
+}
+
+/* Winding 3-Column Stage Path */
+.rcStagePath {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 26px;
+    position: relative;
+}
+
+@media (min-width: 821px) {
+    /* Serpentine S-curve progression: Row 1 -> 1, 2, 3 | Row 2 -> 6, 5, 4 */
+    .rcStageNode:nth-child(1) { order: 1; }
+    .rcStageNode:nth-child(2) { order: 2; }
+    .rcStageNode:nth-child(3) { order: 3; }
+    .rcStageNode:nth-child(4) { order: 6; }
+    .rcStageNode:nth-child(5) { order: 5; }
+    .rcStageNode:nth-child(6) { order: 4; }
+
+    /* Horizontal forward arrows: 1->2 and 2->3 */
+    .rcStageNode:nth-child(1)::after,
+    .rcStageNode:nth-child(2)::after {
+        content: "→";
+        position: absolute;
+        right: -21px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94A3B8;
+        font-weight: 900;
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+    /* Downward turn connector: 3->4 */
+    .rcStageNode:nth-child(3)::after {
+        content: "↓";
+        position: absolute;
+        left: 50%;
+        bottom: -22px;
+        transform: translateX(-50%);
+        color: #94A3B8;
+        font-weight: 900;
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+    /* Return row left arrows: 4->5 and 5->6 */
+    .rcStageNode:nth-child(4)::after,
+    .rcStageNode:nth-child(5)::after {
+        content: "←";
+        position: absolute;
+        left: -21px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94A3B8;
+        font-weight: 900;
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+    .rcStageNode.is-completed::after {
+        color: #10B981;
+    }
+}
+
+.rcStageNode {
+    position: relative;
+    border: 2px solid var(--rc-line);
+    border-radius: 18px;
+    padding: 15px;
+    background: #FCFDFC;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 142px;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.rcStageNode:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(24, 35, 30, 0.08);
+}
+
+.rcStageNode.is-locked {
+    background: #F4F7F5;
+    border-style: dashed;
+    border-color: #D2DDD5;
+    color: var(--rc-muted);
+    cursor: not-allowed;
+    opacity: 0.78;
+}
+
+.rcStageNode.is-current {
+    border-color: #EA580C;
+    background: #FFF7ED;
+    box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.14);
+}
+
+.rcStageNode.is-completed {
+    border-color: #10B981;
+    background: #F0FDF4;
+}
+
+.rcStageNode.is-milestone {
+    border-width: 2px;
+}
+
+.rcNodeTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.rcStageNum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    background: #E9EFEA;
+    color: var(--rc-ink);
+}
+
+.rcStageNode.is-current .rcStageNum {
+    background: #EA580C;
+    color: #FFFFFF;
+}
+
+.rcStageNode.is-completed .rcStageNum {
+    background: #10B981;
+    color: #FFFFFF;
+}
+
+.rcGameTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(24, 35, 30, 0.06);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--rc-ink);
+}
+
+.rcStageTitle {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--rc-ink);
+}
+
+.rcStageTarget {
+    margin: 3px 0 0;
+    font-size: 0.76rem;
+    color: var(--rc-muted);
+}
+
+.rcNodeBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.rcStars {
+    color: #F59E0B;
+    letter-spacing: 1px;
+}
+
+.rcStars .is-empty {
+    color: #D1D9D3;
+}
+
+.rcStageBest {
+    color: var(--rc-green);
+}
+
+.rcStageNode.is-current .rcStageBest {
+    color: #C2410C;
+}
+
+/* Interactive Stage Arena Modal */
+.rcModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(24, 35, 30, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.rcModalBackdrop.is-open {
+    display: flex;
+}
+
+.rcModal {
+    width: 100%;
+    max-width: 520px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 28px 60px rgba(24, 35, 30, 0.32);
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.rcModalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.rcModalStagePill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFDFCB;
+    color: #9A3412;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.rcModalHeader h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.rcCloseBtn {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rc-line);
+    background: #F6F9F6;
+    color: var(--rc-ink);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.rcArenaMeta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #F7FAF8;
+    border: 1px solid var(--rc-line);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.rcArenaPrompt {
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    color: var(--rc-muted);
+    min-height: 22px;
+}
+
+/* Game 1 & 3: Signal & Go/No-Go Pad */
+.rcSignalPad {
+    width: 100%;
+    min-height: 200px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #334155;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 90ms ease, background-color 90ms ease;
+    user-select: none;
+}
+
+.rcSignalPad.is-wait { background: #DC2626; }
+.rcSignalPad.is-go { background: #16A34A; }
+.rcSignalPad.is-nogo { background: #B91C1C; }
+
+/* Game 2: Spatial Target Grid */
+.rcTargetGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.rcTargetCell {
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    border: 2px solid var(--rc-line);
+    background: #F4F7F5;
+    font-size: 1.3rem;
+    color: transparent;
+    cursor: pointer;
+    transition: background-color 80ms ease, transform 80ms ease;
+}
+
+.rcTargetCell.is-active {
+    background: #EA580C;
+    border-color: #9A3412;
+    color: #FFFFFF;
+    transform: scale(0.97);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+}
+
+/* Game 4: Direction Dash */
+.rcDirectionDisplay {
+    background: #18231E;
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 26px;
+    text-align: center;
+    font-size: 2.6rem;
+    margin-bottom: 14px;
+    min-height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rcDirectionPad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.rcDirBtn {
+    min-height: 54px;
+    border-radius: 14px;
+    border: 2px solid var(--rc-line);
+    background: #FFFFFF;
+    color: var(--rc-ink);
+    font-size: 1.25rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.rcDirBtn:hover:not(:disabled) {
+    background: #FFF7ED;
+    border-color: #EA580C;
+}
+
+.rcDirSpacer {
+    visibility: hidden;
+}
+
+/* Game 5: Color-Key Match */
+.rcColorBanner {
+    border-radius: 18px;
+    padding: 26px 16px;
+    text-align: center;
+    margin-bottom: 14px;
+    border: 2px solid var(--rc-line);
+    background: #F8FAF7;
+    min-height: 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.rcColorBannerWord {
+    font-size: 2rem;
+    font-weight: 900;
+    margin: 0;
+}
+
+.rcColorOptions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.rcColorBtn {
+    min-height: 54px;
+    border: 2px solid rgba(24, 35, 30, 0.15);
+    border-radius: 14px;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Stage Summary */
+.rcSummaryCard {
+    text-align: center;
+    padding: 16px;
+    border-radius: 18px;
+    background: #F8FAF7;
+    border: 1px solid var(--rc-line);
+}
+
+.rcSummaryStars {
+    font-size: 1.8rem;
+    color: #F59E0B;
+    margin-bottom: 8px;
+}
+
+.rcSummaryAvg {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--rc-ink);
+    margin: 0 0 6px;
+}
+
+.rcSummaryActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.rcBtnPrimary {
+    border: none;
+    border-radius: 999px;
+    padding: 11px 20px;
+    background: var(--rc-ink);
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.rcBtnSecondary {
+    border: 1px solid var(--rc-line);
+    border-radius: 999px;
+    padding: 11px 20px;
+    background: #FFFFFF;
+    color: var(--rc-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 820px) {
+    .rcStatsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rcStagePath {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    .rcPage {
+        padding: 16px 12px 48px;
+    }
+
+    .rcZoneCard {
+        padding: 14px;
+    }
+
+    .rcStagePath {
+        gap: 10px;
+    }
+
+    .rcStageNode {
+        padding: 12px;
+        min-height: 132px;
+    }
+
+    .rcStageTitle {
+        font-size: 0.88rem;
+    }
+}
